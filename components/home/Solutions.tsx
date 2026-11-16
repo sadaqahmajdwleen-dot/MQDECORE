@@ -1,0 +1,94 @@
+import Image from "next/image";
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import SolutionCard from "@/components/solutions/SolutionCard";
+import { solutions, solutionsContent } from "@/lib/site-data";
+
+export default function Solutions() {
+  const { eyebrow, title, description, image } = solutionsContent;
+
+  return (
+    <section aria-labelledby="solutions-title" className="pb-12 lg:pb-14">
+      <Container>
+        {/* Two columns from lg: image (slightly narrower) | text + cards */}
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1fr)] lg:gap-12">
+          {/* LEFT — landscape image (≈ 2.6:1 on desktop, taller on small screens) */}
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-walnut shadow-[0_10px_30px_-14px_rgba(33,23,17,0.45)] md:aspect-[2.2/1] lg:aspect-[2.6/1]">
+            {image ? (
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <ReceptionPlaceholder />
+            )}
+          </div>
+
+          {/* RIGHT — heading, description, solution cards */}
+          <div>
+            <SectionHeading
+              id="solutions-title"
+              eyebrow={eyebrow}
+              title={title}
+              size="md"
+            />
+            <p className="mt-3 max-w-[540px] text-sm leading-6 text-neutral-700 lg:text-[15px]">
+              {description}
+            </p>
+
+            <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:gap-4">
+              {solutions.map((solution) => (
+                <li key={solution.slug}>
+                  <SolutionCard solution={solution} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/**
+ * CSS-only stand-in for the reference photo: a reception area with a
+ * warm wood-slat wall, logo, dark desk and floor-to-ceiling glazing.
+ */
+function ReceptionPlaceholder() {
+  return (
+    <div aria-hidden="true" className="absolute inset-0">
+      {/* Ceiling + floor base */}
+      <div className="absolute inset-0 bg-linear-to-b from-[#3a2a1e] via-[#6b4a30] to-[#e6ddd1]" />
+
+      {/* Wood slat feature wall */}
+      <div className="absolute inset-y-0 left-0 w-[62%] bg-[repeating-linear-gradient(90deg,#4a2e18_0px,#4a2e18_3px,#9a6436_3px,#c08450_8px,#8c5a30_12px)]" />
+      <div className="absolute inset-y-0 left-0 w-[62%] bg-linear-to-b from-[rgba(255,200,130,0.35)] via-transparent to-black/30" />
+
+      {/* Logo on the wall */}
+      <span className="absolute top-[30%] left-[33%] font-display text-[clamp(1rem,3vw,2rem)] font-semibold tracking-[-0.08em] text-[#f3dcb5] drop-shadow-[0_0_10px_rgba(255,210,150,0.6)]">
+        MQ
+      </span>
+
+      {/* Glazing with garden view */}
+      <div className="absolute top-[10%] right-0 bottom-[16%] w-[38%] bg-linear-to-b from-[#e8eee9] via-[#a9c3a0] to-[#6f8f62]" />
+      <div className="absolute top-[10%] right-0 bottom-[16%] w-[38%] bg-[repeating-linear-gradient(90deg,#2b2b2b_0px,#2b2b2b_3px,transparent_3px,transparent_22%)]" />
+      <div className="absolute top-0 right-0 h-[10%] w-[38%] bg-[#f1ece4]" />
+
+      {/* Reception desk */}
+      <div className="absolute bottom-[14%] left-[30%] h-[34%] w-[40%] rounded-[3px] bg-linear-to-b from-[#4a4642] to-[#1f1d1b] shadow-[0_12px_20px_-8px_rgba(0,0,0,0.6)]" />
+      <div className="absolute bottom-[47%] left-[30%] h-[2%] w-[40%] bg-[#6b6560]" />
+
+      {/* Polished floor */}
+      <div className="absolute inset-x-0 bottom-0 h-[15%] bg-linear-to-b from-[#d9cfc2] to-[#f2ece4]" />
+
+      {/* Potted plants */}
+      <div className="absolute bottom-[14%] left-[5%] h-[42%] w-[16%] rounded-[50%_50%_40%_40%] bg-[radial-gradient(ellipse_at_50%_40%,#6b8a3a_0%,#3d5622_55%,transparent_72%)] opacity-90 blur-[1px]" />
+      <div className="absolute bottom-[14%] left-[10%] h-[10%] w-[6%] rounded-sm bg-[#1f1d1b]" />
+      <div className="absolute bottom-[14%] left-[75%] h-[26%] w-[9%] rounded-[50%_50%_40%_40%] bg-[radial-gradient(ellipse_at_50%_40%,#6f8f3c_0%,#3f5823_55%,transparent_72%)] opacity-90 blur-[1px]" />
+      <div className="absolute bottom-[14%] left-[77.5%] h-[7%] w-[4%] rounded-sm bg-[#b08a5a]" />
+    </div>
+  );
+}
