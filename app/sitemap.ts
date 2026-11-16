@@ -1,0 +1,18 @@
+import type { MetadataRoute } from "next";
+import { articles } from "@/lib/articles";
+import { products } from "@/lib/catalog";
+import { siteUrl } from "@/lib/site-data";
+import { solutionDetails } from "@/lib/solutions-data";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const url = (path: string) => new URL(path, siteUrl).toString();
+
+  const pages = ["/", "/catalog", "/products", "/solutions", "/projects", "/about", "/resources", "/contact"];
+
+  return [
+    ...pages.map((path) => ({ url: url(path), priority: path === "/" ? 1 : 0.8 })),
+    ...products.map((p) => ({ url: url(`/products/${p.slug}`), priority: 0.7 })),
+    ...solutionDetails.map((s) => ({ url: url(`/solutions/${s.slug}`), priority: 0.6 })),
+    ...articles.map((a) => ({ url: url(`/resources/${a.slug}`), lastModified: a.published, priority: 0.6 })),
+  ];
+}

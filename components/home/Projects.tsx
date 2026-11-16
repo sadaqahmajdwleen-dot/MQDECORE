@@ -1,3 +1,4 @@
+import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -9,6 +10,7 @@ export default function Projects() {
   return (
     <section aria-labelledby="projects-title" className="pb-12 lg:pb-14">
       <Container>
+        <FadeIn>
         <SectionHeading
           id="projects-title"
           eyebrow={eyebrow}
@@ -17,14 +19,15 @@ export default function Projects() {
           // The "View All" link only appears once the Projects page exists.
           link={viewAll.href ? { label: viewAll.label, href: viewAll.href } : undefined}
         />
+        </FadeIn>
 
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
+        <StaggerGroup as="ul" stagger={0.1} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
           {projectHighlights.map((project) => (
-            <li key={project.slug}>
+            <StaggerItem as="li" key={project.slug}>
               <ProjectCard project={project} />
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </StaggerGroup>
       </Container>
     </section>
   );

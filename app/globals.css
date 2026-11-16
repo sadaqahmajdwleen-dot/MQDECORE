@@ -38,6 +38,190 @@ body {
 }
 
 /*
+ * Brand scrollbar — warm brown thumb on a light beige track.
+ * Shades sit between the hero's walnut/espresso and the gold logo so the bar
+ * reads as part of the palette without being heavy.
+ * Chromium/Safari use ::-webkit-scrollbar (rounded thumb + hover). The standard
+ * properties go only to browsers without it (Firefox), because in Chromium
+ * `scrollbar-color` would override the custom pseudo-element styling.
+ */
+:root {
+  --scrollbar-thumb: #8a6446;
+  --scrollbar-thumb-hover: #6b4a31;
+  --scrollbar-track: #efe7dc;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  /* Track-coloured border keeps the thumb visually slimmer than the gutter. */
+  border: 1px solid var(--scrollbar-track);
+  transition: background-color 200ms ease;
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
+
+/* Slimmer variant for scroll areas inside widgets (chat messages). */
+.scroll-slim::-webkit-scrollbar {
+  width: 5px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  border: 0;
+  background-color: rgba(138, 100, 70, 0.45);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-slim {
+    scrollbar-color: rgba(138, 100, 70, 0.45) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/*
+ * Motion system (CSS half). Above-the-fold entrances run on CSS keyframes so
+ * they start with the first paint, before any JavaScript hydrates.
+ * Scroll-triggered reveals live in components/motion/ (Motion for React).
+ */
+@keyframes mq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mq-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mq-settle {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Hero copy: add `style={{ "--d": "120ms" }}` to stagger siblings. */
+.hero-enter {
+  animation: mq-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Hero backdrops slowly settle from a slight zoom. */
+.hero-bg-enter {
+  animation: mq-settle 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Page transition: replayed by app/template.tsx on every navigation. */
+.page-enter {
+  animation: mq-fade 0.45s ease-out both;
+}
+
+/* Cards: gentle lift + deeper shadow on hover. */
+.hover-lift {
+  transition:
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -16px rgba(33, 23, 17, 0.42);
+}
+
+/* Image zoom inside a `group` card. */
+.zoom-media {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .zoom-media {
+  transform: scale(1.05);
+}
+
+/* Footer / inline links: underline that draws in from the left. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 350ms ease,
+    color 250ms ease;
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-bg-enter,
+  .page-enter {
+    animation: none;
+  }
+  .hover-lift,
+  .hover-lift:hover,
+  .group:hover .zoom-media {
+    transform: none;
+  }
+}
+
+/* Long-form article typography (resources/[slug]). */
+.prose-article h2 {
+  margin-top: 2.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--color-espresso);
+}
+.prose-article p {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #4b4540;
+}
+.prose-article ul {
+  margin-top: 1rem;
+  list-style: disc;
+  padding-left: 1.25rem;
+  color: #4b4540;
+  line-height: 1.85;
+}
+.prose-article li::marker {
+  color: var(--color-gold);
+}
+
+/*
  * FAQ accordion: smooth open/close where the browser supports animating
  * <details> content (progressive enhancement). Disabled for reduced motion.
  */

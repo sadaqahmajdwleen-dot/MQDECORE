@@ -1,13 +1,20 @@
-import Image from "next/image";
-import { Fragment } from "react";
+import Image, { type StaticImageData } from "next/image";
+import { Fragment, type CSSProperties } from "react";
+import Parallax from "@/components/motion/Parallax";
 import ButtonLink from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
 import { heroContent } from "@/lib/site-data";
 
+/** Stagger offset for the CSS `hero-enter` entrance (see globals.css). */
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
 type HeroProps = {
-  /** Optional real background image. Falls back to the gradient placeholder. */
-  backgroundImage?: { src: string; alt: string };
+  /**
+   * Optional real background image. Falls back to the gradient placeholder.
+   * A static import (`import img from "@/public/…"`) also gets a blur placeholder.
+   */
+  backgroundImage?: { src: string | StaticImageData; alt: string };
 };
 
 export default function Hero({ backgroundImage }: HeroProps) {
@@ -28,32 +35,45 @@ export default function Hero({ backgroundImage }: HeroProps) {
     >
       {/* Background layer */}
       <div className="absolute inset-0 -z-10">
+        {/* Subtle parallax drift + slow settle-in zoom on load */}
+        <Parallax distance={90}>
+          <div className="hero-bg-enter absolute inset-0">
         {backgroundImage ? (
           <Image
             src={backgroundImage.src}
             alt={backgroundImage.alt}
             fill
-            priority
+            // LCP image: preload it from <head> (`priority` is deprecated in Next.js 16).
+            preload
             sizes="100vw"
-            className="object-cover object-[70%_center]"
+            placeholder={typeof backgroundImage.src === "string" ? "empty" : "blur"}
+            // Narrow screens crop the sides: keep the sofa + marble feature wall in frame.
+            className="object-cover object-[74%_center] sm:object-[66%_center] lg:object-center"
           />
         ) : (
           <HeroPlaceholder />
         )}
-        {/* Readability overlay — keep it when the real image is added */}
-        <div className="absolute inset-0 bg-linear-to-r from-espresso/95 via-espresso/70 to-transparent lg:via-espresso/55 lg:to-40%" />
+          </div>
+        </Parallax>
+        {/*
+          Readability overlay: darkens the text side and fades out smoothly before
+          the sofa and marble wall. Stop positions must stay in ascending order
+          (from < via < to), otherwise the gradient collapses into a hard edge.
+        */}
+        <div className="absolute inset-0 bg-linear-to-r from-espresso/95 via-espresso/70 to-transparent lg:from-espresso/90 lg:via-espresso/50 lg:via-30% lg:to-60%" />
       </div>
 
       {/* Bottom padding leaves room for the curve and the overlapping Statistics card (next phase). */}
       <Container className="pt-24 pb-28 sm:pt-28 lg:pt-[108px] lg:pb-[120px]">
         <div className="max-w-[440px] lg:pl-4">
-          <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
+          <p className="hero-enter text-[11px] font-semibold tracking-[0.18em] text-gold uppercase" style={delay(80)}>
             {eyebrow}
           </p>
 
           <h1
             id="hero-title"
-            className="mt-3 font-display text-[2.4rem] leading-[1.08] font-semibold text-white sm:text-5xl lg:text-[3.25rem]"
+            className="hero-enter mt-3 font-display text-[2.4rem] leading-[1.08] font-semibold text-white sm:text-5xl lg:text-[3.25rem]"
+            style={delay(160)}
           >
             {titleLines.map((line) => (
               <span key={line} className="block">
@@ -63,12 +83,12 @@ export default function Hero({ backgroundImage }: HeroProps) {
             <span className="block text-gold">{titleHighlight}</span>
           </h1>
 
-          <p className="mt-4 text-sm leading-6 text-white/90 lg:text-[15px]">
+          <p className="hero-enter mt-4 text-sm leading-6 text-white/90 lg:text-[15px]" style={delay(320)}>
             {description}
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-4">
-            <ButtonLink href={primaryCta.href} className="group sm:min-w-[216px]">
+            <ButtonLink href={primaryCta.href} className="hero-enter group sm:min-w-[216px]" style={delay(440)}>
               {primaryCta.label}
               <ArrowRightIcon
                 className="size-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -78,13 +98,14 @@ export default function Hero({ backgroundImage }: HeroProps) {
             <ButtonLink
               href={secondaryCta.href}
               variant="outline"
-              className="sm:min-w-[194px]"
+              className="hero-enter sm:min-w-[194px]"
+              style={delay(540)}
             >
               {secondaryCta.label}
             </ButtonLink>
           </div>
 
-          <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-white">
+          <ul style={delay(660)} className="hero-enter mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-white">
             {features.map((feature, index) => (
               <Fragment key={feature}>
                 {index > 0 && (
@@ -117,7 +138,7 @@ export default function Hero({ backgroundImage }: HeroProps) {
  * Decorative placeholder evoking the reference interior: warm-lit wood slat
  * walls with a pale marble feature panel. Replaced when `backgroundImage` is set.
  */
-function HeroPlaceholder() {
+export function HeroPlaceholder() {
   const slats =
     "bg-[repeating-linear-gradient(90deg,#5b3b22_0px,#7a5130_5px,#3a2516_9px,#2a1a10_12px)]";
 

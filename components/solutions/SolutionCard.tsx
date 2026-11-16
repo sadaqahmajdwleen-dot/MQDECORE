@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/Icons";
 import type { Solution, SolutionIcon } from "@/lib/site-data";
 
-const icons: Record<SolutionIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
+export const solutionIcons: Record<SolutionIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
   house: HouseIcon,
   building: BuildingIcon,
   factory: FactoryIcon,
@@ -24,7 +24,7 @@ type SolutionCardProps = {
 
 /** Compact white card: gold outline icon above the solution name. */
 export default function SolutionCard({ solution, className = "" }: SolutionCardProps) {
-  const Icon = icons[solution.icon];
+  const Icon = solutionIcons[solution.icon];
 
   return (
     <Link

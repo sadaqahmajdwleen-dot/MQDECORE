@@ -1,30 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-data";
+import horizontalWhite from "@/public/logo/mq-logo-horizontal-white.png";
+import stackedGold from "@/public/logo/mq-logo-stacked-gold.png";
 
 type LogoProps = {
+  /**
+   * `horizontal`: white "MQ | Decor & Construction" lockup (header, over dark imagery).
+   * `stacked`: gold MQ with the wordmark underneath (footer).
+   */
+  variant?: "horizontal" | "stacked";
   className?: string;
 };
 
-/**
- * Temporary text-based logo. Replace the inner markup with
- * <Image src="/logo/mq-logo.svg" ... /> once the real asset is available.
- */
-export default function Logo({ className = "" }: LogoProps) {
+/** Official MQ Decor & Construction logo. Source files live in public/logo/. */
+export default function Logo({ variant = "horizontal", className = "" }: LogoProps) {
+  const stacked = variant === "stacked";
+
   return (
     <Link
       href="/"
       aria-label={`${siteConfig.name} — Home`}
-      className={`flex shrink-0 items-center gap-2 lg:gap-2.5 ${className}`}
+      className={`block shrink-0 ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="font-display text-[2rem] leading-none font-semibold tracking-[-0.08em] text-white lg:text-[2.6rem]"
-      >
-        M<span className="text-gold">Q</span>
-      </span>
-      <span className="font-display text-[0.95rem] leading-none tracking-[0.02em] whitespace-nowrap text-white uppercase lg:text-[1.15rem]">
-        Modern Decor
-      </span>
+      <Image
+        src={stacked ? stackedGold : horizontalWhite}
+        alt=""
+        preload={!stacked}
+        sizes={stacked ? "180px" : "240px"}
+        className={stacked ? "h-auto w-[170px]" : "h-auto w-[170px] lg:w-[215px]"}
+      />
     </Link>
   );
 }

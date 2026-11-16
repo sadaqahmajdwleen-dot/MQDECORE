@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import heroBackground from "@/public/images/hero-luxury-living-room.png";
 import NationwideCoverage from "@/components/home/NationwideCoverage";
 import ProductCollections from "@/components/home/ProductCollections";
 import Projects from "@/components/home/Projects";
@@ -8,8 +9,9 @@ import TestimonialsAndFaq from "@/components/home/TestimonialsAndFaq";
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <Hero />
+    <main id="main-content" className="flex-1">
+      {/* Decorative backdrop behind the headline, so it carries no alt text. */}
+      <Hero backgroundImage={{ src: heroBackground, alt: "" }} />
       <Statistics />
       <ProductCollections />
       <Solutions />
@@ -18,5 +20,5 @@ export default function Home() {
       <TestimonialsAndFaq />
       {/* Remaining Homepage sections will be added in later phases. */}
     </main>
-  );
+  ); 
 }

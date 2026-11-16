@@ -1,3 +1,4 @@
+import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProductCard from "@/components/products/ProductCard";
@@ -12,20 +13,22 @@ export default function ProductCollections() {
       className="pt-10 pb-12 lg:pt-10 lg:pb-14"
     >
       <Container>
-        <SectionHeading
-          id="collections-title"
-          eyebrow={eyebrow}
-          title={title}
-          link={viewAll}
-        />
+        <FadeIn>
+          <SectionHeading
+            id="collections-title"
+            eyebrow={eyebrow}
+            title={title}
+            link={viewAll}
+          />
+        </FadeIn>
 
-        <ul className="mt-5 grid grid-cols-2 gap-x-3.5 gap-y-5 md:grid-cols-3 md:gap-x-4 xl:grid-cols-6 xl:gap-x-3.5">
+        <StaggerGroup as="ul" stagger={0.08} className="mt-5 grid grid-cols-2 gap-x-3.5 gap-y-5 md:grid-cols-3 md:gap-x-4 xl:grid-cols-6 xl:gap-x-3.5">
           {productCategories.map((category) => (
-            <li key={category.slug}>
+            <StaggerItem as="li" key={category.slug}>
               <ProductCard category={category} />
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </StaggerGroup>
       </Container>
     </section>
   );

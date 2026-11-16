@@ -50,6 +50,13 @@ const materials: Record<MaterialPlaceholderKind, Layer[]> = {
     // Sky + dark facade
     { image: "linear-gradient(180deg, #3d5a8c 0%, #6d86ad 30%, #2a2f38 30%, #1d2026 100%)" },
   ],
+  ceiling: [
+    // Linear light lines running with the slats
+    { image: "repeating-linear-gradient(90deg, transparent 0px, transparent 58px, rgba(255,226,170,0.85) 58px, rgba(255,226,170,0.85) 60px)" },
+    // Perspective shading: darker toward the far edge
+    { image: "linear-gradient(180deg, rgba(0,0,0,0.35), transparent 55%, rgba(255,230,190,0.18))" },
+    { image: "repeating-linear-gradient(90deg, #4a2f1b 0px, #4a2f1b 3px, #9a6a3e 3px, #b8834f 9px, #8a5a32 12px)" },
+  ],
 };
 
 function toStyle(layers: Layer[]): CSSProperties {

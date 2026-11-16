@@ -1,9 +1,10 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
+import NewsletterForm from "@/components/forms/NewsletterForm";
+import { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import {
-  ArrowRightIcon,
   FacebookIcon,
   InstagramIcon,
   LinkedInIcon,
@@ -42,10 +43,14 @@ export default function Footer() {
   return (
     <footer className="bg-charcoal text-white">
       <Container>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 pt-10 pb-8 md:grid-cols-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.35fr)_minmax(0,1.3fr)] lg:gap-x-8 lg:pt-6 lg:pb-5">
+        <StaggerGroup
+          stagger={0.08}
+          amount={0.1}
+          className="grid grid-cols-2 gap-x-6 gap-y-8 pt-10 pb-8 md:grid-cols-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.35fr)_minmax(0,1.3fr)] lg:gap-x-8 lg:pt-6 lg:pb-5"
+        >
           {/* 1 — Brand */}
-          <div className="col-span-2 md:col-span-1">
-            <Logo />
+          <StaggerItem className="col-span-2 md:col-span-1">
+            <Logo variant="stacked" />
             <p className={`mt-3 max-w-[260px] ${textClass}`}>{description}</p>
             <ul className="mt-4 flex items-center gap-5" aria-label="Social media">
               {social.map((item) => {
@@ -72,11 +77,11 @@ export default function Footer() {
                 );
               })}
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* 2–4 — Link columns */}
           {columns.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
+            <StaggerItem as="nav" key={column.title} aria-label={column.title}>
               <h2 className={headingClass}>{column.title}</h2>
               <ul className="mt-2 space-y-0.5">
                 {column.links.map((link) => (
@@ -85,11 +90,11 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </nav>
+            </StaggerItem>
           ))}
 
           {/* 5 — Contact */}
-          <div className="col-span-2 md:col-span-1">
+          <StaggerItem className="col-span-2 md:col-span-1">
             <h2 className={headingClass}>{contact.title}</h2>
             <address className={`mt-2.5 space-y-2.5 not-italic ${textClass}`}>
               <p className="flex gap-3">
@@ -123,48 +128,15 @@ export default function Footer() {
                 )}
               </p>
             </address>
-          </div>
+          </StaggerItem>
 
-          {/* 6 — Newsletter */}
-          <div className="col-span-2 md:col-span-2 lg:col-span-1">
+          {/* 6 — Newsletter (Server Action: lib/form-actions.ts) */}
+          <StaggerItem className="col-span-2 md:col-span-2 lg:col-span-1">
             <h2 className={headingClass}>{newsletter.title}</h2>
             <p className={`mt-2 ${textClass}`}>{newsletter.description}</p>
-
-            {/*
-              No subscription service is connected yet, so the whole form is disabled.
-              To activate it: connect a backend (Server Action / email provider) and set
-              `newsletter.enabled = true` in site-data.ts.
-            */}
-            <form className="mt-3.5" aria-describedby="newsletter-note">
-              <fieldset disabled={!newsletter.enabled} className="group flex max-w-[300px] overflow-hidden rounded-md disabled:opacity-80">
-                <label htmlFor="newsletter-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                  placeholder="Your email address"
-                  className="h-10 min-w-0 flex-1 bg-white px-3.5 text-[13px] text-espresso placeholder:text-neutral-400 focus:outline-none disabled:cursor-not-allowed"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="flex h-10 w-11 shrink-0 items-center justify-center bg-gold text-white transition-colors hover:bg-gold-dark disabled:cursor-not-allowed disabled:hover:bg-gold"
-                >
-                  <ArrowRightIcon className="size-4" strokeWidth={2} />
-                </button>
-              </fieldset>
-              {!newsletter.enabled && (
-                <p id="newsletter-note" className="mt-1.5 text-[11px] text-white/50">
-                  {newsletter.disabledNote}
-                </p>
-              )}
-            </form>
-          </div>
-        </div>
+            <NewsletterForm className="mt-3.5" />
+          </StaggerItem>
+        </StaggerGroup>
 
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 border-t border-white/10 py-4 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
@@ -193,7 +165,7 @@ function FooterLinkItem({ link, small = false }: { link: FooterLink; small?: boo
     return <span className={className}>{link.label}</span>;
   }
   return (
-    <Link href={link.href} className={`${className} transition-colors hover:text-gold`}>
+    <Link href={link.href} className={`${className} link-draw hover:text-gold`}>
       {link.label}
     </Link>
   );

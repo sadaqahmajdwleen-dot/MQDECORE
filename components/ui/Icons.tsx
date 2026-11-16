@@ -327,3 +327,162 @@ export function PinterestIcon(props: IconProps) {
     </BaseIcon>
   );
 }
+
+/* Additional line icons (same 24px / 1.5 stroke style as the set above) */
+
+export function GemIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M6 3.5h12l3.5 5L12 20.5 2.5 8.5 6 3.5Z" />
+      <path d="M2.5 8.5h19M9.5 3.5 8 8.5l4 12 4-12-1.5-5" />
+    </BaseIcon>
+  );
+}
+
+export function SparklesIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6-5.7-1.8L10.2 9 12 3.5Z" />
+      <path d="M19 16v4M17 18h4M5 3v3M3.5 4.5h3" />
+    </BaseIcon>
+  );
+}
+
+export function TrophyIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0V4Z" />
+      <path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z" />
+    </BaseIcon>
+  );
+}
+
+export function SmileIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5v.01M15 9.5v.01" />
+    </BaseIcon>
+  );
+}
+
+export function LightbulbIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M9 17.5h6M10 20.5h4" />
+      <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+    </BaseIcon>
+  );
+}
+
+export function LeafIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M5 19c-1-7 3.5-13.5 15-14.5-.5 11-6.5 15.5-13 15" />
+      <path d="M4 20.5c3-4.5 6.5-7.5 10.5-10" />
+    </BaseIcon>
+  );
+}
+
+export function ClockIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.5 2" />
+    </BaseIcon>
+  );
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </BaseIcon>
+  );
+}
+
+export function SendIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5-7.5-4L21 3Z" />
+    </BaseIcon>
+  );
+}
+
+export function FileTextIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M14 3H6.5a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8l-5-5Z" />
+      <path d="M14 3v5h5M8.5 13h7M8.5 16.5h7M8.5 9.5h2.5" />
+    </BaseIcon>
+  );
+}
+
+export function WrenchIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M14.5 6.5a4 4 0 0 0 5.2 5.2L20.5 11l-.3.3a4.5 4.5 0 0 1-5.6.6L7 19.5a2 2 0 0 1-2.8-2.8l7.6-7.6a4.5 4.5 0 0 1 .6-5.6L13 3.2a4 4 0 0 0 1.5 3.3Z" />
+    </BaseIcon>
+  );
+}
+
+export function RulerIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="m3.5 15.5 12-12 5 5-12 12-5-5Z" />
+      <path d="m7.5 11.5 2 2M10.5 8.5l2 2M13.5 5.5l2 2" />
+    </BaseIcon>
+  );
+}
+
+export function ImageIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="9" cy="9.5" r="1.8" />
+      <path d="m21 16-5-5-9 9" />
+    </BaseIcon>
+  );
+}
+
+export function ArrowLeftIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </BaseIcon>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+    </BaseIcon>
+  );
+}
+
+/** Speech bubble for the AI chat launcher. */
+export function ChatIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M20 12.5a7.5 7.5 0 0 1-11.2 6.5L4 20l1.1-4.3A7.5 7.5 0 1 1 20 12.5Z" />
+      <path d="M8.5 12.5h.01M12.5 12.5h.01M16.5 12.5h.01" strokeWidth={2.4} />
+    </BaseIcon>
+  );
+}
+
+/** Official WhatsApp glyph (filled, single colour — inherits `currentColor`). */
+export function WhatsAppIcon(props: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+    </svg>
+  );
+}

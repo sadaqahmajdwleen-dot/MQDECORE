@@ -5,6 +5,14 @@
  * temporary placeholders until confirmed by MQ Modern Decor.
  */
 
+import { catalogCategories } from "./catalog";
+
+/**
+ * Canonical site origin for metadata, Open Graph and the sitemap.
+ * Set NEXT_PUBLIC_SITE_URL in production (e.g. https://www.example.com).
+ */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const siteConfig = {
   name: "MQ Modern Decor",
   tagline: "Premium Wall & Ceiling Solutions",
@@ -15,24 +23,44 @@ export const siteConfig = {
 export type NavLink = {
   label: string;
   href: string;
-  /** Shows a dropdown chevron. Submenus will be added in a later phase. */
-  hasMenu?: boolean;
+  /** Optional dropdown submenu. */
+  children?: { label: string; href: string }[];
 };
 
-// Routes for pages that will be built in later phases.
+// Order: Home, About, Catalog, then the remaining links in their original order.
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Products", href: "/products", hasMenu: true },
-  { label: "Solutions", href: "/solutions", hasMenu: true },
-  { label: "Industries", href: "/industries", hasMenu: true },
+  { label: "About Us", href: "/about" },
+  { label: "Catalog", href: "/catalog" },
+  {
+    label: "Products",
+    href: "/products",
+    children: catalogCategories.map((c) => ({
+      label: c.name,
+      href: `/products?category=${c.slug}`,
+    })),
+  },
+  {
+    label: "Solutions",
+    href: "/solutions",
+    // Inline (not derived from `solutions` below) to avoid a use-before-define.
+    children: [
+      { label: "Residential", href: "/solutions/residential" },
+      { label: "Commercial", href: "/solutions/commercial" },
+      { label: "Industrial", href: "/solutions/industrial" },
+      { label: "Hospitality", href: "/solutions/hospitality" },
+      { label: "Institutional", href: "/solutions/institutional" },
+    ],
+  },
   { label: "Projects", href: "/projects" },
-  { label: "Resources", href: "/resources", hasMenu: true },
-  { label: "About", href: "/about" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
+/** Quote requests go through the contact form (pre-filled from product pages). */
 export const quoteLink: NavLink = {
   label: "Request a Quote",
-  href: "/request-a-quote",
+  href: "/contact#contact-form",
 };
 
 export const heroContent = {
@@ -78,7 +106,8 @@ export type MaterialPlaceholderKind =
   | "fluted"
   | "stone"
   | "pvcMarble"
-  | "exterior";
+  | "exterior"
+  | "ceiling";
 
 export type ProductCategory = {
   slug: string;
@@ -96,7 +125,7 @@ export const productCollectionsContent = {
   viewAll: { label: "View All Products", href: "/products" },
 };
 
-// Category pages (/products/[slug]) will be built in a later phase.
+// Each href points to a product line page (/products/[slug], see lib/catalog.ts).
 export const productCategories: ProductCategory[] = [
   { slug: "acoustic-slat-panels", name: "Acoustic Slat Panels", href: "/products/acoustic-slat-panels", placeholder: "slat" },
   { slug: "marble-panels", name: "Marble Panels", href: "/products/marble-panels", placeholder: "marble" },
@@ -124,7 +153,7 @@ export const solutionsContent = {
   image: undefined as { src: string; alt: string } | undefined,
 };
 
-// Solution pages (/solutions/[slug]) will be built in a later phase.
+// Solution detail pages: app/solutions/[slug] (content in lib/solutions-data.ts).
 export const solutions: Solution[] = [
   { slug: "residential", name: "Residential", href: "/solutions/residential", icon: "house" },
   { slug: "commercial", name: "Commercial", href: "/solutions/commercial", icon: "building" },
@@ -189,16 +218,15 @@ export const projectsContent = {
   title: "Real Spaces, Real Results",
   viewAll: {
     label: "View All Projects",
-    /** Set to "/projects" once that page exists; the link is hidden until then. */
-    href: undefined as string | undefined,
+    href: "/projects" as string | undefined,
   },
 };
 
 export const projectHighlights: ProjectHighlight[] = [
-  { slug: "office-spaces", name: "Office Spaces", placeholder: "office" },
-  { slug: "retail-stores", name: "Retail Stores", placeholder: "retail" },
-  { slug: "hospitality", name: "Hospitality", placeholder: "hospitality" },
-  { slug: "residential", name: "Residential", placeholder: "residential" },
+  { slug: "office-spaces", name: "Office Spaces", href: "/projects?category=commercial", placeholder: "office" },
+  { slug: "retail-stores", name: "Retail Stores", href: "/projects?category=commercial", placeholder: "retail" },
+  { slug: "hospitality", name: "Hospitality", href: "/projects?category=hospitality", placeholder: "hospitality" },
+  { slug: "residential", name: "Residential", href: "/projects?category=residential", placeholder: "residential" },
 ];
 
 export type Testimonial = {
@@ -310,37 +338,37 @@ export const footerContent = {
     { platform: "youtube", label: "YouTube" },
     { platform: "pinterest", label: "Pinterest" },
   ] satisfies SocialLink[],
-  // Pages for these links will be built later; add `href` when each one exists.
+  // Links without `href` render as plain text until their page exists.
   columns: [
     {
       title: "Products",
       links: [
-        { label: "Wall Panels" },
-        { label: "Marble Panels" },
-        { label: "Slat Panels" },
-        { label: "Stone Panels" },
-        { label: "PVC Panels" },
-        { label: "Ceiling Panels" },
+        { label: "Wall Panels", href: "/products" },
+        { label: "Marble Panels", href: "/products?category=marble-panels" },
+        { label: "Slat Panels", href: "/products?category=acoustic-panels" },
+        { label: "Stone Panels", href: "/products?category=stone-panels" },
+        { label: "PVC Panels", href: "/products?category=pvc-marble-sheets" },
+        { label: "Ceiling Panels", href: "/products?category=ceiling-panels" },
       ],
     },
     {
       title: "Solutions",
       links: [
-        { label: "Residential" },
-        { label: "Commercial" },
-        { label: "Industrial" },
-        { label: "Hospitality" },
-        { label: "Institutional" },
+        { label: "Residential", href: "/solutions/residential" },
+        { label: "Commercial", href: "/solutions/commercial" },
+        { label: "Industrial", href: "/solutions/industrial" },
+        { label: "Hospitality", href: "/solutions/hospitality" },
+        { label: "Institutional", href: "/solutions/institutional" },
       ],
     },
     {
       title: "Resources",
       links: [
-        { label: "Blog" },
-        { label: "Product Guides" },
-        { label: "Installation" },
-        { label: "FAQs" },
-        { label: "Catalog" },
+        { label: "Blog", href: "/resources" },
+        { label: "Installation Guide", href: "/resources/wall-panel-installation-guide" },
+        { label: "FAQs", href: "/contact#faq-title" },
+        { label: "Projects", href: "/projects" },
+        { label: "Product Catalog", href: "/catalog" },
       ],
     },
   ] satisfies { title: string; links: FooterLink[] }[],
@@ -359,13 +387,11 @@ export const footerContent = {
   newsletter: {
     title: "Stay Updated",
     description: "Join our mailing list for design projects and product news.",
-    /** No subscription backend yet — the form is rendered disabled. */
-    enabled: false,
-    disabledNote: "Newsletter sign-up is coming soon.",
   },
+  // Privacy Policy and Terms need approved legal copy before they get pages.
   legalLinks: [
     { label: "Privacy Policy" },
     { label: "Terms of Service" },
-    { label: "Sitemap" },
+    { label: "Sitemap", href: "/sitemap.xml" },
   ] satisfies FooterLink[],
 };

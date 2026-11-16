@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "outline" | "ghost";
+type ButtonVariant = "primary" | "outline" | "outlineDark" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 type ButtonLinkProps = {
@@ -10,16 +10,23 @@ type ButtonLinkProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
   className?: string;
+  style?: CSSProperties;
   /** Only usable when rendered from a Client Component. */
   onClick?: () => void;
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[4px] font-semibold whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+  "inline-flex items-center justify-center gap-2 rounded-[4px] font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:active:scale-100";
+
+/** Exported so <button> elements (forms) can share the exact same look. */
+export const buttonClasses = (variant: ButtonVariant = "primary", size: ButtonSize = "md") =>
+  `${base} ${variants[variant]} ${sizes[size]}`;
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-gold text-white shadow-sm hover:bg-gold-dark",
+  primary:
+    "bg-gold text-white shadow-sm hover:bg-gold-dark hover:shadow-[0_10px_24px_-10px_rgba(185,133,38,0.75)]",
   outline: "border border-white/85 text-white hover:border-gold hover:text-gold",
+  outlineDark: "border border-gold text-gold-dark hover:bg-gold hover:text-white",
   ghost: "text-white hover:text-gold",
 };
 
@@ -35,12 +42,14 @@ export default function ButtonLink({
   variant = "primary",
   size = "md",
   className = "",
+  style,
   onClick,
 }: ButtonLinkProps) {
   return (
     <Link
       href={href}
       onClick={onClick}
+      style={style}
       className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
     >
       {children}

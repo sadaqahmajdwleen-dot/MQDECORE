@@ -1,4 +1,5 @@
 import ButtonLink from "@/components/ui/Button";
+import { FadeIn } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import DottedUsMap from "@/components/ui/DottedUsMap";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
@@ -22,7 +23,7 @@ export default function NationwideCoverage() {
           Tablet (md): 2 columns — text and features on the left, map on the right.
           Desktop (lg): 3 columns — text | map | features.
         */}
-        <div className="grid items-center gap-8 rounded-xl bg-[#f2ede5] px-6 py-8 ring-1 ring-black/[0.03] sm:px-10 md:grid-cols-2 md:gap-x-10 md:gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-10 lg:px-12 lg:py-7">
+        <FadeIn className="grid items-center gap-8 rounded-xl bg-[#f2ede5] px-6 py-8 ring-1 ring-black/[0.03] sm:px-10 md:grid-cols-2 md:gap-x-10 md:gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-10 lg:px-12 lg:py-7">
           {/* LEFT — heading, description, CTA */}
           <div className="md:col-start-1 md:row-start-1">
             <SectionHeading
@@ -64,7 +65,7 @@ export default function NationwideCoverage() {
               </li>
             ))}
           </ul>
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );

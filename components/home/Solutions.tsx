@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import SolutionCard from "@/components/solutions/SolutionCard";
@@ -13,7 +14,7 @@ export default function Solutions() {
         {/* Two columns from lg: image (slightly narrower) | text + cards */}
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1fr)] lg:gap-12">
           {/* LEFT — landscape image (≈ 2.6:1 on desktop, taller on small screens) */}
-          <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-walnut shadow-[0_10px_30px_-14px_rgba(33,23,17,0.45)] md:aspect-[2.2/1] lg:aspect-[2.6/1]">
+          <ImageReveal className="relative aspect-[16/9] rounded-xl bg-walnut shadow-[0_10px_30px_-14px_rgba(33,23,17,0.45)] md:aspect-[2.2/1] lg:aspect-[2.6/1]">
             {image ? (
               <Image
                 src={image.src}
@@ -25,10 +26,10 @@ export default function Solutions() {
             ) : (
               <ReceptionPlaceholder />
             )}
-          </div>
+          </ImageReveal>
 
           {/* RIGHT — heading, description, solution cards */}
-          <div>
+          <FadeIn delay={0.1}>
             <SectionHeading
               id="solutions-title"
               eyebrow={eyebrow}
@@ -39,14 +40,14 @@ export default function Solutions() {
               {description}
             </p>
 
-            <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:gap-4">
+            <StaggerGroup as="ul" stagger={0.08} delay={0.2} className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:gap-4">
               {solutions.map((solution) => (
-                <li key={solution.slug}>
+                <StaggerItem as="li" key={solution.slug}>
                   <SolutionCard solution={solution} />
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
-          </div>
+            </StaggerGroup>
+          </FadeIn>
         </div>
       </Container>
     </section>
@@ -57,7 +58,7 @@ export default function Solutions() {
  * CSS-only stand-in for the reference photo: a reception area with a
  * warm wood-slat wall, logo, dark desk and floor-to-ceiling glazing.
  */
-function ReceptionPlaceholder() {
+export function ReceptionPlaceholder() {
   return (
     <div aria-hidden="true" className="absolute inset-0">
       {/* Ceiling + floor base */}
@@ -68,9 +69,12 @@ function ReceptionPlaceholder() {
       <div className="absolute inset-y-0 left-0 w-[62%] bg-linear-to-b from-[rgba(255,200,130,0.35)] via-transparent to-black/30" />
 
       {/* Logo on the wall */}
-      <span className="absolute top-[30%] left-[33%] font-display text-[clamp(1rem,3vw,2rem)] font-semibold tracking-[-0.08em] text-[#f3dcb5] drop-shadow-[0_0_10px_rgba(255,210,150,0.6)]">
-        MQ
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element -- decorative, inside a CSS illustration */}
+      <img
+        src="/logo/mq-monogram-white.png"
+        alt=""
+        className="absolute top-[28%] left-[33%] h-auto w-[clamp(1.75rem,5vw,3.5rem)] drop-shadow-[0_0_10px_rgba(255,210,150,0.6)]"
+      />
 
       {/* Glazing with garden view */}
       <div className="absolute top-[10%] right-0 bottom-[16%] w-[38%] bg-linear-to-b from-[#e8eee9] via-[#a9c3a0] to-[#6f8f62]" />

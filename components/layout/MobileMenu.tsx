@@ -1,10 +1,64 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useId, useState } from "react";
 import ButtonLink from "@/components/ui/Button";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import type { NavLink } from "@/lib/site-data";
+import { isActive } from "./NavLinkList";
+
+type MobileNavListProps = {
+  links: NavLink[];
+  /** `null` renders no active state (Suspense fallback). */
+  pathname: string | null;
+  onNavigate: () => void;
+};
+
+function MobileNavList({ links, pathname, onNavigate }: MobileNavListProps) {
+  return (
+    <ul className="flex flex-col">
+      {links.map((link) => {
+        const active = isActive(pathname, link.href);
+        return (
+          <li key={link.href} className="border-b border-white/10">
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center gap-3 py-3.5 font-display text-lg transition-colors hover:text-gold ${
+                active ? "text-gold-light" : "text-white"
+              }`}
+            >
+              {active && <span aria-hidden="true" className="h-4 w-0.5 rounded-full bg-gold" />}
+              {link.label}
+            </Link>
+            {link.children && (
+              <ul className="-mt-1 grid grid-cols-2 gap-x-4 pb-3.5">
+                {link.children.map((child) => (
+                  <li key={child.href}>
+                    <Link
+                      href={child.href}
+                      onClick={onNavigate}
+                      className="block py-1.5 text-[13px] text-white/65 transition-colors hover:text-gold"
+                    >
+                      {child.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function MobileNavListWithPath(props: Omit<MobileNavListProps, "pathname">) {
+  const pathname = usePathname();
+  return <MobileNavList {...props} pathname={pathname} />;
+}
 
 type MobileMenuProps = {
   links: NavLink[];
@@ -49,22 +103,13 @@ export default function MobileMenu({ links, quoteLink }: MobileMenuProps) {
       <div
         id={panelId}
         hidden={!open}
-        className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-espresso"
+        className="fixed inset-x-0 top-16 bottom-0 z-40 animate-[mq-fade_300ms_ease-out] overflow-y-auto border-t border-white/10 bg-espresso motion-reduce:animate-none"
       >
         <nav aria-label="Mobile navigation" className="px-6 py-8">
-          <ul className="flex flex-col">
-            {links.map((link) => (
-              <li key={link.href} className="border-b border-white/10">
-                <Link
-                  href={link.href}
-                  onClick={close}
-                  className="block py-3.5 font-display text-lg text-white transition-colors hover:text-gold"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* Suspense keeps the header prerendered if a route can't resolve the pathname at build time. */}
+          <Suspense fallback={<MobileNavList links={links} pathname={null} onNavigate={close} />}>
+            <MobileNavListWithPath links={links} onNavigate={close} />
+          </Suspense>
           <ButtonLink
             href={quoteLink.href}
             size="lg"

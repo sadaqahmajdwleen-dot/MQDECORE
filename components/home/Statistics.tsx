@@ -1,4 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
+import AnimatedCounter from "@/components/motion/AnimatedCounter";
+import { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import {
   BoxIcon,
@@ -38,11 +40,12 @@ export default function Statistics({ items = statistics.items }: StatisticsProps
   return (
     <section aria-label="Company highlights" className="relative z-10">
       <Container>
-        <ul className="-mt-[76px] grid grid-cols-2 gap-x-4 gap-y-7 rounded-xl bg-white px-4 py-7 shadow-[0_12px_40px_-12px_rgba(33,23,17,0.22)] ring-1 ring-black/[0.04] md:grid-cols-5 md:gap-0 md:px-2 md:py-6 lg:-mt-[84px]">
+        <StaggerGroup as="ul" stagger={0.09} className="-mt-[76px] grid grid-cols-2 gap-x-4 gap-y-7 rounded-xl bg-white px-4 py-7 shadow-[0_12px_40px_-12px_rgba(33,23,17,0.22)] ring-1 ring-black/[0.04] md:grid-cols-5 md:gap-0 md:px-2 md:py-6 lg:-mt-[84px]">
           {items.map((item, index) => {
             const Icon = icons[item.icon];
             return (
-              <li
+              <StaggerItem
+                as="li"
                 key={item.label}
                 className={`relative flex flex-col items-center text-center ${
                   index === items.length - 1 ? "col-span-2 md:col-span-1" : ""
@@ -57,15 +60,15 @@ export default function Statistics({ items = statistics.items }: StatisticsProps
                 )}
                 <Icon className="size-7 text-gold lg:size-8" strokeWidth={1.6} />
                 <p className="mt-2 text-2xl leading-none font-bold text-navy lg:text-[1.7rem]">
-                  {item.value}
+                  <AnimatedCounter value={item.value} />
                 </p>
                 <p className="mt-2 text-xs text-neutral-700 lg:text-[13px]">
                   {item.label}
                 </p>
-              </li>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </StaggerGroup>
       </Container>
     </section>
   );

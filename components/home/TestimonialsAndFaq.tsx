@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import { faqContent, testimonialsContent } from "@/lib/site-data";
 import FAQ from "./FAQ";
@@ -15,7 +16,7 @@ export default function TestimonialsAndFaq() {
   return (
     <section aria-label="Customer feedback and frequently asked questions" className="pb-12 lg:pb-14">
       <Container>
-        <div
+        <FadeIn
           className={`grid gap-10 ${
             showTestimonials ? "lg:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] lg:gap-12" : ""
           }`}
@@ -33,7 +34,7 @@ export default function TestimonialsAndFaq() {
           )}
 
           <FAQ title={faqContent.title} items={faqContent.items} />
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );
