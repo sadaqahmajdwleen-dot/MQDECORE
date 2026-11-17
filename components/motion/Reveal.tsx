@@ -1,10 +1,17 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
-import type { CSSProperties, ReactNode } from "react";
+import { motion, useReducedMotion, type Transition, type Variants } from "motion/react";
+import { useRef, type CSSProperties, type ReactNode, type Ref } from "react";
+import { useReplayInView } from "./useReplayInView";
 
 /** Shared easing: a soft, architectural ease-out. */
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * Resetting to the hidden state happens only once the element is fully
+ * off-screen (see useReplayInView), so it is instant — never an exit animation.
+ */
+const INSTANT: Transition = { duration: 0 };
 
 const tags = {
   div: motion.div,
@@ -34,13 +41,6 @@ type BaseProps = {
   "aria-labelledby"?: string;
 };
 
-/** Viewport settings: reveal once, slightly before the element is fully in view. */
-const viewport = (amount: number) => ({
-  once: true,
-  amount,
-  margin: "0px 0px -60px 0px",
-});
-
 type FadeInProps = BaseProps & {
   delay?: number;
   /** Starting vertical offset in px (20–40 recommended). */
@@ -50,7 +50,11 @@ type FadeInProps = BaseProps & {
   amount?: number;
 };
 
-/** Fade-up reveal when the element scrolls into view (a.k.a. RevealOnScroll). */
+/**
+ * Fade-up reveal that replays each time the element re-enters the viewport
+ * (a.k.a. RevealOnScroll). Uses plain targets rather than named variants so
+ * nested StaggerItems never inherit from it by accident.
+ */
 export function FadeIn({
   as = "div",
   delay = 0,
@@ -61,12 +65,19 @@ export function FadeIn({
   ...rest
 }: FadeInProps) {
   const Component = tags[as] as typeof motion.div;
+  const ref = useRef<HTMLElement>(null);
+  const shown = useReplayInView(ref, { amount });
+  const reduceMotion = useReducedMotion();
+
   return (
     <Component
+      ref={ref as Ref<HTMLDivElement>}
       initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewport(amount)}
-      transition={{ duration, delay, ease: EASE_OUT }}
+      animate={
+        shown
+          ? { opacity: 1, y: 0, transition: reduceMotion ? INSTANT : { duration, delay, ease: EASE_OUT } }
+          : { opacity: 0, y, transition: INSTANT }
+      }
       {...rest}
     >
       {children}
@@ -80,8 +91,19 @@ const groupVariants = (stagger: number, delay: number): Variants => ({
 });
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 26 },
+  hidden: { opacity: 0, y: 26, transition: INSTANT },
   show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE_OUT } },
+};
+
+/**
+ * Reduced motion: no movement or delay. `hidden` must match `itemVariants.hidden`
+ * exactly — it is the server-rendered initial style, so a different shape would
+ * cause a hydration mismatch for reduced-motion users.
+ */
+const reducedGroupVariants: Variants = { hidden: {}, show: {} };
+const reducedItemVariants: Variants = {
+  hidden: { opacity: 0, y: 26, transition: INSTANT },
+  show: { opacity: 1, y: 0, transition: INSTANT },
 };
 
 type StaggerGroupProps = BaseProps & {
@@ -91,7 +113,7 @@ type StaggerGroupProps = BaseProps & {
   amount?: number;
 };
 
-/** Parent that reveals its `StaggerItem` children one after another. */
+/** Parent that reveals its `StaggerItem` children one after another, on every re-entry. */
 export function StaggerGroup({
   as = "div",
   stagger = 0.1,
@@ -101,12 +123,16 @@ export function StaggerGroup({
   ...rest
 }: StaggerGroupProps) {
   const Component = tags[as] as typeof motion.div;
+  const ref = useRef<HTMLElement>(null);
+  const shown = useReplayInView(ref, { amount });
+  const reduceMotion = useReducedMotion();
+
   return (
     <Component
+      ref={ref as Ref<HTMLDivElement>}
       initial="hidden"
-      whileInView="show"
-      viewport={viewport(amount)}
-      variants={groupVariants(stagger, delay)}
+      animate={shown ? "show" : "hidden"}
+      variants={reduceMotion ? reducedGroupVariants : groupVariants(stagger, delay)}
       {...rest}
     >
       {children}
@@ -117,8 +143,9 @@ export function StaggerGroup({
 /** Child of `StaggerGroup`. Inherits the parent's trigger. */
 export function StaggerItem({ as = "div", children, ...rest }: BaseProps) {
   const Component = tags[as] as typeof motion.div;
+  const reduceMotion = useReducedMotion();
   return (
-    <Component variants={itemVariants} {...rest}>
+    <Component variants={reduceMotion ? reducedItemVariants : itemVariants} {...rest}>
       {children}
     </Component>
   );
@@ -134,16 +161,23 @@ type ImageRevealProps = {
 /**
  * Image reveal: the media fades in while settling from a subtle zoom.
  * Wrap an <Image fill /> or a CSS placeholder; the frame clips the zoom.
+ * Replays on every re-entry.
  */
 export function ImageReveal({ children, className = "", delay = 0 }: ImageRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useReplayInView(ref, { amount: 0.25 });
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div ref={ref} className={`overflow-hidden ${className}`}>
       <motion.div
         className="absolute inset-0"
         initial={{ opacity: 0, scale: 1.06 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={viewport(0.25)}
-        transition={{ duration: 1.1, delay, ease: EASE_OUT }}
+        animate={
+          shown
+            ? { opacity: 1, scale: 1, transition: reduceMotion ? INSTANT : { duration: 1.1, delay, ease: EASE_OUT } }
+            : { opacity: 0, scale: 1.06, transition: INSTANT }
+        }
       >
         {children}
       </motion.div>

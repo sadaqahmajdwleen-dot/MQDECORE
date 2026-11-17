@@ -31,9 +31,14 @@ export default function Parallax({
 
   return (
     <div ref={ref} aria-hidden="true" className={`overflow-hidden ${className}`}>
+      {/*
+        `top` is the same on server and client (avoids a hydration mismatch for
+        reduced-motion users); reduced motion simply keeps the drift at 0, which
+        is exactly the frame everyone sees at the top of the page.
+      */}
       <motion.div
         className="absolute inset-x-0 bottom-0"
-        style={{ top: reduceMotion ? 0 : -distance, y: reduceMotion ? 0 : y }}
+        style={{ top: -distance, y: reduceMotion ? 0 : y }}
       >
         {children}
       </motion.div>

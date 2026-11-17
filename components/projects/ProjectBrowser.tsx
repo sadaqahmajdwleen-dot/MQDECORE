@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
@@ -8,6 +8,7 @@ import { EASE_OUT } from "@/components/motion/Reveal";
 import { MapPinIcon } from "@/components/ui/Icons";
 import { projectCategories, type PortfolioProject } from "@/lib/projects-data";
 import ProjectPlaceholder from "./ProjectPlaceholder";
+import { useReplayInView } from "@/components/motion/useReplayInView";
 
 const ALL = "all";
 
@@ -33,7 +34,8 @@ export function ProjectBrowserView({ projects, urlCategory, isSample }: ViewProp
   const [category, setCategory] = useState(fromUrl);
   const [syncedUrl, setSyncedUrl] = useState(fromUrl);
   const gridRef = useRef<HTMLUListElement>(null);
-  const inView = useInView(gridRef, { once: true, amount: 0.1 });
+  // Replays when the grid re-enters the viewport (shared trigger, see components/motion).
+  const inView = useReplayInView(gridRef, { amount: 0.1 });
 
   if (fromUrl !== syncedUrl) {
     setSyncedUrl(fromUrl);
@@ -88,7 +90,7 @@ export function ProjectBrowserView({ projects, urlCategory, isSample }: ViewProp
               key={project.slug}
               layout
               initial={{ opacity: 0, y: 28 }}
-              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28, transition: { duration: 0 } }}
               exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
               transition={{ duration: 0.65, delay: Math.min(index, 6) * 0.1, ease: EASE_OUT }}
             >

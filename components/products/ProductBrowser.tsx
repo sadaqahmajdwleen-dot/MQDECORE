@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useId, useRef, useState } from "react";
 import { EASE_OUT, FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
@@ -8,6 +8,7 @@ import { ChevronDownIcon, CloseIcon, SearchIcon } from "@/components/ui/Icons";
 import { catalogCategories, getCategory, products } from "@/lib/catalog";
 import CatalogProductCard from "./CatalogProductCard";
 import MaterialPlaceholder from "./MaterialPlaceholder";
+import { useReplayInView } from "@/components/motion/useReplayInView";
 
 const ALL = "all";
 
@@ -40,7 +41,8 @@ export function ProductBrowserView({ urlCategory }: ProductBrowserViewProps) {
   const searchId = useId();
   const gridRef = useRef<HTMLUListElement>(null);
   // First reveal is scroll-triggered; later filter changes animate immediately.
-  const gridInView = useInView(gridRef, { once: true, amount: 0.1 });
+  // Replays when the grid re-enters the viewport (shared trigger, see components/motion).
+  const gridInView = useReplayInView(gridRef, { amount: 0.1 });
   const selectId = useId();
 
   // Follow external URL changes (e.g. picking a category from the navbar menu).
@@ -171,7 +173,7 @@ export function ProductBrowserView({ urlCategory }: ProductBrowserViewProps) {
               key={product.slug}
               layout
               initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={gridInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
+              animate={gridInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.98, transition: { duration: 0 } }}
               exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
               transition={{ duration: 0.6, delay: Math.min(index, 8) * 0.08, ease: EASE_OUT }}
             >
