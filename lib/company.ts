@@ -65,11 +65,11 @@ export const contactFaq: FaqItem[] = [
 ];
 
 /**
- * ⚠️ PLACEHOLDER — business hours not yet confirmed.
+ * Business hours — `null` until confirmed (nothing is shown in the meantime).
  * Phone, email and address come from `footerContent.contact` (lib/site-data.ts);
  * once `verified` is true there, they become tel:/mailto: links and the map embeds.
  */
-export const businessHours = "Business hours to be confirmed";
+export const businessHours: string | null = null; // e.g. "Mon–Fri, 9am–5pm ET" once confirmed
 
 export const projectTypes = [
   "Residential",

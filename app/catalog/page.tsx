@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import CatalogProductCard from "@/components/products/CatalogProductCard";
-import MaterialPlaceholder from "@/components/products/MaterialPlaceholder";
+import ProductCard from "@/components/products/ProductCard";
 import ButtonLink from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import CtaBanner from "@/components/ui/CtaBanner";
-import { ArrowRightIcon, DownloadIcon, FileTextIcon } from "@/components/ui/Icons";
+import { DownloadIcon, FileTextIcon } from "@/components/ui/Icons";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { catalogCategories, catalogDownloads, products } from "@/lib/catalog";
@@ -56,37 +55,14 @@ export default function CatalogPage() {
             stagger={0.08}
             className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
           >
-            {categories.map((category) => (
+            {categories.map((category, index) => (
               <StaggerItem as="li" key={category.slug}>
-                <Link
-                  href={`/products?category=${category.slug}`}
-                  className="group hover-lift flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_8px_26px_-16px_rgba(33,23,17,0.4)] ring-1 ring-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
-                    <div className="zoom-media absolute inset-0">
-                      <MaterialPlaceholder kind={category.placeholder} />
-                    </div>
-                  </div>
-                  <div className="flex flex-1 items-center justify-between gap-3 px-4 py-3.5">
-                    <div className="min-w-0">
-                      <h3 className="text-[13.5px] leading-snug font-semibold text-espresso">
-                        {category.name}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-neutral-500">
-                        {category.count} {category.count === 1 ? "collection" : "collections"}
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gold text-white transition-colors duration-300 group-hover:bg-gold-dark"
-                    >
-                      <ArrowRightIcon
-                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
-                        strokeWidth={2.2}
-                      />
-                    </span>
-                  </div>
-                </Link>
+                <ProductCard
+                  category={{ ...category, href: `/products?category=${category.slug}` }}
+                  index={index + 1}
+                  meta={`${category.count} ${category.count === 1 ? "collection" : "collections"}`}
+                  imageSizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"
+                />
               </StaggerItem>
             ))}
           </StaggerGroup>

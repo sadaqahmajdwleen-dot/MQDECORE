@@ -1,53 +1,110 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
+import ButtonLink from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import SectionHeading from "@/components/ui/SectionHeading";
-import SolutionCard from "@/components/solutions/SolutionCard";
+import { solutionIcons } from "@/components/solutions/SolutionCard";
 import { solutions, solutionsContent } from "@/lib/site-data";
+import { solutionDetails } from "@/lib/solutions-data";
 
+/**
+ * Sector index on an espresso band — an editorial list rather than another
+ * card grid, so it reads differently from the product tiles above it.
+ * A real photo (`solutionsContent.image`) is shown in the left column when
+ * provided; the illustrated reception scene is no longer used here.
+ */
 export default function Solutions() {
   const { eyebrow, title, description, image } = solutionsContent;
+  const summaries = new Map(solutionDetails.map((s) => [s.slug, s.summary]));
 
   return (
-    <section aria-labelledby="solutions-title" className="pb-12 lg:pb-14">
-      <Container>
-        {/* Two columns from lg: image (slightly narrower) | text + cards */}
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1fr)] lg:gap-12">
-          {/* LEFT — landscape image (≈ 2.6:1 on desktop, taller on small screens) */}
-          <ImageReveal className="relative aspect-[16/9] rounded-xl bg-walnut shadow-[0_10px_30px_-14px_rgba(33,23,17,0.45)] md:aspect-[2.2/1] lg:aspect-[2.6/1]">
-            {image ? (
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-              />
-            ) : (
-              <ReceptionPlaceholder />
-            )}
-          </ImageReveal>
+    <section
+      aria-labelledby="solutions-title"
+      className="relative isolate overflow-hidden bg-espresso py-20 sm:py-24 lg:py-28"
+    >
+      {/* Barely-there slat rhythm: a nod to the panels themselves, fading out to the left. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 right-0 -z-10 w-1/2 bg-[repeating-linear-gradient(90deg,transparent_0_38px,rgba(217,161,59,0.05)_38px_40px)] [mask-image:linear-gradient(to_left,black,transparent)]"
+      />
 
-          {/* RIGHT — heading, description, solution cards */}
-          <FadeIn delay={0.1}>
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+          {/* LEFT — heading, description, optional photo, CTA */}
+          <FadeIn className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
               id="solutions-title"
               eyebrow={eyebrow}
               title={title}
-              size="md"
+              description={description}
+              tone="dark"
             />
-            <p className="mt-3 max-w-[540px] text-sm leading-6 text-neutral-700 lg:text-[15px]">
-              {description}
-            </p>
-
-            <StaggerGroup as="ul" stagger={0.08} delay={0.2} className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:gap-4">
-              {solutions.map((solution) => (
-                <StaggerItem as="li" key={solution.slug}>
-                  <SolutionCard solution={solution} />
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
+            {image && (
+              <ImageReveal className="relative mt-8 aspect-[4/3] rounded-[10px] bg-walnut">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 500px, 100vw"
+                  className="object-cover"
+                />
+              </ImageReveal>
+            )}
+            <ButtonLink href="/solutions" variant="outline" className="group mt-8">
+              Explore All Solutions
+              <ArrowRightIcon
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                strokeWidth={2}
+              />
+            </ButtonLink>
           </FadeIn>
+
+          {/* RIGHT — numbered sector index */}
+          <StaggerGroup as="ol" stagger={0.08} delay={0.1} className="border-t border-white/12">
+            {solutions.map((solution, index) => {
+              const Icon = solutionIcons[solution.icon];
+              return (
+                <StaggerItem as="li" key={solution.slug} className="border-b border-white/12">
+                  <Link
+                    href={solution.href}
+                    className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 py-5 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:gap-x-6 sm:py-6"
+                  >
+                    <span className="flex items-center gap-4 sm:gap-5">
+                      <span aria-hidden="true" className="hidden w-6 text-xs font-medium tracking-wider text-white/40 tabular-nums sm:inline-block">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <Icon
+                        aria-hidden="true"
+                        className="size-7 text-gold transition-colors duration-300 group-hover:text-gold-light sm:size-8"
+                        strokeWidth={1.4}
+                      />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-display text-xl text-white transition-colors duration-300 group-hover:text-gold-light sm:text-[1.4rem]">
+                        {solution.name}
+                      </span>
+                      {summaries.get(solution.slug) && (
+                        <span className="mt-1 block text-[13.5px] leading-6 text-white/60">
+                          {summaries.get(solution.slug)}
+                        </span>
+                      )}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white transition-[background-color,border-color,transform] duration-300 group-hover:border-gold group-hover:bg-gold motion-reduce:transition-none"
+                    >
+                      <ArrowRightIcon
+                        className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                        strokeWidth={1.8}
+                      />
+                    </span>
+                  </Link>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
         </div>
       </Container>
     </section>
@@ -55,8 +112,8 @@ export default function Solutions() {
 }
 
 /**
- * CSS-only stand-in for the reference photo: a reception area with a
- * warm wood-slat wall, logo, dark desk and floor-to-ceiling glazing.
+ * CSS-only stand-in for a reception photo: a warm wood-slat wall, logo, dark
+ * desk and floor-to-ceiling glazing. Still used by the About page.
  */
 export function ReceptionPlaceholder() {
   return (

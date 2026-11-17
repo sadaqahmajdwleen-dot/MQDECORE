@@ -2,6 +2,7 @@ import type { ComponentType, SVGProps } from "react";
 import AnimatedCounter from "@/components/motion/AnimatedCounter";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
+import DevNote from "@/components/ui/DevNote";
 import {
   BoxIcon,
   CalendarIcon,
@@ -59,7 +60,7 @@ export default function Statistics({ items = statistics.items }: StatisticsProps
                   />
                 )}
                 <Icon className="size-7 text-gold lg:size-8" strokeWidth={1.6} />
-                <p className="mt-2 text-2xl leading-none font-bold text-navy lg:text-[1.7rem]">
+                <p className="mt-2 text-2xl leading-none font-semibold tracking-tight text-espresso tabular-nums lg:text-[1.7rem]">
                   <AnimatedCounter value={item.value} />
                 </p>
                 <p className="mt-2 text-xs text-neutral-700 lg:text-[13px]">
@@ -69,6 +70,11 @@ export default function Statistics({ items = statistics.items }: StatisticsProps
             );
           })}
         </StaggerGroup>
+        {!statistics.verified && (
+          <DevNote className="mt-3 justify-center">
+            Unverified figures from the design mockup — hidden in production until confirmed (lib/site-data.ts).
+          </DevNote>
+        )}
       </Container>
     </section>
   );

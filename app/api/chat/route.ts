@@ -1,13 +1,16 @@
 /**
  * AI support chat endpoint (Claude via the official Anthropic SDK).
  *
- *   GET  /api/chat  → { configured: boolean }  (no secrets exposed)
+ *   GET  /api/chat  → { status: "online" | "unconfigured" | "unavailable" }
  *   POST /api/chat  → { reply: string }        body: { messages: {role, content}[] }
  *
  * Configuration (server-side env, see .env.example):
- *   ANTHROPIC_API_KEY  required to enable AI replies
+ *   ANTHROPIC_API_KEY  required to enable AI replies (never exposed to the browser)
  *   ANTHROPIC_MODEL    optional, defaults to claude-opus-5-5
- * Without a key the widget shows a "not connected" state; nothing is simulated.
+ *
+ * "online" is only reported after the key and model have been verified against
+ * the Anthropic API (a free Models API lookup, cached briefly) — never on the
+ * mere presence of a key. Without a key nothing is simulated.
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { connection } from "next/server";
@@ -29,22 +32,73 @@ const MAX_MESSAGES = 16;
 const MAX_MESSAGE_CHARS = 1_000;
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
+type ServiceStatus = "online" | "unconfigured" | "unavailable";
 
 let client: Anthropic | null = null;
 function getClient() {
   // Created lazily so the build never needs an API key.
-  client ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 60_000, maxRetries: 1 });
+  client ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 30_000, maxRetries: 1 });
   return client;
 }
 
 const isConfigured = () => Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+const getModel = () => process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 
 const json = (body: unknown, status = 200, headers?: HeadersInit) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
+/**
+ * Health check cache: verified "online" results are reused for 10 minutes,
+ * failures for 1 minute, so the widget doesn't hit the API on every open.
+ */
+let health: { status: ServiceStatus; checkedAt: number } | null = null;
+const HEALTH_TTL_OK = 10 * 60_000;
+const HEALTH_TTL_FAIL = 60_000;
+
+/** Server-side log line describing why the API refused us (no secrets). */
+function describeFailure(error: unknown): string {
+  if (error instanceof Anthropic.AuthenticationError) return "API key rejected — check ANTHROPIC_API_KEY.";
+  if (error instanceof Anthropic.PermissionDeniedError) return "API key lacks permission for this model/workspace.";
+  if (error instanceof Anthropic.NotFoundError) return `Model "${getModel()}" not found — check ANTHROPIC_MODEL.`;
+  if (error instanceof Anthropic.APIError && (error.type === "billing_error" || error.status === 402)) {
+    return "Billing problem (insufficient credits) — check the Anthropic Console plan & billing.";
+  }
+  if (error instanceof Anthropic.APIConnectionTimeoutError) return "Request to the Anthropic API timed out.";
+  if (error instanceof Anthropic.APIConnectionError) return "Could not reach the Anthropic API (network).";
+  if (error instanceof Anthropic.APIError) return `Anthropic API error ${error.status ?? "(no status)"}: ${error.message}`;
+  return `Unexpected error: ${error instanceof Error ? error.message : String(error)}`;
+}
+
+/** Configuration problems that won't fix themselves by retrying. */
+function isConfigFailure(error: unknown) {
+  return (
+    error instanceof Anthropic.AuthenticationError ||
+    error instanceof Anthropic.PermissionDeniedError ||
+    error instanceof Anthropic.NotFoundError ||
+    (error instanceof Anthropic.APIError && (error.type === "billing_error" || error.status === 402))
+  );
+}
+
+async function checkHealth(): Promise<ServiceStatus> {
+  if (!isConfigured()) return "unconfigured";
+  const now = Date.now();
+  if (health && now - health.checkedAt < (health.status === "online" ? HEALTH_TTL_OK : HEALTH_TTL_FAIL)) {
+    return health.status;
+  }
+  try {
+    // Free lookup: validates the key and that the configured model exists.
+    await getClient().models.retrieve(getModel(), null, { timeout: 8_000, maxRetries: 0 });
+    health = { status: "online", checkedAt: now };
+  } catch (error) {
+    console.error(`[chat] Health check failed: ${describeFailure(error)}`);
+    health = { status: "unavailable", checkedAt: now };
+  }
+  return health.status;
+}
+
 export async function GET() {
   await connection(); // evaluate env at request time, not at build
-  return json({ configured: isConfigured() });
+  return json({ status: await checkHealth() });
 }
 
 const INVALID = "Invalid request.";
@@ -88,6 +142,9 @@ function isSameOrigin(request: Request) {
   }
 }
 
+const OFFLINE_MESSAGE =
+  "Our assistant is unavailable right now. Please use our contact form at /contact and our team will help you directly.";
+
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return json({ error: "forbidden" }, 403);
 
@@ -117,7 +174,7 @@ export async function POST(request: Request) {
   if ("error" in parsed) return json({ error: "invalid", message: parsed.error }, 400);
   const { messages } = parsed;
 
-  const model = process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
+  const model = getModel();
   const useFallbacks = FALLBACK_MODELS.has(model);
 
   try {
@@ -149,20 +206,29 @@ export async function POST(request: Request) {
     if (!reply) {
       return json({ error: "empty", message: "I couldn't generate a reply. Please try rephrasing your question." }, 502);
     }
+    health = { status: "online", checkedAt: Date.now() };
     return json({ reply });
   } catch (error) {
+    console.error(`[chat] ${describeFailure(error)}`);
+
+    // Key, model or billing problems: report the service as offline so the
+    // widget stops showing "Online" and stops accepting messages.
+    if (isConfigFailure(error)) {
+      health = { status: "unavailable", checkedAt: Date.now() };
+      return json({ error: "offline", message: OFFLINE_MESSAGE }, 503);
+    }
     if (error instanceof Anthropic.RateLimitError) {
       return json({ error: "busy", message: "Our assistant is busy right now. Please try again in a minute." }, 503);
     }
-    if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) {
-      console.error("[chat] Anthropic credentials rejected — check ANTHROPIC_API_KEY.");
-      return json({ error: "unavailable", message: "The assistant is temporarily unavailable." }, 503);
+    if (error instanceof Anthropic.APIConnectionTimeoutError) {
+      return json({ error: "timeout", message: "The assistant took too long to respond. Please try again." }, 504);
     }
-    if (error instanceof Anthropic.APIError) {
-      console.error(`[chat] Anthropic API error ${error.status ?? "(no status)"}: ${error.message}`);
-      return json({ error: "unavailable", message: "The assistant is temporarily unavailable. Please try again." }, 502);
+    if (error instanceof Anthropic.APIConnectionError || error instanceof Anthropic.APIError) {
+      return json(
+        { error: "temporary", message: "The assistant is temporarily unavailable. Please try again in a moment." },
+        503,
+      );
     }
-    console.error("[chat] Unexpected error:", error instanceof Error ? error.message : error);
-    return json({ error: "unavailable", message: "Something went wrong. Please try again." }, 500);
+    return json({ error: "temporary", message: "Something went wrong. Please try again." }, 500);
   }
 }

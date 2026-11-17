@@ -20,7 +20,8 @@ import { quoteLink } from "@/lib/site-data";
 import { getWhatsAppUrl } from "@/lib/support-config";
 import monogram from "@/public/logo/mq-monogram-gold.png";
 
-type Status = "idle" | "checking" | "online" | "unconfigured" | "error";
+/** `unavailable`: key/model/billing rejected by the API. `error`: status check itself failed. */
+type Status = "idle" | "checking" | "online" | "unconfigured" | "unavailable" | "error";
 
 type Message = {
   id: number;
@@ -34,7 +35,7 @@ type Message = {
 
 type QuickReply = { label: string; href: string; reply: string };
 
-const GREETING = "Welcome to MQ Modern Decor! How can I help you transform your space today?";
+const GREETING = "Welcome to MQ Modern Decor! How can I help you find the right materials for your space?";
 const MAX_CHARS = 1000;
 const HISTORY_LIMIT = 12;
 
@@ -108,8 +109,11 @@ export default function ChatWidget() {
     try {
       const res = await fetch("/api/chat", { cache: "no-store" });
       if (!res.ok) throw new Error(String(res.status));
-      const data = (await res.json()) as { configured?: boolean };
-      setStatus(data.configured ? "online" : "unconfigured");
+      const data = (await res.json()) as { status?: string };
+      // "Online" only when the server verified the key and model against the API.
+      setStatus(
+        data.status === "online" ? "online" : data.status === "unconfigured" ? "unconfigured" : "unavailable",
+      );
     } catch {
       setStatus("error");
     }
@@ -119,7 +123,7 @@ export default function ChatWidget() {
     setOpen(true);
     // Greeting + status check happen on first open (client-only: no hydration risk).
     if (messages.length === 0) setMessages([makeMessage("assistant", GREETING)]);
-    if (status === "idle" || status === "error") void checkStatus();
+    if (status === "idle" || status === "error" || status === "unavailable") void checkStatus();
   };
 
   const closeChat = useCallback(() => setOpen(false), []);
@@ -194,6 +198,7 @@ export default function ChatWidget() {
         setMessages((prev) => [...prev, makeMessage("assistant", data.reply!, { history: true })]);
       } else {
         if (data.error === "unconfigured") setStatus("unconfigured");
+        if (data.error === "offline") setStatus("unavailable");
         // Leave the failed question out of future history so the thread stays valid.
         setMessages((prev) => [
           ...prev.map((m) => (m.id === userMessage.id ? { ...m, history: false } : m)),
@@ -243,14 +248,15 @@ export default function ChatWidget() {
     idle: "",
     checking: "Connecting…",
     online: "Online",
-    unconfigured: "Demo mode · AI not connected",
+    unconfigured: "AI assistant not connected",
+    unavailable: "Offline",
     error: "Unavailable",
   };
   const placeholder = online
     ? "Type your message..."
     : status === "checking"
       ? "Connecting…"
-      : "AI chat is not available yet";
+      : "Typed chat is unavailable right now";
 
   return (
     <>
@@ -346,6 +352,12 @@ export default function ChatWidget() {
                     The options below still work, or reach our team through the contact page.
                   </Notice>
                 )}
+                {status === "unavailable" && (
+                  <Notice>
+                    Our assistant is offline right now. The options below still work, or send our
+                    team a message through the contact page.
+                  </Notice>
+                )}
                 {status === "error" && (
                   <Notice>
                     We couldn&apos;t reach the assistant.{" "}
@@ -364,12 +376,12 @@ export default function ChatWidget() {
                     <span className="sr-only">MQ Decor Assistant is typing…</span>
                     <span
                       aria-hidden="true"
-                      className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-[#efe8de] px-4 py-3"
+                      className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 ring-1 ring-black/[0.05]"
                     >
                       {[0, 150, 300].map((delay) => (
                         <span
                           key={delay}
-                          className="size-1.5 animate-pulse rounded-full bg-walnut/60 motion-reduce:animate-none"
+                          className="size-1.5 animate-bounce rounded-full bg-walnut/55 [animation-duration:1s] motion-reduce:animate-none"
                           style={{ animationDelay: `${delay}ms` }}
                         />
                       ))}
@@ -379,13 +391,13 @@ export default function ChatWidget() {
               </ol>
 
               {showQuickReplies && (
-                <ul aria-label="Suggested actions" className="mt-4 flex flex-col items-end gap-2">
+                <ul aria-label="Suggested actions" className="mt-4 grid grid-cols-2 gap-2">
                   {QUICK_REPLIES.map((item) => (
                     <li key={item.label}>
                       <button
                         type="button"
                         onClick={() => handleQuickReply(item)}
-                        className="rounded-full border border-[#8a6446] bg-white px-4 py-1.5 text-[13px] font-medium text-[#6b4a31] transition-[background-color,color,box-shadow] duration-200 hover:bg-[#8a6446] hover:text-white hover:shadow-[0_6px_14px_-8px_rgba(107,74,49,0.8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                        className="flex h-full w-full items-center rounded-xl border border-[#8a6446]/30 bg-white px-3 py-2.5 text-left text-[12.5px] leading-snug font-medium text-[#6b4a31] transition-[background-color,border-color,color] duration-200 hover:border-walnut hover:bg-walnut hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                       >
                         {item.label}
                       </button>
@@ -446,10 +458,10 @@ function MessageBubble({ message, onLinkClick }: { message: Message; onLinkClick
       <div
         className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-[1.55] break-words whitespace-pre-wrap ${
           mine
-            ? "rounded-br-md bg-[#6b4a31] text-white"
+            ? "rounded-br-md bg-walnut text-white"
             : message.tone === "error"
               ? "rounded-bl-md border border-red-200 bg-red-50 text-red-900"
-              : "rounded-bl-md bg-[#efe8de] text-espresso"
+              : "rounded-bl-md bg-white text-espresso shadow-[0_2px_8px_-4px_rgba(33,23,17,0.18)] ring-1 ring-black/[0.05]"
         }`}
       >
         <span className="sr-only">{mine ? "You said: " : "MQ Decor Assistant said: "}</span>

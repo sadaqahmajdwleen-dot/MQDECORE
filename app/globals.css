@@ -178,7 +178,9 @@ body {
     color 250ms ease;
 }
 .link-draw:hover,
-.link-draw:focus-visible {
+.link-draw:focus-visible,
+.group:hover .link-draw,
+.group:focus-visible .link-draw {
   background-size: 100% 1px;
 }
 

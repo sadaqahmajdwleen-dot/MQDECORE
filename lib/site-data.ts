@@ -122,6 +122,8 @@ export type ProductCategory = {
 export const productCollectionsContent = {
   eyebrow: "Our Products",
   title: "Explore Our Wall Panel Collections",
+  description:
+    "Six material families for feature walls, interiors and facades — from warm acoustic slats to marble, stone and fluted finishes.",
   viewAll: { label: "View All Products", href: "/products" },
 };
 
@@ -148,7 +150,7 @@ export const solutionsContent = {
   eyebrow: "Solutions & Industry",
   title: "Tailored Solutions for Every Space",
   description:
-    "From homes and offices to retail and large commercial projects, our wall and ceiling partners deliver lasting performance and style.",
+    "From private homes to offices, hotels and public buildings, we help you choose wall and ceiling finishes that suit how each space is used.",
   /** Real photo of a reception/lobby (add later, e.g. `/images/solutions/reception.jpg`). */
   image: undefined as { src: string; alt: string } | undefined,
 };
@@ -200,8 +202,10 @@ export type ProjectPlaceholderKind = "office" | "retail" | "hospitality" | "resi
 
 export type ProjectHighlight = {
   slug: string;
-  /** Category label shown on the card. */
+  /** Space type shown as the card title. */
   name: string;
+  /** Sector shown above the title (matches a /projects filter). */
+  category: string;
   /**
    * Destination once the route exists (e.g. `/projects/office-spaces`).
    * Leave undefined until then — the card renders without a link, never a broken one.
@@ -213,9 +217,22 @@ export type ProjectHighlight = {
   placeholder: ProjectPlaceholderKind;
 };
 
+/**
+ * The homepage gallery shows illustrated applications, not completed MQ
+ * projects, so the copy says so. Once genuine project photography exists
+ * (real `image` on each highlight), set `verified: true` and restore project-led
+ * wording such as "Real Spaces, Real Results".
+ */
 export const projectsContent = {
-  eyebrow: "Our Projects",
-  title: "Real Spaces, Real Results",
+  verified: false,
+  eyebrow: "Applications",
+  title: "Designed for Every Kind of Space",
+  description:
+    "Where our wall panels are typically specified — from offices and retail interiors to hotels and private homes.",
+  /** Shown while the cards use illustrations rather than project photos. */
+  illustrationNote: "Illustrations show typical applications, not completed client projects.",
+  verifiedEyebrow: "Our Projects",
+  verifiedTitle: "Real Spaces, Real Results",
   viewAll: {
     label: "View All Projects",
     href: "/projects" as string | undefined,
@@ -223,10 +240,10 @@ export const projectsContent = {
 };
 
 export const projectHighlights: ProjectHighlight[] = [
-  { slug: "office-spaces", name: "Office Spaces", href: "/projects?category=commercial", placeholder: "office" },
-  { slug: "retail-stores", name: "Retail Stores", href: "/projects?category=commercial", placeholder: "retail" },
-  { slug: "hospitality", name: "Hospitality", href: "/projects?category=hospitality", placeholder: "hospitality" },
-  { slug: "residential", name: "Residential", href: "/projects?category=residential", placeholder: "residential" },
+  { slug: "office-spaces", name: "Office Spaces", category: "Commercial", href: "/projects?category=commercial", placeholder: "office" },
+  { slug: "hospitality", name: "Hotels & Restaurants", category: "Hospitality", href: "/projects?category=hospitality", placeholder: "hospitality" },
+  { slug: "retail-stores", name: "Retail Stores", category: "Commercial", href: "/projects?category=commercial", placeholder: "retail" },
+  { slug: "residential", name: "Private Homes", category: "Residential", href: "/projects?category=residential", placeholder: "residential" },
 ];
 
 export type Testimonial = {
@@ -329,8 +346,9 @@ export type SocialLink = {
 };
 
 export const footerContent = {
-  description: "Premium wall panels for modern spaces.",
-  // ⚠️ No verified social profiles yet — icons render as non-interactive placeholders.
+  description:
+    "Premium wall panels and ceiling solutions for residential, commercial and hospitality interiors.",
+  // ⚠️ No verified social profiles yet — icons without `href` are not rendered.
   social: [
     { platform: "linkedin", label: "LinkedIn" },
     { platform: "instagram", label: "Instagram" },

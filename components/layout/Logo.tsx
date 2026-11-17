@@ -21,7 +21,7 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
     <Link
       href="/"
       aria-label={`${siteConfig.name} — Home`}
-      className={`block shrink-0 ${className}`}
+      className={`block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${className}`}
     >
       <Image
         src={stacked ? stackedGold : horizontalWhite}

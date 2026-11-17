@@ -1,6 +1,7 @@
 import ButtonLink from "@/components/ui/Button";
 import { FadeIn } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
+import DevNote from "@/components/ui/DevNote";
 import DottedUsMap from "@/components/ui/DottedUsMap";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -16,8 +17,13 @@ export default function NationwideCoverage() {
   }
 
   return (
-    <section aria-labelledby="coverage-title" className="pb-12 lg:pb-14">
+    <section aria-labelledby="coverage-title" className="pt-20 lg:pt-28">
       <Container>
+        {!verified && (
+          <DevNote className="mb-3">
+            Unconfirmed coverage claims — this block is hidden in production until verified.
+          </DevNote>
+        )}
         {/*
           Mobile: one column (text → map → features).
           Tablet (md): 2 columns — text and features on the left, map on the right.

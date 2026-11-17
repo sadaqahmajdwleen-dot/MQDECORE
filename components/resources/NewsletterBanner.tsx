@@ -2,9 +2,16 @@ import NewsletterForm from "@/components/forms/NewsletterForm";
 import { FadeIn } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import { MailIcon } from "@/components/ui/Icons";
+import { isNewsletterConnected } from "@/lib/integrations";
 
-/** Dark "Get the Latest Design Tips" sign-up band. */
+/**
+ * Dark "Get the Latest Design Tips" sign-up band.
+ * Hidden until NEWSLETTER_WEBHOOK_URL is configured, so visitors never meet a
+ * form that cannot actually subscribe them.
+ */
 export default function NewsletterBanner() {
+  if (!isNewsletterConnected()) return null;
+
   return (
     <section aria-labelledby="newsletter-title" className="py-14 lg:py-20">
       <Container>

@@ -1,10 +1,10 @@
 /**
  * Customer-support channel configuration (WhatsApp button + AI chat widget).
  *
- * WHATSAPP — no verified company number exists in the project yet
- * (see `footerContent.contact` in lib/site-data.ts). Set it with:
+ * WHATSAPP — the official company number (+1 331-280-2344) is configured in
+ * `.env.local` (git-ignored); set the same variable on the hosting platform:
  *
- *   NEXT_PUBLIC_WHATSAPP_NUMBER=15551234567
+ *   NEXT_PUBLIC_WHATSAPP_NUMBER=13312802344
  *
  * Use the full international number, digits only (country code first, no "+",
  * spaces or leading zeros) — the format https://wa.me/ expects. It is inlined
@@ -13,7 +13,7 @@
  */
 
 export const whatsappPrefill =
-  "Hello MQ Modern Decor, I would like to know more about your products and services.";
+  "Hello MQ Modern Decor, I would like to know more about your products and request a quote.";
 
 /** Returns the wa.me URL, or `null` when no valid number is configured. */
 export function getWhatsAppUrl(): string | null {

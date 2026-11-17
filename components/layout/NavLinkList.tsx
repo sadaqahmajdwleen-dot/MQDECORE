@@ -21,15 +21,19 @@ export function isActive(pathname: string | null, href: string) {
 export default function NavLinkList({ links, pathname }: NavLinkListProps) {
   return (
     <nav aria-label="Main navigation" className="hidden lg:block">
-      <ul className="flex items-center gap-4 xl:gap-6">
+      <ul className="flex items-center gap-4 xl:gap-7">
         {links.map((link) => {
           const active = isActive(pathname, link.href);
           return (
             <li key={link.href} className="group/item relative">
+              {/*
+                Active page: gold text + thin gold underline (no box). The outline
+                below appears only for keyboard focus (:focus-visible), never on click.
+              */}
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex items-center gap-1 py-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:text-gold hover:after:scale-x-100 ${
+                className={`relative flex items-center gap-1 rounded-sm py-2 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0.5 after:h-[1.5px] after:origin-left after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:text-gold-light hover:after:scale-x-100 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:after:transition-none ${
                   active ? "text-gold-light after:scale-x-100" : "text-white/90 after:scale-x-0"
                 }`}
               >
@@ -43,16 +47,16 @@ export default function NavLinkList({ links, pathname }: NavLinkListProps) {
               </Link>
 
               {link.children && (
-                <div className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-300 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100 motion-reduce:transition-none">
+                <div className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100 motion-reduce:transition-none">
                   <ul
                     aria-label={`${link.label} menu`}
-                    className="w-56 overflow-hidden rounded-lg bg-white py-2 shadow-[0_20px_44px_-18px_rgba(33,23,17,0.55)] ring-1 ring-black/5"
+                    className="w-60 overflow-hidden rounded-lg border-t-2 border-gold bg-white py-2 shadow-[0_20px_44px_-18px_rgba(33,23,17,0.55)] ring-1 ring-black/5"
                   >
                     {link.children.map((child) => (
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className="flex items-center justify-between px-4 py-2 text-[13px] text-espresso transition-colors hover:bg-cream hover:text-gold-dark focus-visible:bg-cream focus-visible:text-gold-dark focus-visible:outline-none"
+                          className="flex items-center justify-between px-5 py-2.5 text-[13px] text-espresso transition-[background-color,color,padding] duration-200 hover:bg-cream hover:pl-6 hover:text-gold-dark focus-visible:bg-cream focus-visible:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset motion-reduce:hover:pl-5"
                         >
                           {child.label}
                         </Link>
