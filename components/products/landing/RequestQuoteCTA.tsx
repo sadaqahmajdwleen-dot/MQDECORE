@@ -4,7 +4,7 @@ import { FadeIn } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { getWhatsAppUrl } from "@/lib/support-config";
-import interior from "@/public/images/hero-luxury-living-room.png";
+import interior from "@/public/images/brand/interior-living-room.jpg";
 
 /** Closing call to action over interior photography: contact form (always) and WhatsApp (when configured). */
 export default function RequestQuoteCTA() {

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import HeroPhoto from "@/components/ui/HeroPhoto";
+import logoWall from "@/public/images/brand/mq-decor-logo-wall.jpg";
 import { ReceptionPlaceholder } from "@/components/home/Solutions";
 import AnimatedCounter from "@/components/motion/AnimatedCounter";
 import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
@@ -30,7 +32,7 @@ export default function AboutPage() {
         title="About MQ Decore"
         subtitle="Luxury. Quality. Innovation."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
-        backdrop={<ReceptionPlaceholder />}
+        backdrop={<HeroPhoto src={logoWall} position="55% center" />}
       />
 
       {/* Story */}

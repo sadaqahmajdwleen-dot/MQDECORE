@@ -152,23 +152,6 @@ body {
   }
 }
 
-/*
- * The approved homepage Hero keeps its original colours exactly: this scope
- * restores the previous token values for that one section. `display: contents`
- * means the wrapper adds no box, so the Hero's layout is untouched.
- */
-.legacy-hero-palette {
-  display: contents;
-  --color-espresso: #211711;
-  --color-umber: #2b1f17;
-  --color-walnut: #3d2c20;
-  --color-gold: #d9a13b;
-  --color-gold-light: #e6b65c;
-  --color-gold-dark: #b98526;
-  --color-on-gold: #ffffff;
-  --color-gold-hover: #b98526;
-}
-
 /* Hero copy: add `style={{ "--d": "120ms" }}` to stagger siblings. */
 .hero-enter {
   animation: mq-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;

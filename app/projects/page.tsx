@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import HeroPhoto from "@/components/ui/HeroPhoto";
+import interiorLounge from "@/public/images/brand/interior-lounge.jpg";
 import { Suspense } from "react";
 import { FadeIn } from "@/components/motion/Reveal";
 import { ProjectBrowser, ProjectBrowserView } from "@/components/projects/ProjectBrowser";
-import ProjectPlaceholder from "@/components/projects/ProjectPlaceholder";
 import ButtonLink from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import CtaBanner from "@/components/ui/CtaBanner";
@@ -28,7 +29,7 @@ export default function ProjectsPage() {
         title="Our Projects"
         subtitle="Real Spaces. Real Results."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
-        backdrop={<ProjectPlaceholder kind="office" />}
+        backdrop={<HeroPhoto src={interiorLounge} position="center" />}
       />
 
       <section aria-label="Project portfolio" className="pt-14 pb-4 lg:pt-16">

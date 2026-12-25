@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import HeroPhoto from "@/components/ui/HeroPhoto";
+import interiorOliveCorner from "@/public/images/brand/interior-olive-corner.jpg";
 import Link from "next/link";
 import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import MaterialPlaceholder from "@/components/products/MaterialPlaceholder";
@@ -28,7 +30,7 @@ export default function SolutionsPage() {
         title="Our Solutions"
         subtitle="Tailored for every space."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
-        backdrop={<ProjectPlaceholder kind="hospitality" />}
+        backdrop={<HeroPhoto src={interiorOliveCorner} position="center" />}
       />
 
       {/* Solution categories */}

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import HeroPhoto from "@/components/ui/HeroPhoto";
+import interiorLivingRoom from "@/public/images/brand/interior-living-room.jpg";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import CatalogProductCard from "@/components/products/CatalogProductCard";
 import ProductCard from "@/components/products/ProductCard";
@@ -42,6 +44,7 @@ export default function CatalogPage() {
         }
         subtitle="Every MQ Modern Decor collection in one place — from wall panels and mirrors to greenery, lighting and professional supplies."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Catalog" }]}
+        backdrop={<HeroPhoto src={interiorLivingRoom} position="62% center" />}
       />
 
       {/* 1 — Product categories */}

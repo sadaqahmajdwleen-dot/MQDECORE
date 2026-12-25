@@ -37,7 +37,8 @@ export default function Hero({ backgroundImage }: HeroProps) {
       <div className="absolute inset-0 -z-10">
         {/* Subtle parallax drift + slow settle-in zoom on load */}
         <Parallax distance={90}>
-          <div className="hero-bg-enter absolute inset-0">
+          {/* Desktop: the photo starts below the navbar so the MQ DECOR wall logo stays clear of the menu. */}
+          <div className="hero-bg-enter absolute inset-0 lg:top-[76px]">
         {backgroundImage ? (
           <Image
             src={backgroundImage.src}
@@ -47,8 +48,8 @@ export default function Hero({ backgroundImage }: HeroProps) {
             preload
             sizes="100vw"
             placeholder={typeof backgroundImage.src === "string" ? "empty" : "blur"}
-            // Narrow screens crop the sides: keep the sofa + marble feature wall in frame.
-            className="object-cover object-[74%_center] sm:object-[66%_center] lg:object-center"
+            // Narrow screens crop the sides: keep the sofa and the MQ DECOR logo wall in frame.
+            className="object-cover object-[62%_center] sm:object-[58%_top] lg:object-top"
           />
         ) : (
           <HeroPlaceholder />
@@ -60,7 +61,7 @@ export default function Hero({ backgroundImage }: HeroProps) {
           the sofa and marble wall. Stop positions must stay in ascending order
           (from < via < to), otherwise the gradient collapses into a hard edge.
         */}
-        <div className="absolute inset-0 bg-linear-to-r from-espresso/95 via-espresso/70 to-transparent lg:from-espresso/90 lg:via-espresso/50 lg:via-30% lg:to-60%" />
+        <div className="absolute inset-0 bg-linear-to-r from-espresso/95 via-espresso/70 to-transparent lg:from-espresso/90 lg:via-espresso/45 lg:via-28% lg:to-52%" />
       </div>
 
       {/* Bottom padding leaves room for the curve and the overlapping Statistics card (next phase). */}
@@ -72,7 +73,7 @@ export default function Hero({ backgroundImage }: HeroProps) {
 
           <h1
             id="hero-title"
-            className="hero-enter mt-3 font-display text-[2.4rem] leading-[1.08] font-semibold text-white sm:text-5xl lg:text-[3.25rem]"
+            className="hero-enter mt-3 font-display text-[2.4rem] leading-[1.08] font-semibold text-cream sm:text-5xl lg:text-[3.25rem]"
             style={delay(160)}
           >
             {titleLines.map((line) => (
@@ -80,7 +81,7 @@ export default function Hero({ backgroundImage }: HeroProps) {
                 {line}
               </span>
             ))}
-            <span className="block text-gold">{titleHighlight}</span>
+            <span className="block text-gold-light">{titleHighlight}</span>
           </h1>
 
           <p className="hero-enter mt-4 text-sm leading-6 text-white/90 lg:text-[15px]" style={delay(320)}>

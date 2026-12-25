@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import HeroPhoto from "@/components/ui/HeroPhoto";
+import interiorShelves from "@/public/images/brand/interior-gold-shelves.jpg";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import ContactForm, { ContactFormFromUrl } from "@/components/forms/ContactForm";
 import FAQ from "@/components/home/FAQ";
 import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
-import ProjectPlaceholder from "@/components/projects/ProjectPlaceholder";
 import Container from "@/components/ui/Container";
 import {
   ArrowRightIcon,
@@ -106,7 +107,7 @@ export default function ContactPage() {
         title="Contact Us"
         subtitle="Let's bring your vision to life."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
-        backdrop={<ProjectPlaceholder kind="hospitality" />}
+        backdrop={<HeroPhoto src={interiorShelves} position="center" />}
       />
 
       {/* Contact details */}

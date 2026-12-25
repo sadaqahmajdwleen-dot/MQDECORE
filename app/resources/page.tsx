@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import HeroPhoto from "@/components/ui/HeroPhoto";
+import interiorMarbleWall from "@/public/images/brand/interior-marble-wall.jpg";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
-import MaterialPlaceholder from "@/components/products/MaterialPlaceholder";
 import ArticleCard from "@/components/resources/ArticleCard";
 import NewsletterBanner from "@/components/resources/NewsletterBanner";
 import Container from "@/components/ui/Container";
@@ -21,7 +22,7 @@ export default function ResourcesPage() {
         title="Resources & Blog"
         subtitle="Expert insights. Design ideas."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Resources" }]}
-        backdrop={<MaterialPlaceholder kind="pvcMarble" />}
+        backdrop={<HeroPhoto src={interiorMarbleWall} position="center" />}
       />
 
       <section aria-label="Articles" className="pt-14 lg:pt-16">
