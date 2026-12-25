@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/ui/Icons";
 import { getCategory, type Product } from "@/lib/catalog";
 import ProductMedia from "./ProductMedia";
 
@@ -7,67 +6,61 @@ type CatalogProductCardProps = {
   product: Product;
   imageSizes?: string;
   headingLevel?: "h2" | "h3";
-  /** Shows a “Request a quote” action next to “View details”. */
+  /** Shows the “Request a Quote” button under “View Details”. */
   showQuote?: boolean;
 };
 
 /**
- * Product tile used by the catalog, New Arrivals, related products and the
- * solution pages. The title link stretches over the whole card; the quote link
- * sits above it, so the two actions never nest.
+ * Product card shared by the catalog, New Arrivals, related products, the
+ * Catalog page and solution pages: photo, item code, exact product name,
+ * category, then “View Details” and (optionally) “Request a Quote”.
  */
 export default function CatalogProductCard({
   product,
-  imageSizes = "(min-width: 1280px) 300px, (min-width: 768px) 30vw, 48vw",
+  imageSizes = "(min-width: 1280px) 280px, (min-width: 768px) 30vw, 48vw",
   headingLevel: Heading = "h3",
   showQuote = false,
 }: CatalogProductCardProps) {
   const cover = product.gallery[0];
   const category = getCategory(product.category);
   const isPhoto = Boolean(cover?.image);
+  const href = `/products/${product.slug}`;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-md bg-white ring-1 ring-[#e7dfd0] transition-[box-shadow,transform] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_22px_44px_-26px_rgba(21,19,17,0.55)] hover:ring-antique/60 has-[.card-link:focus-visible]:outline-2 has-[.card-link:focus-visible]:outline-offset-4 has-[.card-link:focus-visible]:outline-antique motion-reduce:hover:translate-y-0">
-      <div className={`relative aspect-[4/5] overflow-hidden ${isPhoto ? "bg-white" : "bg-neutral-200"}`}>
-        <div className="zoom-media absolute inset-0">
-          {cover && <ProductMedia view={cover} sizes={imageSizes} alt="" />}
-        </div>
-        <span aria-hidden="true" className="absolute inset-x-4 bottom-0 h-px bg-linear-to-r from-transparent via-antique/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      </div>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-[0_14px_34px_-24px_rgba(21,19,17,0.55)] ring-1 ring-[#e7dfd0] transition-[box-shadow,transform] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_26px_50px_-28px_rgba(21,19,17,0.6)] hover:ring-gold/60 motion-reduce:hover:translate-y-0">
+      <Link href={href} tabIndex={-1} aria-hidden="true" className={`relative block aspect-square overflow-hidden ${isPhoto ? "bg-white" : "bg-neutral-200"}`}>
+        <span className="zoom-media absolute inset-0">{cover && <ProductMedia view={cover} sizes={imageSizes} alt="" />}</span>
+      </Link>
 
-      <div className="flex flex-1 flex-col border-t border-[#efe8da] px-3.5 pt-3 pb-3.5 sm:px-4 sm:pt-3.5 sm:pb-4">
-        {category && (
-          <p className="truncate text-[10px] font-semibold tracking-[0.16em] text-antique-deep uppercase sm:text-[10.5px]">
-            {category.name}
+      <div className="flex flex-1 flex-col border-t border-[#efe8da] px-3 pt-3 pb-3 sm:px-3.5 sm:pt-3.5 sm:pb-3.5">
+        {product.code && (
+          <p className="text-[11px] font-medium tracking-[0.08em] text-gold-dark tabular-nums">
+            <span className="sr-only">Item code </span>
+            {product.code}
           </p>
         )}
-        <Heading className="mt-1.5 font-display text-[14px] leading-snug font-semibold text-onyx sm:text-[15px]">
-          <Link
-            href={`/products/${product.slug}`}
-            className="card-link after:absolute after:inset-0 after:z-0 focus-visible:outline-none"
-          >
+        <Heading className="mt-1 font-display text-[14px] leading-snug font-semibold text-espresso sm:text-[15px]">
+          <Link href={href} className="hover:text-gold-dark focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
             {product.name}
           </Link>
         </Heading>
-        {product.code && (
-          <p className="mt-1 text-[11px] tracking-wide text-neutral-500 tabular-nums">
-            <span className="sr-only">Item code </span>
-            {product.codes && product.codes.length > 1 ? `${product.code} +${product.codes.length - 1}` : product.code}
-          </p>
-        )}
+        {category && <p className="mt-0.5 truncate text-[11.5px] text-neutral-500">{category.name}</p>}
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pt-3.5">
-          <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-onyx transition-colors group-hover:text-antique-deep">
-            View details
-            <ArrowRightIcon className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
-          </span>
+        <div className="mt-auto grid gap-1.5 pt-3">
+          <Link
+            href={href}
+            aria-label={`View details: ${product.name}${product.code ? ` (${product.code})` : ""}`}
+            className="flex h-9 items-center justify-center rounded-md bg-espresso text-[12px] font-semibold text-white transition-colors duration-300 hover:bg-walnut focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            View Details
+          </Link>
           {showQuote && (
             <Link
               href={`/contact?product=${product.slug}#contact-form`}
-              aria-label={`Request a quote for ${product.name}`}
-              className="relative z-10 rounded-sm text-[12px] font-medium text-neutral-500 underline decoration-antique/50 underline-offset-4 transition-colors hover:text-antique-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique"
+              aria-label={`Request a quote for ${product.name}${product.code ? ` (${product.code})` : ""}`}
+              className="flex h-9 items-center justify-center rounded-md bg-gold text-[12px] font-semibold text-on-gold transition-colors duration-300 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              Request a quote
+              Request a Quote
             </Link>
           )}
         </div>

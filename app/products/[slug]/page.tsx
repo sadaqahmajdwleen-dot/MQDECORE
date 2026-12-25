@@ -97,12 +97,32 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
       content: (
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-onyx">Product Description</h2>
-            {product.description.map((paragraph) => (
-              <p key={paragraph} className="mt-3 text-[15px] leading-7 text-neutral-700">
-                {paragraph}
-              </p>
-            ))}
+            <h2 className="font-display text-2xl font-semibold text-espresso">Product Description</h2>
+            {product.description.length > 0 ? (
+              product.description.map((paragraph) => (
+                <p key={paragraph} className="mt-3 text-[15px] leading-7 text-neutral-700">
+                  {paragraph}
+                </p>
+              ))
+            ) : (
+              <>
+                {/* Imported products: only what the supplier documents state. */}
+                <dl className="mt-4 grid gap-3 text-[15px]">
+                  {(product.specifications ?? [])
+                    .filter((spec) => ["Original description", "Original name", "Size"].includes(spec.label))
+                    .map((spec) => (
+                      <div key={spec.label}>
+                        <dt className="text-[11px] font-semibold tracking-[0.18em] text-gold-dark uppercase">{spec.label}</dt>
+                        <dd className="mt-1 text-neutral-800">{spec.value}</dd>
+                      </div>
+                    ))}
+                </dl>
+                <p className="mt-5 text-sm leading-6 text-neutral-600">
+                  Details are shown as listed in our supplier documents. Contact our team for dimensions,
+                  finishes or anything not listed here.
+                </p>
+              </>
+            )}
             <ul className="mt-5 space-y-2">
               {product.highlights.map((item) => (
                 <li key={item} className="flex items-center gap-2.5 text-sm text-espresso">
@@ -113,7 +133,7 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
             </ul>
           </div>
           {product.finishes.length > 0 && (
-            <div className="rounded-xl bg-white p-6 ring-1 ring-black/5">
+            <div className="rounded-lg bg-white p-6 ring-1 ring-black/5">
               <h3 className="text-sm font-semibold text-espresso">Available Finishes</h3>
               <ul className="mt-4 grid grid-cols-2 gap-3">
                 {product.finishes.map((finish) => (
@@ -173,7 +193,7 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
               <li key={solution.slug}>
                 <Link
                   href={`/solutions/${solution.slug}`}
-                  className="group hover-lift block h-full rounded-xl bg-white p-5 ring-1 ring-black/5"
+                  className="group hover-lift block h-full rounded-lg bg-white p-5 ring-1 ring-black/5"
                 >
                   <h3 className="text-sm font-semibold text-espresso group-hover:text-gold-dark">{solution.name}</h3>
                   <p className="mt-1.5 text-[13px] leading-6 text-neutral-600">{solution.summary}</p>

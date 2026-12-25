@@ -37,7 +37,7 @@ export default function AboutPage() {
       <section aria-labelledby="story-title" className="py-16 lg:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
-            <ImageReveal className="relative aspect-[5/4] rounded-2xl shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)]">
+            <ImageReveal className="relative aspect-[5/4] rounded-lg shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)]">
               <ReceptionPlaceholder />
             </ImageReveal>
 
@@ -72,7 +72,7 @@ export default function AboutPage() {
               <StaggerGroup
                 as="ul"
                 aria-label="Company highlights"
-                className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-neutral-200 shadow-[0_18px_44px_-24px_rgba(33,23,17,0.45)] ring-1 ring-black/5 lg:grid-cols-4"
+                className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-neutral-200 shadow-[0_18px_44px_-24px_rgba(33,23,17,0.45)] ring-1 ring-black/5 lg:grid-cols-4"
               >
                 {aboutStatistics.items.map((stat) => (
                   <StaggerItem as="li" key={stat.label} className="flex flex-col items-center bg-white px-4 py-8 text-center">

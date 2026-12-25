@@ -131,7 +131,7 @@ export default function CatalogPage() {
                 <StaggerItem
                   as="li"
                   key={file.href}
-                  className="flex flex-wrap items-center gap-4 rounded-xl bg-white p-5 shadow-[0_8px_26px_-16px_rgba(33,23,17,0.4)] ring-1 ring-black/[0.04]"
+                  className="flex flex-wrap items-center gap-4 rounded-lg bg-white p-5 shadow-[0_8px_26px_-16px_rgba(33,23,17,0.4)] ring-1 ring-black/[0.04]"
                 >
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">
                     <FileTextIcon className="size-6" />
@@ -156,7 +156,7 @@ export default function CatalogPage() {
               ))}
             </StaggerGroup>
           ) : (
-            <FadeIn className="mt-8 flex flex-col items-start gap-5 rounded-xl border border-dashed border-gold/50 bg-white/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <FadeIn className="mt-8 flex flex-col items-start gap-5 rounded-lg border border-dashed border-gold/50 bg-white/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div className="flex gap-4">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">
                   <FileTextIcon className="size-6" />

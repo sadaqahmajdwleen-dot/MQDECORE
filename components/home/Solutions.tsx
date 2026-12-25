@@ -128,7 +128,7 @@ export function ReceptionPlaceholder() {
       {/* Logo on the wall */}
       {/* eslint-disable-next-line @next/next/no-img-element -- decorative, inside a CSS illustration */}
       <img
-        src="/logo/mq-monogram-white.png"
+        src="/logo/mq-decor-emblem-gold.png"
         alt=""
         className="absolute top-[28%] left-[33%] h-auto w-[clamp(1.75rem,5vw,3.5rem)] drop-shadow-[0_0_10px_rgba(255,210,150,0.6)]"
       />

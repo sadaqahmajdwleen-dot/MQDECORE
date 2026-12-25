@@ -70,7 +70,7 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
       <section aria-labelledby="overview-title" className="py-16 lg:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <ImageReveal className="relative aspect-[4/3] rounded-2xl shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)]">
+            <ImageReveal className="relative aspect-[4/3] rounded-lg shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)]">
               <ProjectPlaceholder kind={solution.scene} />
             </ImageReveal>
             <FadeIn delay={0.1}>
@@ -126,7 +126,7 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
               <StaggerItem as="li" key={other.slug}>
                 <Link
                   href={`/solutions/${other.slug}`}
-                  className="group hover-lift block h-full rounded-xl bg-white p-5 ring-1 ring-black/5"
+                  className="group hover-lift block h-full rounded-lg bg-white p-5 ring-1 ring-black/5"
                 >
                   <h3 className="text-sm font-semibold text-espresso transition-colors group-hover:text-gold-dark">
                     {other.name}

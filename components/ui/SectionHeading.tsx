@@ -42,11 +42,11 @@ export default function SectionHeading({
     <div className={`flex flex-wrap items-end justify-between gap-x-10 gap-y-4 ${className}`}>
       <div className="max-w-[640px]">
         <p
-          className={`flex items-center gap-4 text-[11px] font-semibold tracking-[0.16em] uppercase ${
-            dark ? "text-gold-light" : "text-espresso"
+          className={`flex items-center gap-4 text-[11px] font-semibold tracking-[0.24em] uppercase ${
+            dark ? "text-gold-light" : "text-gold-dark"
           }`}
         >
-          <span aria-hidden="true" className="h-px w-12 bg-gold" />
+          <span aria-hidden="true" className="h-px w-10 bg-gold" />
           {eyebrow}
         </p>
         <h2

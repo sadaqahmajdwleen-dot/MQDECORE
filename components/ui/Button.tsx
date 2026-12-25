@@ -24,9 +24,9 @@ export const buttonClasses = (variant: ButtonVariant = "primary", size: ButtonSi
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gold text-white shadow-sm hover:bg-gold-dark hover:shadow-[0_10px_24px_-10px_rgba(185,133,38,0.75)]",
+    "bg-gold text-on-gold shadow-sm hover:bg-gold-hover hover:shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--color-gold-hover)_75%,transparent)]",
   outline: "border border-white/85 text-white hover:border-gold hover:text-gold",
-  outlineDark: "border border-gold text-gold-dark hover:bg-gold hover:text-white",
+  outlineDark: "border border-gold text-gold-dark hover:bg-gold hover:text-on-gold",
   ghost: "text-white hover:text-gold",
 };
 

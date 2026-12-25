@@ -108,7 +108,7 @@ async function ArticlePageContent({ params }: { params: PageProps<"/resources/[s
         </header>
 
         <Container className="max-w-[960px]">
-          <ImageReveal className="relative -mt-14 aspect-[16/8] rounded-2xl shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)] lg:-mt-20">
+          <ImageReveal className="relative -mt-14 aspect-[16/8] rounded-lg shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)] lg:-mt-20">
             <ArticleCover article={article} sizes="(min-width: 1024px) 900px, 100vw" priority />
           </ImageReveal>
         </Container>

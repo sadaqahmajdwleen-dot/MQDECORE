@@ -3,69 +3,83 @@ import Link from "next/link";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/Icons";
-import { catalogCategories, getProductPhoto, productCollections, products } from "@/lib/catalog";
+import MarbleBackdrop from "@/components/ui/MarbleBackdrop";
+import { catalogCategories, getProduct, getProductPhoto, productCollections, products } from "@/lib/catalog";
+
+/** Original supplier photos shown on the band. */
+const showcase = [
+  "mq-ipg46-cordless-drill",
+  "mq-ipg5-self-locking-tape-measure",
+  "mq-ipg45-4-piece-cordless-power-tool-kit",
+  "mq-ipg26-aluminum-level",
+];
 
 /**
  * Secondary band for trade products (tools, adhesives, ladders, display stands).
- * Deliberately compact and quieter than the decorative collections above it.
+ * Compact and quieter than the decorative collections.
  */
 export default function ProfessionalSupplies() {
   const professional = productCollections.filter((c) => c.tier === "professional");
-  const tiles = catalogCategories
+  const categories = catalogCategories
     .filter((category) => professional.some((c) => c.slug === category.collection))
-    .map((category) => {
-      const items = products.filter((p) => p.category === category.slug);
-      const sample = items.find((p) => getProductPhoto(p));
-      return { category, count: items.length, photo: sample ? getProductPhoto(sample) : undefined };
-    })
-    .filter((tile) => tile.count > 0);
-  const total = tiles.reduce((sum, tile) => sum + tile.count, 0);
+    .map((category) => ({ category, count: products.filter((p) => p.category === category.slug).length }))
+    .filter((item) => item.count > 0);
+  const total = categories.reduce((sum, item) => sum + item.count, 0);
+  const photos = showcase
+    .map((slug) => getProduct(slug))
+    .filter((p) => p !== undefined)
+    .map((p) => ({ product: p, photo: getProductPhoto(p) }));
 
   return (
-    <section aria-labelledby="professional-title" className="border-t border-[#e2d9c8] bg-[#ece6da] py-16 lg:py-20">
+    <section aria-labelledby="professional-title" className="relative isolate overflow-hidden border-y border-gold/40 bg-espresso py-16 text-white lg:py-20">
+      <MarbleBackdrop id="professional-marble" seed={13} className="-z-10 opacity-70" />
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-14">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
           <FadeIn>
-            <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.26em] text-antique-deep uppercase">
-              <span aria-hidden="true" className="h-px w-8 bg-antique" />
-              For Installers &amp; Trade
-            </p>
-            <h2 id="professional-title" className="mt-4 font-display text-[1.75rem] leading-tight font-semibold text-onyx sm:text-[2.1rem]">
-              Professional &amp; Installation Supplies
+            <p className="text-[11px] font-semibold tracking-[0.26em] text-gold uppercase">Professional &amp; Installation</p>
+            <h2 id="professional-title" className="mt-3 font-display text-[1.9rem] leading-tight font-medium text-gold-light sm:text-[2.3rem]">
+              Tools &amp; Installation Supplies
             </h2>
-            <p className="mt-4 max-w-[420px] text-[14.5px] leading-7 text-neutral-600">
-              Everything to install and present your décor — {total} tools, adhesives, packing supplies,
-              ladders and display stands.
+            <p className="mt-3 max-w-[420px] text-[14.5px] leading-7 text-white/75">
+              Professional tools and installation materials for your projects — {total} products, including
+              ladders, carts and display stands.
             </p>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-              {professional.map((collection) => (
-                <Link
-                  key={collection.slug}
-                  href={`/products?category=${collection.slug}#catalog`}
-                  className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-onyx hover:text-antique-deep"
-                >
-                  <span className="link-draw">{collection.name}</span>
-                  <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
-                </Link>
+            <Link
+              href="/products?category=tools-supplies#catalog"
+              className="group mt-6 inline-flex h-11 items-center gap-2 rounded-md bg-gold px-6 text-[13px] font-semibold text-on-gold transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-light"
+            >
+              Explore Tools
+              <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
+            </Link>
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {categories.map(({ category, count }) => (
+                <li key={category.slug}>
+                  <Link
+                    href={`/products?category=${category.slug}#catalog`}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/15 px-3 text-[12px] text-white/80 transition-colors hover:border-gold hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  >
+                    {category.name}
+                    <span className="text-white/45 tabular-nums">{count}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </FadeIn>
 
-          <StaggerGroup as="ul" stagger={0.06} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {tiles.map(({ category, count, photo }) => (
-              <StaggerItem as="li" key={category.slug}>
+          <StaggerGroup as="ul" stagger={0.08} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {photos.map(({ product, photo }) => (
+              <StaggerItem as="li" key={product.slug}>
                 <Link
-                  href={`/products?category=${category.slug}#catalog`}
-                  className="group flex items-center gap-4 rounded-md bg-white/80 p-3 ring-1 ring-[#ddd3c2] transition-colors duration-300 hover:bg-white hover:ring-antique/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique"
+                  href={`/products/${product.slug}`}
+                  className="group block overflow-hidden rounded-lg bg-white ring-1 ring-gold/40 transition-[box-shadow] duration-300 hover:ring-gold-light focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold"
                 >
-                  <span className="relative size-16 shrink-0 overflow-hidden rounded-[3px] bg-white ring-1 ring-[#efe8da]">
-                    {photo && <Image src={photo.src} alt="" fill sizes="64px" className="object-contain p-1.5" />}
+                  <span className="relative block aspect-square">
+                    {photo && <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 170px, 45vw" className="zoom-media object-contain p-2" />}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[13.5px] font-semibold text-onyx group-hover:text-antique-deep">{category.name}</span>
-                    <span className="mt-0.5 block text-[12px] text-neutral-500">{count} {count === 1 ? "product" : "products"}</span>
+                  <span className="block border-t border-[#efe8da] px-2.5 py-2">
+                    <span className="block text-[10.5px] font-medium text-gold-dark tabular-nums">{product.code}</span>
+                    <span className="block truncate text-[12px] font-semibold text-espresso">{product.name}</span>
                   </span>
-                  <ArrowRightIcon className="size-4 shrink-0 text-neutral-400 transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-antique-deep" strokeWidth={2} />
                 </Link>
               </StaggerItem>
             ))}

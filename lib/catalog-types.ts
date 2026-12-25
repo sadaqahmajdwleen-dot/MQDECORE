@@ -6,7 +6,7 @@ export type CollectionSlug =
   | "mirrors-frames"
   | "plants-flowers"
   | "lighting"
-  | "decor-accents"
+  | "decorative-accessories"
   | "tools-supplies"
   | "professional-equipment";
 

@@ -19,12 +19,12 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <main id="main-content" className="flex-1 bg-linen">
+    <main id="main-content" className="flex-1 bg-cream">
       <ProductsHero />
       <FeaturedCollections />
       <NewArrivals />
 
-      <section id="catalog" aria-labelledby="catalog-title" className="scroll-mt-20 py-20 lg:py-28">
+      <section id="catalog" aria-labelledby="catalog-title" className="scroll-mt-20 border-t border-[#e2d9c8] bg-[#fbf9f5] py-20 lg:py-24">
         <Container>
           <FadeIn>
             <SectionIntro

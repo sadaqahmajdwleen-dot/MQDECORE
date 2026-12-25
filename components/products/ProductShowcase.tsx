@@ -168,7 +168,9 @@ export default function ProductShowcase({ product, categoryName, collectionName 
           {product.price ?? <span className="text-[15px] font-medium text-neutral-600">Pricing available on request</span>}
         </p>
 
-        <p className="mt-4 max-w-[540px] text-[15px] leading-7 text-neutral-700">{product.shortDescription}</p>
+        {product.description.length > 0 && (
+          <p className="mt-4 max-w-[540px] text-[15px] leading-7 text-neutral-700">{product.shortDescription}</p>
+        )}
 
         {product.highlights.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5">

@@ -73,7 +73,7 @@ export default function ContactForm({ prefillMessage }: { prefillMessage?: strin
 
   if (state.status === "success") {
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-xl bg-emerald-50 p-7 ring-1 ring-emerald-200">
+      <div role="status" className="flex flex-col items-start gap-3 rounded-lg bg-emerald-50 p-7 ring-1 ring-emerald-200">
         <CheckCircleIcon className="size-9 text-emerald-600" />
         <h3 className="font-display text-xl font-semibold text-espresso">Message sent</h3>
         <p className="text-sm leading-6 text-neutral-700">{state.message}</p>

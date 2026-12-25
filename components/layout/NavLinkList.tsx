@@ -50,13 +50,13 @@ export default function NavLinkList({ links, pathname }: NavLinkListProps) {
                 <div className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100 motion-reduce:transition-none">
                   <ul
                     aria-label={`${link.label} menu`}
-                    className="w-60 overflow-hidden rounded-lg border-t-2 border-gold bg-white py-2 shadow-[0_20px_44px_-18px_rgba(33,23,17,0.55)] ring-1 ring-black/5"
+                    className="w-64 overflow-hidden rounded-md border-t border-gold bg-espresso/97 py-2 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.8)] ring-1 ring-gold/20"
                   >
                     {link.children.map((child) => (
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className="flex items-center justify-between px-5 py-2.5 text-[13px] text-espresso transition-[background-color,color,padding] duration-200 hover:bg-cream hover:pl-6 hover:text-gold-dark focus-visible:bg-cream focus-visible:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset motion-reduce:hover:pl-5"
+                          className="flex items-center justify-between px-5 py-2.5 text-[13px] text-white/80 transition-[background-color,color,padding] duration-200 hover:bg-white/[0.04] hover:pl-6 hover:text-gold-light focus-visible:bg-white/[0.04] focus-visible:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset motion-reduce:hover:pl-5"
                         >
                           {child.label}
                         </Link>

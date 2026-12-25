@@ -15,7 +15,7 @@ export default function NewsletterBanner() {
   return (
     <section aria-labelledby="newsletter-title" className="py-14 lg:py-20">
       <Container>
-        <FadeIn className="relative isolate overflow-hidden rounded-2xl bg-espresso px-7 py-10 sm:px-12 lg:px-14">
+        <FadeIn className="relative isolate overflow-hidden rounded-lg bg-espresso px-7 py-10 sm:px-12 lg:px-14">
           <div className="absolute -top-24 right-10 -z-10 size-80 rounded-full bg-gold/15 blur-3xl" />
           <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-5">

@@ -38,7 +38,7 @@ export default function ProjectsPage() {
               <ProjectBrowser {...browserProps} />
             </Suspense>
           ) : (
-            <FadeIn className="mx-auto flex max-w-xl flex-col items-center rounded-2xl bg-white px-8 py-14 text-center ring-1 ring-black/5">
+            <FadeIn className="mx-auto flex max-w-xl flex-col items-center rounded-lg bg-white px-8 py-14 text-center ring-1 ring-black/5">
               <ImageIcon className="size-10 text-gold" />
               <h2 className="mt-4 font-display text-2xl font-semibold text-espresso">
                 Our portfolio is coming soon

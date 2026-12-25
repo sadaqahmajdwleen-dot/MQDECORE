@@ -5,13 +5,23 @@
  * Exposed to Tailwind as utilities, e.g. `bg-espresso`, `text-gold`, `font-display`.
  */
 @theme {
-  --color-espresso: #211711;
-  --color-umber: #2b1f17;
-  --color-walnut: #3d2c20;
-  --color-gold: #d9a13b;
-  --color-gold-light: #e6b65c;
-  --color-gold-dark: #b98526;
-  --color-cream: #faf8f5;
+  /*
+   * Approved brand palette (luxury black & gold). The original token names are
+   * kept so every component picks up the palette without per-page rewrites.
+   * Deep Black #151311 · Rich Black #0D0C0B · Antique Gold #C69A50 ·
+   * Champagne Gold #E5C58B · Walnut Brown #493326 · Warm Ivory #F4F0E8
+   */
+  --color-espresso: #151311;
+  --color-umber: #0d0c0b;
+  --color-walnut: #493326;
+  --color-gold: #c69a50;
+  --color-gold-light: #e5c58b;
+  /* Antique gold darkened for text and hover states on light surfaces (≥4.5:1 on ivory). */
+  --color-gold-dark: #7d5f2c;
+  /* Text and hover colours for gold buttons. */
+  --color-on-gold: #151311;
+  --color-gold-hover: #e5c58b;
+  --color-cream: #f4f0e8;
   --color-ivory: #ffffff;
   --color-navy: #18254d;
   --color-charcoal: #1f1f1f;
@@ -56,9 +66,9 @@ body {
  * `scrollbar-color` would override the custom pseudo-element styling.
  */
 :root {
-  --scrollbar-thumb: #8a6446;
-  --scrollbar-thumb-hover: #6b4a31;
-  --scrollbar-track: #efe7dc;
+  --scrollbar-thumb: #8f7448;
+  --scrollbar-thumb-hover: #6c5530;
+  --scrollbar-track: #ece6da;
 }
 
 ::-webkit-scrollbar {
@@ -140,6 +150,23 @@ body {
   to {
     transform: none;
   }
+}
+
+/*
+ * The approved homepage Hero keeps its original colours exactly: this scope
+ * restores the previous token values for that one section. `display: contents`
+ * means the wrapper adds no box, so the Hero's layout is untouched.
+ */
+.legacy-hero-palette {
+  display: contents;
+  --color-espresso: #211711;
+  --color-umber: #2b1f17;
+  --color-walnut: #3d2c20;
+  --color-gold: #d9a13b;
+  --color-gold-light: #e6b65c;
+  --color-gold-dark: #b98526;
+  --color-on-gold: #ffffff;
+  --color-gold-hover: #b98526;
 }
 
 /* Hero copy: add `style={{ "--d": "120ms" }}` to stagger siblings. */

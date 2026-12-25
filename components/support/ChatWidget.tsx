@@ -18,7 +18,7 @@ import { EASE_OUT } from "@/components/motion/Reveal";
 import { ChatIcon, CloseIcon, SendIcon } from "@/components/ui/Icons";
 import { quoteLink } from "@/lib/site-data";
 import { getWhatsAppUrl } from "@/lib/support-config";
-import monogram from "@/public/logo/mq-monogram-gold.png";
+import monogram from "@/public/logo/mq-decor-emblem-gold.png";
 
 /** `unavailable`: key/model/billing rejected by the API. `error`: status check itself failed. */
 type Status = "idle" | "checking" | "online" | "unconfigured" | "unavailable" | "error";
@@ -309,7 +309,7 @@ export default function ChatWidget() {
             {/* Header */}
             <div className="flex shrink-0 items-center gap-3 rounded-t-2xl bg-linear-to-r from-espresso to-walnut py-3.5 pr-14 pl-4 sm:pr-4">
               <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-umber ring-1 ring-gold/40">
-                <Image src={monogram} alt="" sizes="28px" className="h-auto w-7" />
+                <Image src={monogram} alt="" sizes="32px" className="h-auto w-8" />
                 {online && (
                   <span
                     aria-hidden="true"

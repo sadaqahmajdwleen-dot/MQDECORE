@@ -41,7 +41,7 @@ export default function Statistics({ items = statistics.items }: StatisticsProps
   return (
     <section aria-label="Company highlights" className="relative z-10">
       <Container>
-        <StaggerGroup as="ul" stagger={0.09} className="-mt-[76px] grid grid-cols-2 gap-x-4 gap-y-7 rounded-xl bg-white px-4 py-7 shadow-[0_12px_40px_-12px_rgba(33,23,17,0.22)] ring-1 ring-black/[0.04] md:grid-cols-5 md:gap-0 md:px-2 md:py-6 lg:-mt-[84px]">
+        <StaggerGroup as="ul" stagger={0.09} className="-mt-[76px] grid grid-cols-2 gap-x-4 gap-y-7 rounded-lg bg-white px-4 py-7 shadow-[0_12px_40px_-12px_rgba(33,23,17,0.22)] ring-1 ring-black/[0.04] md:grid-cols-5 md:gap-0 md:px-2 md:py-6 lg:-mt-[84px]">
           {items.map((item, index) => {
             const Icon = icons[item.icon];
             return (

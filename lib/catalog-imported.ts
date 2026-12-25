@@ -1,40 +1,37 @@
 /**
  * Products imported from the supplier documents “9-30 loading” and
- * “Container 2 packing summary” (generated, then reviewed — edit freely).
+ * “Container 2 packing summary” — one product per item code.
  *
  * ⚠️ CONTENT NOTICE
- * - Photos are the original product photos embedded in those documents.
+ * - Names are the source text. Chinese descriptions are rendered in English and
+ *   the original is kept as “Original description”.
  * - Specifications list only facts stated in the documents or printed on the
  *   supplier photo. Supplier prices, stock quantities and carton weights are
  *   deliberately NOT published.
- * - Names of items the documents only describe as “CRAFTS”, “Lamp” or
- *   “Artificial plant/flowers” were written from the photo — confirm them.
+ * - Photos are the original product photos embedded in those documents.
  */
 import type { ImportedProduct } from "./catalog-types";
 
 export const importedProducts: ImportedProduct[] = [
   {
-    "slug": "mq-kx3-acoustic-panel-walnut-grain",
-    "name": "Acoustic Wall Panel – Walnut Grain",
+    "slug": "mq-kx3-acoustic-panel-2900-x-600-x-21-mm",
+    "name": "Acoustic Panel 2900 × 600 × 21 mm",
     "category": "acoustic-panels",
     "code": "MQ-KX3",
     "codes": [
       "MQ-KX3"
     ],
-    "shortDescription": "Acoustic wall panel with a deep walnut wood-grain surface, 2900 × 600 × 21 mm.",
-    "description": [
-      "Acoustic wall panel with a deep walnut wood-grain surface, 2900 × 600 × 21 mm."
-    ],
+    "shortDescription": "Acoustic Panel 2900 × 600 × 21 mm — item MQ-KX3.",
+    "description": [],
     "highlights": [
-      "2900 × 600 × 21 mm",
-      "Walnut wood grain"
+      "2900 × 600 × 21 mm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-kx3-acoustic-panel-walnut-grain-1.jpg",
-          "alt": "Walnut-grain acoustic panel surface",
+          "src": "/images/products/mq-kx3-acoustic-panel-2900-x-600-x-21-mm-1.jpg",
+          "alt": "MQ-KX3 Acoustic Panel 2900 × 600 × 21 mm — product photo",
           "width": 363,
           "height": 279
         }
@@ -46,8 +43,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-KX3"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "2900 × 600 × 21 mm"
+      },
+      {
+        "label": "Original description",
+        "value": "ACOUSTIC PANEL 2900MM*600MM*21MM"
       },
       {
         "label": "Packing",
@@ -59,27 +60,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-kx4-acoustic-panel-silver-oak",
-    "name": "Acoustic Wall Panel – Silver Oak Grain",
+    "slug": "mq-kx4-acoustic-panel-2900-x-600-x-21-mm",
+    "name": "Acoustic Panel 2900 × 600 × 21 mm",
     "category": "acoustic-panels",
     "code": "MQ-KX4",
     "codes": [
       "MQ-KX4"
     ],
-    "shortDescription": "Acoustic wall panel with a fine, linear silver-oak grain, 2900 × 600 × 21 mm.",
-    "description": [
-      "Acoustic wall panel with a fine, linear silver-oak grain, 2900 × 600 × 21 mm."
-    ],
+    "shortDescription": "Acoustic Panel 2900 × 600 × 21 mm — item MQ-KX4.",
+    "description": [],
     "highlights": [
-      "2900 × 600 × 21 mm",
-      "Fine linear grain"
+      "2900 × 600 × 21 mm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-kx4-acoustic-panel-silver-oak-1.jpg",
-          "alt": "Silver-oak linear grain acoustic panel surface",
+          "src": "/images/products/mq-kx4-acoustic-panel-2900-x-600-x-21-mm-1.jpg",
+          "alt": "MQ-KX4 Acoustic Panel 2900 × 600 × 21 mm — product photo",
           "width": 363,
           "height": 284
         }
@@ -91,8 +89,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-KX4"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "2900 × 600 × 21 mm"
+      },
+      {
+        "label": "Original description",
+        "value": "ACOUSTIC PANEL 2900MM*600MM*21MM"
       },
       {
         "label": "Packing",
@@ -104,27 +106,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-kx5-acoustic-panel-natural-oak",
-    "name": "Acoustic Wall Panel – Natural Oak",
+    "slug": "mq-kx5-acoustic-panel-2900-x-600-x-21-mm",
+    "name": "Acoustic Panel 2900 × 600 × 21 mm",
     "category": "acoustic-panels",
     "code": "MQ-KX5",
     "codes": [
       "MQ-KX5"
     ],
-    "shortDescription": "Acoustic wall panel in a warm natural-oak grain, 2900 × 600 × 21 mm.",
-    "description": [
-      "Acoustic wall panel in a warm natural-oak grain, 2900 × 600 × 21 mm."
-    ],
+    "shortDescription": "Acoustic Panel 2900 × 600 × 21 mm — item MQ-KX5.",
+    "description": [],
     "highlights": [
-      "2900 × 600 × 21 mm",
-      "Warm oak grain"
+      "2900 × 600 × 21 mm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-kx5-acoustic-panel-natural-oak-1.jpg",
-          "alt": "Natural oak acoustic panel surface",
+          "src": "/images/products/mq-kx5-acoustic-panel-2900-x-600-x-21-mm-1.jpg",
+          "alt": "MQ-KX5 Acoustic Panel 2900 × 600 × 21 mm — product photo",
           "width": 363,
           "height": 272
         }
@@ -136,121 +135,39 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-KX5"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "2900 × 600 × 21 mm"
       },
       {
+        "label": "Original description",
+        "value": "ACOUSTIC PANEL 2900MM*600MM*21MM"
+      },
+      {
         "label": "Packing",
-        "value": "4 pcs per carton"
+        "value": "4 pcs per carton (carton 189-226/ 228-238) · 3 pcs per carton (carton 227)"
       }
     ],
     "sources": [
       "9-30 loading list"
-    ],
-    "isNewArrival": true
-  },
-  {
-    "slug": "mq-kx1-acoustic-panel-ebony-grain",
-    "name": "Acoustic Wall Panel – Ebony Grain",
-    "category": "acoustic-panels",
-    "code": "MQ-KX1",
-    "codes": [
-      "MQ-KX1"
-    ],
-    "shortDescription": "Acoustic wall panel with a dark ebony wood-grain surface.",
-    "description": [
-      "Acoustic wall panel with a dark ebony wood-grain surface."
-    ],
-    "highlights": [
-      "Dark wood grain"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-kx1-acoustic-panel-ebony-grain-1.jpg",
-          "alt": "Dark ebony-grain acoustic panel surface",
-          "width": 461,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-KX1"
-      },
-      {
-        "label": "Packing",
-        "value": "4 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
     ]
   },
   {
-    "slug": "mq-kx2-acoustic-panel-golden-oak",
-    "name": "Acoustic Wall Panel – Golden Oak",
-    "category": "acoustic-panels",
-    "code": "MQ-KX2",
-    "codes": [
-      "MQ-KX2"
-    ],
-    "shortDescription": "Acoustic wall panel with a bright golden-oak wood-grain surface.",
-    "description": [
-      "Acoustic wall panel with a bright golden-oak wood-grain surface."
-    ],
-    "highlights": [
-      "Golden oak grain"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-kx2-acoustic-panel-golden-oak-1.jpg",
-          "alt": "Golden-oak acoustic panel sample",
-          "width": 510,
-          "height": 496
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-KX2"
-      },
-      {
-        "label": "Packing",
-        "value": "4 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-yx1-artificial-pagoda-plant-36-leaves",
-    "name": "Artificial Pagoda Plant – 36 Leaves",
+    "slug": "mq-yx1-pagoda-amaryllis-36-leaves",
+    "name": "Pagoda Amaryllis 36 Leaves",
     "category": "potted-plants",
     "code": "MQ-YX1",
     "codes": [
       "MQ-YX1"
     ],
-    "shortDescription": "Artificial pagoda-style plant with 36 slender leaves on a textured trunk, in a black pot.",
-    "description": [
-      "Artificial pagoda-style plant with 36 slender leaves on a textured trunk, in a black pot."
-    ],
-    "highlights": [
-      "36 leaves",
-      "Black pot"
-    ],
+    "shortDescription": "Pagoda Amaryllis 36 Leaves — item MQ-YX1.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx1-artificial-pagoda-plant-36-leaves-1.jpg",
-          "alt": "Artificial Pagoda Plant – 36 Leaves",
+          "src": "/images/products/mq-yx1-pagoda-amaryllis-36-leaves-1.jpg",
+          "alt": "MQ-YX1 Pagoda Amaryllis 36 Leaves — product photo",
           "width": 375,
           "height": 563
         }
@@ -262,12 +179,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX1"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "宝塔朱顶兰36叶"
       },
       {
-        "label": "Supplier description",
-        "value": "宝塔朱顶兰36叶"
+        "label": "Packing",
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
@@ -275,27 +192,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx2-artificial-rubber-plant-22-leaves",
-    "name": "Artificial Rubber Plant – Two Stems, 22 Leaves",
+    "slug": "mq-yx2-two-branch-rubber-leaf-22-leaves-new-style",
+    "name": "Two-Branch Rubber Leaf 22 Leaves (New Style)",
     "category": "potted-plants",
     "code": "MQ-YX2",
     "codes": [
       "MQ-YX2"
     ],
-    "shortDescription": "Two-stem artificial rubber plant with 22 glossy leaves (new style).",
-    "description": [
-      "Two-stem artificial rubber plant with 22 glossy leaves (new style)."
-    ],
-    "highlights": [
-      "Two stems",
-      "22 leaves"
-    ],
+    "shortDescription": "Two-Branch Rubber Leaf 22 Leaves (New Style) — item MQ-YX2.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx2-artificial-rubber-plant-22-leaves-1.jpg",
-          "alt": "Artificial Rubber Plant – Two Stems, 22 Leaves",
+          "src": "/images/products/mq-yx2-two-branch-rubber-leaf-22-leaves-new-style-1.jpg",
+          "alt": "MQ-YX2 Two-Branch Rubber Leaf 22 Leaves (New Style) — product photo",
           "width": 363,
           "height": 363
         }
@@ -307,12 +219,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX2"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "两叉橡皮叶22叶（新款）"
       },
       {
-        "label": "Supplier description",
-        "value": "两叉橡皮叶22叶（新款）"
+        "label": "Packing",
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
@@ -320,28 +232,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx3-artificial-rubber-tree-1-9m",
-    "name": "Artificial Rubber Tree 1.9 m – White Pot",
+    "slug": "mq-yx3-1-9-m-rubber-leaf-78-leaves-new-style-sprayed-leaves-white-pot",
+    "name": "1.9 m Rubber Leaf 78 Leaves (New Style Sprayed Leaves, White Pot)",
     "category": "artificial-trees",
     "code": "MQ-YX3",
     "codes": [
       "MQ-YX3"
     ],
-    "shortDescription": "1.9 m artificial rubber tree with 78 colour-sprayed leaves, supplied in a white pot.",
-    "description": [
-      "1.9 m artificial rubber tree with 78 colour-sprayed leaves, supplied in a white pot."
-    ],
+    "shortDescription": "1.9 m Rubber Leaf 78 Leaves (New Style Sprayed Leaves, White Pot) — item MQ-YX3.",
+    "description": [],
     "highlights": [
-      "1.9 m tall",
-      "78 leaves",
-      "White pot"
+      "1.9 m"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx3-artificial-rubber-tree-1-9m-1.jpg",
-          "alt": "Artificial Rubber Tree 1.9 m – White Pot",
+          "src": "/images/products/mq-yx3-1-9-m-rubber-leaf-78-leaves-new-style-sprayed-leaves-white-pot-1.jpg",
+          "alt": "MQ-YX3 1.9 m Rubber Leaf 78 Leaves (New Style Sprayed Leaves, White Pot) — product photo",
           "width": 363,
           "height": 363
         }
@@ -357,12 +265,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "1.9 m"
       },
       {
-        "label": "Packing",
-        "value": "2 pcs per carton"
+        "label": "Original description",
+        "value": "1.9米橡皮叶78叶（新款喷色叶子、换白盆）white pot"
       },
       {
-        "label": "Supplier description",
-        "value": "1.9米橡皮叶78叶（新款喷色叶子、换白盆）white pot"
+        "label": "Packing",
+        "value": "2 pcs per carton"
       }
     ],
     "sources": [
@@ -370,28 +278,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx4-artificial-olive-tree-2-1m",
-    "name": "Artificial Olive Tree 2.1 m – Five Branches",
+    "slug": "mq-yx4-2-1-m-five-branch-large-olive-tree-white-pot",
+    "name": "2.1 m Five-Branch Large Olive Tree (White Pot)",
     "category": "artificial-trees",
     "code": "MQ-YX4",
     "codes": [
       "MQ-YX4"
     ],
-    "shortDescription": "Large 2.1 m artificial olive tree with five branches, supplied in a white pot.",
-    "description": [
-      "Large 2.1 m artificial olive tree with five branches, supplied in a white pot."
-    ],
+    "shortDescription": "2.1 m Five-Branch Large Olive Tree (White Pot) — item MQ-YX4.",
+    "description": [],
     "highlights": [
-      "2.1 m tall",
-      "Five branches",
-      "White pot"
+      "2.1 m"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx4-artificial-olive-tree-2-1m-1.jpg",
-          "alt": "Artificial Olive Tree 2.1 m – Five Branches",
+          "src": "/images/products/mq-yx4-2-1-m-five-branch-large-olive-tree-white-pot-1.jpg",
+          "alt": "MQ-YX4 2.1 m Five-Branch Large Olive Tree (White Pot) — product photo",
           "width": 363,
           "height": 483
         }
@@ -407,12 +311,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "2.1 m"
       },
       {
-        "label": "Packing",
-        "value": "2 pcs per carton"
+        "label": "Original description",
+        "value": "2.1m 五叉大橄榄树 （换白盆）white pot"
       },
       {
-        "label": "Supplier description",
-        "value": "2.1m 五叉大橄榄树（换白盆）white pot"
+        "label": "Packing",
+        "value": "2 pcs per carton"
       }
     ],
     "sources": [
@@ -421,27 +325,22 @@ export const importedProducts: ImportedProduct[] = [
     "isNewArrival": true
   },
   {
-    "slug": "mq-yx5-artificial-fiddle-leaf-fig-22-leaves",
-    "name": "Artificial Fiddle Leaf Fig – Two Stems, 22 Leaves",
+    "slug": "mq-yx5-two-branch-fiddle-leaf-fig-22-leaves-new-style-sprayed-leaves",
+    "name": "Two-Branch Fiddle Leaf Fig 22 Leaves (New Style Sprayed Leaves)",
     "category": "potted-plants",
     "code": "MQ-YX5",
     "codes": [
       "MQ-YX5"
     ],
-    "shortDescription": "Two-stem artificial fiddle leaf fig with 22 colour-sprayed leaves (new style).",
-    "description": [
-      "Two-stem artificial fiddle leaf fig with 22 colour-sprayed leaves (new style)."
-    ],
-    "highlights": [
-      "Two stems",
-      "22 leaves"
-    ],
+    "shortDescription": "Two-Branch Fiddle Leaf Fig 22 Leaves (New Style Sprayed Leaves) — item MQ-YX5.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx5-artificial-fiddle-leaf-fig-22-leaves-1.jpg",
-          "alt": "Artificial Fiddle Leaf Fig – Two Stems, 22 Leaves",
+          "src": "/images/products/mq-yx5-two-branch-fiddle-leaf-fig-22-leaves-new-style-sprayed-leaves-1.jpg",
+          "alt": "MQ-YX5 Two-Branch Fiddle Leaf Fig 22 Leaves (New Style Sprayed Leaves) — product photo",
           "width": 363,
           "height": 458
         }
@@ -453,40 +352,36 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX5"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "两叉琴叶榕22叶（新款喷色叶子）"
       },
       {
-        "label": "Supplier description",
-        "value": "两叉琴叶榕22叶（新款喷色叶子）"
+        "label": "Packing",
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
       "9-30 loading list"
-    ]
+    ],
+    "isNewArrival": true
   },
   {
-    "slug": "mq-yx6-artificial-agave-tall-pot",
-    "name": "Artificial Agave in Tall Pot – 21 Leaves",
+    "slug": "mq-yx6-tall-pot-agave-21-leaves",
+    "name": "Tall-Pot Agave 21 Leaves",
     "category": "potted-plants",
     "code": "MQ-YX6",
     "codes": [
       "MQ-YX6"
     ],
-    "shortDescription": "Artificial agave with 21 leaves, presented in a tall black planter.",
-    "description": [
-      "Artificial agave with 21 leaves, presented in a tall black planter."
-    ],
-    "highlights": [
-      "21 leaves",
-      "Tall planter"
-    ],
+    "shortDescription": "Tall-Pot Agave 21 Leaves — item MQ-YX6.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx6-artificial-agave-tall-pot-1.jpg",
-          "alt": "Artificial Agave in Tall Pot – 21 Leaves",
+          "src": "/images/products/mq-yx6-tall-pot-agave-21-leaves-1.jpg",
+          "alt": "MQ-YX6 Tall-Pot Agave 21 Leaves — product photo",
           "width": 328,
           "height": 438
         }
@@ -498,12 +393,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX6"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "高盆龙舌兰21叶"
       },
       {
-        "label": "Supplier description",
-        "value": "高盆龙舌兰21叶"
+        "label": "Packing",
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
@@ -511,27 +406,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx7-artificial-twin-trunk-cycas-30-leaves",
-    "name": "Artificial Twin-Trunk Cycas – 30 Leaves",
+    "slug": "mq-yx7-small-two-trunk-fortune-fern-30-leaves",
+    "name": "Small Two-Trunk Fortune Fern 30 Leaves",
     "category": "potted-plants",
     "code": "MQ-YX7",
     "codes": [
       "MQ-YX7"
     ],
-    "shortDescription": "Small artificial cycas with two textured trunks and 30 fronds.",
-    "description": [
-      "Small artificial cycas with two textured trunks and 30 fronds."
-    ],
-    "highlights": [
-      "Two trunks",
-      "30 leaves"
-    ],
+    "shortDescription": "Small Two-Trunk Fortune Fern 30 Leaves — item MQ-YX7.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx7-artificial-twin-trunk-cycas-30-leaves-1.jpg",
-          "alt": "Artificial Twin-Trunk Cycas – 30 Leaves",
+          "src": "/images/products/mq-yx7-small-two-trunk-fortune-fern-30-leaves-1.jpg",
+          "alt": "MQ-YX7 Small Two-Trunk Fortune Fern 30 Leaves — product photo",
           "width": 363,
           "height": 544
         }
@@ -543,12 +433,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX7"
       },
       {
-        "label": "Packing",
-        "value": "2 pcs per carton"
+        "label": "Original description",
+        "value": "小二杆富贵蕨30叶"
       },
       {
-        "label": "Supplier description",
-        "value": "小二杆富贵蕨30叶"
+        "label": "Packing",
+        "value": "2 pcs per carton"
       }
     ],
     "sources": [
@@ -556,27 +446,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx8-artificial-travellers-palm-15-leaves",
-    "name": "Artificial Traveller's Palm – 15 Leaves",
+    "slug": "mq-yx8-15-leaf-travelers-palm-3-large-leaves",
+    "name": "15-Leaf Traveler's Palm (3 Large Leaves)",
     "category": "potted-plants",
     "code": "MQ-YX8",
     "codes": [
       "MQ-YX8"
     ],
-    "shortDescription": "Artificial traveller's palm with 15 leaves, including three large leaves.",
-    "description": [
-      "Artificial traveller's palm with 15 leaves, including three large leaves."
-    ],
-    "highlights": [
-      "15 leaves",
-      "3 large leaves"
-    ],
+    "shortDescription": "15-Leaf Traveler's Palm (3 Large Leaves) — item MQ-YX8.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx8-artificial-travellers-palm-15-leaves-1.jpg",
-          "alt": "Artificial Traveller's Palm – 15 Leaves",
+          "src": "/images/products/mq-yx8-15-leaf-travelers-palm-3-large-leaves-1.jpg",
+          "alt": "MQ-YX8 15-Leaf Traveler's Palm (3 Large Leaves) — product photo",
           "width": 363,
           "height": 698
         }
@@ -588,12 +473,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX8"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "15叶旅人蕉（3个大叶）"
       },
       {
-        "label": "Supplier description",
-        "value": "15叶旅人蕉（3个大叶）"
+        "label": "Packing",
+        "value": "4 pcs per carton (carton 263-264) · 3 pcs per carton (carton 265)"
       }
     ],
     "sources": [
@@ -601,26 +486,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx9-artificial-travellers-palm-180cm",
-    "name": "Artificial Traveller's Palm 180 cm",
+    "slug": "mq-yx9-180-cm-travelers-palm",
+    "name": "180 cm Traveler's Palm",
     "category": "artificial-trees",
     "code": "MQ-YX9",
     "codes": [
       "MQ-YX9"
     ],
-    "shortDescription": "Tall 180 cm artificial traveller's palm with broad upright leaves.",
-    "description": [
-      "Tall 180 cm artificial traveller's palm with broad upright leaves."
-    ],
+    "shortDescription": "180 cm Traveler's Palm — item MQ-YX9.",
+    "description": [],
     "highlights": [
-      "180 cm tall"
+      "180 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx9-artificial-travellers-palm-180cm-1.jpg",
-          "alt": "Artificial Traveller's Palm 180 cm",
+          "src": "/images/products/mq-yx9-180-cm-travelers-palm-1.jpg",
+          "alt": "MQ-YX9 180 cm Traveler's Palm — product photo",
           "width": 363,
           "height": 469
         }
@@ -633,15 +516,19 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "180 cm (supplier photo marks H 180 cm × W 120 cm)"
+        "value": "180 cm"
+      },
+      {
+        "label": "Size marked on supplier photo",
+        "value": "H 180 cm × W 120 cm"
+      },
+      {
+        "label": "Original description",
+        "value": "180cm 旅人蕉"
       },
       {
         "label": "Packing",
         "value": "2 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "180cm 旅人蕉"
       }
     ],
     "sources": [
@@ -649,26 +536,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx10-artificial-twin-trunk-cycas",
-    "name": "Artificial Twin-Trunk Cycas – Dracaena Trunks",
+    "slug": "mq-yx10-two-trunk-fortune-fern-dragon-tree-trunk",
+    "name": "Two-Trunk Fortune Fern (Dragon-Tree Trunk)",
     "category": "potted-plants",
     "code": "MQ-YX10",
     "codes": [
       "MQ-YX10"
     ],
-    "shortDescription": "Artificial cycas with two dracaena-style trunks and full fronds.",
-    "description": [
-      "Artificial cycas with two dracaena-style trunks and full fronds."
-    ],
-    "highlights": [
-      "Two trunks"
-    ],
+    "shortDescription": "Two-Trunk Fortune Fern (Dragon-Tree Trunk) — item MQ-YX10.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx10-artificial-twin-trunk-cycas-1.jpg",
-          "alt": "Artificial Twin-Trunk Cycas – Dracaena Trunks",
+          "src": "/images/products/mq-yx10-two-trunk-fortune-fern-dragon-tree-trunk-1.jpg",
+          "alt": "MQ-YX10 Two-Trunk Fortune Fern (Dragon-Tree Trunk) — product photo",
           "width": 363,
           "height": 363
         }
@@ -680,12 +563,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX10"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "二杆富贵蕨（龙铁杆）"
       },
       {
-        "label": "Supplier description",
-        "value": "二杆富贵蕨（龙铁杆）"
+        "label": "Packing",
+        "value": "4 pcs per carton (carton 272-273) · 3 pcs per carton (carton 274)"
       }
     ],
     "sources": [
@@ -693,27 +576,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx11-artificial-peace-lily",
-    "name": "Artificial Peace Lily – 12 Leaves, 2 Blooms",
+    "slug": "mq-yx11-cycas-head-12-leaves-2-flowers-peace-lily",
+    "name": "Cycas Head 12 Leaves 2 Flowers Peace Lily",
     "category": "potted-plants",
     "code": "MQ-YX11",
     "codes": [
       "MQ-YX11"
     ],
-    "shortDescription": "Artificial peace lily with 12 leaves and two white blooms, shown in a white pot.",
-    "description": [
-      "Artificial peace lily with 12 leaves and two white blooms, shown in a white pot."
-    ],
-    "highlights": [
-      "12 leaves",
-      "2 blooms"
-    ],
+    "shortDescription": "Cycas Head 12 Leaves 2 Flowers Peace Lily — item MQ-YX11.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx11-artificial-peace-lily-1.jpg",
-          "alt": "Artificial Peace Lily – 12 Leaves, 2 Blooms",
+          "src": "/images/products/mq-yx11-cycas-head-12-leaves-2-flowers-peace-lily-1.jpg",
+          "alt": "MQ-YX11 Cycas Head 12 Leaves 2 Flowers Peace Lily — product photo",
           "width": 363,
           "height": 363
         }
@@ -725,12 +603,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX11"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "苏铁大头12叶2花白掌"
       },
       {
-        "label": "Supplier description",
-        "value": "苏铁大头12叶2花白掌"
+        "label": "Packing",
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
@@ -738,27 +616,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx12-artificial-olive-tree-2-7m",
-    "name": "Artificial Olive Tree 2.7 m – Five Branches",
+    "slug": "mq-yx12-2-7-m-five-branch-olive",
+    "name": "2.7 m Five-Branch Olive",
     "category": "artificial-trees",
     "code": "MQ-YX12",
     "codes": [
       "MQ-YX12"
     ],
-    "shortDescription": "Statement 2.7 m artificial olive tree with five branches.",
-    "description": [
-      "Statement 2.7 m artificial olive tree with five branches."
-    ],
+    "shortDescription": "2.7 m Five-Branch Olive — item MQ-YX12.",
+    "description": [],
     "highlights": [
-      "2.7 m tall",
-      "Five branches"
+      "2.7 m"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx12-artificial-olive-tree-2-7m-1.jpg",
-          "alt": "Artificial Olive Tree 2.7 m – Five Branches",
+          "src": "/images/products/mq-yx12-2-7-m-five-branch-olive-1.jpg",
+          "alt": "MQ-YX12 2.7 m Five-Branch Olive — product photo",
           "width": 363,
           "height": 484
         }
@@ -774,12 +649,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "2.7 m"
       },
       {
-        "label": "Packing",
-        "value": "1 pcs per carton"
+        "label": "Original description",
+        "value": "2.7米5叉橄榄"
       },
       {
-        "label": "Supplier description",
-        "value": "2.7米5叉橄榄"
+        "label": "Packing",
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -787,26 +662,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx13-artificial-six-stem-dracaena",
-    "name": "Artificial Six-Stem Dracaena",
+    "slug": "mq-yx13-six-branch-combination-dracaena",
+    "name": "Six-Branch Combination Dracaena",
     "category": "potted-plants",
     "code": "MQ-YX13",
     "codes": [
       "MQ-YX13"
     ],
-    "shortDescription": "Artificial dracaena arrangement with six stems of slender leaves.",
-    "description": [
-      "Artificial dracaena arrangement with six stems of slender leaves."
-    ],
-    "highlights": [
-      "Six stems"
-    ],
+    "shortDescription": "Six-Branch Combination Dracaena — item MQ-YX13.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx13-artificial-six-stem-dracaena-1.jpg",
-          "alt": "Artificial Six-Stem Dracaena",
+          "src": "/images/products/mq-yx13-six-branch-combination-dracaena-1.jpg",
+          "alt": "MQ-YX13 Six-Branch Combination Dracaena — product photo",
           "width": 363,
           "height": 363
         }
@@ -818,12 +689,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX13"
       },
       {
-        "label": "Packing",
-        "value": "2 pcs per carton"
+        "label": "Original description",
+        "value": "六叉组合龙须铁"
       },
       {
-        "label": "Supplier description",
-        "value": "六叉组合龙须铁"
+        "label": "Packing",
+        "value": "2 pcs per carton"
       }
     ],
     "sources": [
@@ -831,27 +702,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx14-artificial-curved-trunk-olive-tree-2-1m",
-    "name": "Artificial Curved-Trunk Olive Tree 2.1 m",
+    "slug": "mq-yx14-2-1-m-large-curved-trunk-olive-tree",
+    "name": "2.1 m Large Curved-Trunk Olive Tree",
     "category": "artificial-trees",
     "code": "MQ-YX14",
     "codes": [
       "MQ-YX14"
     ],
-    "shortDescription": "2.1 m artificial olive tree with a gracefully curved trunk.",
-    "description": [
-      "2.1 m artificial olive tree with a gracefully curved trunk."
-    ],
+    "shortDescription": "2.1 m Large Curved-Trunk Olive Tree — item MQ-YX14.",
+    "description": [],
     "highlights": [
-      "2.1 m tall",
-      "Curved trunk"
+      "2.1 m"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx14-artificial-curved-trunk-olive-tree-2-1m-1.jpg",
-          "alt": "Artificial Curved-Trunk Olive Tree 2.1 m",
+          "src": "/images/products/mq-yx14-2-1-m-large-curved-trunk-olive-tree-1.jpg",
+          "alt": "MQ-YX14 2.1 m Large Curved-Trunk Olive Tree — product photo",
           "width": 363,
           "height": 483
         }
@@ -867,12 +735,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "2.1 m"
       },
       {
-        "label": "Packing",
-        "value": "2 pcs per carton"
+        "label": "Original description",
+        "value": "2.1m大弯杆橄榄树"
       },
       {
-        "label": "Supplier description",
-        "value": "2.1m大弯杆橄榄树"
+        "label": "Packing",
+        "value": "2 pcs per carton"
       }
     ],
     "sources": [
@@ -880,27 +748,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx15-artificial-fiddle-leaf-fig-13-leaves",
-    "name": "Artificial Fiddle Leaf Fig – Single Stem, 13 Leaves",
+    "slug": "mq-yx15-single-stem-fiddle-leaf-fig-13-leaves-new-style",
+    "name": "Single-Stem Fiddle Leaf Fig 13 Leaves (New Style)",
     "category": "potted-plants",
     "code": "MQ-YX15",
     "codes": [
       "MQ-YX15"
     ],
-    "shortDescription": "Single-stem artificial fiddle leaf fig with 13 leaves (new style).",
-    "description": [
-      "Single-stem artificial fiddle leaf fig with 13 leaves (new style)."
-    ],
-    "highlights": [
-      "Single stem",
-      "13 leaves"
-    ],
+    "shortDescription": "Single-Stem Fiddle Leaf Fig 13 Leaves (New Style) — item MQ-YX15.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx15-artificial-fiddle-leaf-fig-13-leaves-1.jpg",
-          "alt": "Artificial Fiddle Leaf Fig – Single Stem, 13 Leaves",
+          "src": "/images/products/mq-yx15-single-stem-fiddle-leaf-fig-13-leaves-new-style-1.jpg",
+          "alt": "MQ-YX15 Single-Stem Fiddle Leaf Fig 13 Leaves (New Style) — product photo",
           "width": 363,
           "height": 363
         }
@@ -912,12 +775,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX15"
       },
       {
-        "label": "Packing",
-        "value": "8 pcs per carton"
+        "label": "Original description",
+        "value": "单枝琴叶榕13叶（新款）"
       },
       {
-        "label": "Supplier description",
-        "value": "单枝琴叶榕13叶（新款）"
+        "label": "Packing",
+        "value": "8 pcs per carton"
       }
     ],
     "sources": [
@@ -925,27 +788,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx16-artificial-flowering-plant-pink",
-    "name": "Artificial Aged-Trunk Flowering Plant – Pink",
+    "slug": "mq-yx16-old-stump-golden-edge-white-jade-pink",
+    "name": "Old-Stump Golden-Edge White Jade (Pink)",
     "category": "potted-plants",
     "code": "MQ-YX16",
     "codes": [
       "MQ-YX16"
     ],
-    "shortDescription": "Artificial flowering plant with pink blossoms on an aged-look trunk.",
-    "description": [
-      "Artificial flowering plant with pink blossoms on an aged-look trunk."
-    ],
-    "highlights": [
-      "Pink blossoms",
-      "Aged-look trunk"
-    ],
+    "shortDescription": "Old-Stump Golden-Edge White Jade (Pink) — item MQ-YX16.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx16-artificial-flowering-plant-pink-1.jpg",
-          "alt": "Artificial Aged-Trunk Flowering Plant – Pink",
+          "src": "/images/products/mq-yx16-old-stump-golden-edge-white-jade-pink-1.jpg",
+          "alt": "MQ-YX16 Old-Stump Golden-Edge White Jade (Pink) — product photo",
           "width": 363,
           "height": 483
         }
@@ -957,12 +815,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX16"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "老桩金边白玉（粉色）"
       },
       {
-        "label": "Supplier description",
-        "value": "老桩金边白玉（粉色）"
+        "label": "Packing",
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
@@ -970,27 +828,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx17-artificial-frangipani-120cm-white",
-    "name": "Artificial Frangipani 120 cm – White",
+    "slug": "mq-yx17-120-cm-frangipani-white",
+    "name": "120 cm Frangipani (White)",
     "category": "potted-plants",
     "code": "MQ-YX17",
     "codes": [
       "MQ-YX17"
     ],
-    "shortDescription": "120 cm artificial frangipani (plumeria) with white flowers.",
-    "description": [
-      "120 cm artificial frangipani (plumeria) with white flowers."
-    ],
+    "shortDescription": "120 cm Frangipani (White) — item MQ-YX17.",
+    "description": [],
     "highlights": [
-      "120 cm tall",
-      "White flowers"
+      "120 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx17-artificial-frangipani-120cm-white-1.jpg",
-          "alt": "Artificial Frangipani 120 cm – White",
+          "src": "/images/products/mq-yx17-120-cm-frangipani-white-1.jpg",
+          "alt": "MQ-YX17 120 cm Frangipani (White) — product photo",
           "width": 363,
           "height": 645
         }
@@ -1006,12 +861,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "120 cm"
       },
       {
-        "label": "Packing",
-        "value": "4 pcs per carton"
+        "label": "Original description",
+        "value": "120cm鸡蛋花（白色）"
       },
       {
-        "label": "Supplier description",
-        "value": "120cm鸡蛋花（白色）"
+        "label": "Packing",
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
@@ -1019,27 +874,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-yx18-artificial-frangipani-red",
-    "name": "Artificial Sculpted-Trunk Frangipani – Red & White",
+    "slug": "mq-yx18-shaped-trunk-frangipani-white-edged-red",
+    "name": "Shaped-Trunk Frangipani (White-Edged Red)",
     "category": "potted-plants",
     "code": "MQ-YX18",
     "codes": [
       "MQ-YX18"
     ],
-    "shortDescription": "Artificial frangipani on a sculpted trunk, with red flowers edged in white.",
-    "description": [
-      "Artificial frangipani on a sculpted trunk, with red flowers edged in white."
-    ],
-    "highlights": [
-      "Red flowers, white edge",
-      "Sculpted trunk"
-    ],
+    "shortDescription": "Shaped-Trunk Frangipani (White-Edged Red) — item MQ-YX18.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-yx18-artificial-frangipani-red-1.jpg",
-          "alt": "Artificial Sculpted-Trunk Frangipani – Red & White",
+          "src": "/images/products/mq-yx18-shaped-trunk-frangipani-white-edged-red-1.jpg",
+          "alt": "MQ-YX18 Shaped-Trunk Frangipani (White-Edged Red) — product photo",
           "width": 363,
           "height": 455
         }
@@ -1051,12 +901,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-YX18"
       },
       {
-        "label": "Packing",
-        "value": "8 pcs per carton"
+        "label": "Original description",
+        "value": "造型杆鸡蛋花（白边红）"
       },
       {
-        "label": "Supplier description",
-        "value": "造型杆鸡蛋花（白边红）"
+        "label": "Packing",
+        "value": "8 pcs per carton"
       }
     ],
     "sources": [
@@ -1064,27 +914,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly1-green-wall-panel-a43",
-    "name": "Artificial Green Wall Panel – Style A43",
+    "slug": "mq-ly1-50-x-100-cm-combination-decor-a43",
+    "name": "50 × 100 cm Combination Décor A43",
     "category": "green-walls",
     "code": "MQ-LY1",
     "codes": [
       "MQ-LY1"
     ],
-    "shortDescription": "50 × 100 cm mixed artificial greenery wall panel (style A43) for living walls and backdrops.",
-    "description": [
-      "50 × 100 cm mixed artificial greenery wall panel (style A43) for living walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Combination Décor A43 — item MQ-LY1.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style A43"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly1-green-wall-panel-a43-1.jpg",
-          "alt": "Artificial Green Wall Panel – Style A43",
+          "src": "/images/products/mq-ly1-50-x-100-cm-combination-decor-a43-1.jpg",
+          "alt": "MQ-LY1 50 × 100 cm Combination Décor A43 — product photo",
           "width": 363,
           "height": 483
         }
@@ -1096,20 +943,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY1"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "A43"
+        "label": "Original description",
+        "value": "50*100cm组合配饰A43"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm组合配饰A43"
       }
     ],
     "sources": [
@@ -1117,27 +960,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly2-green-wall-panel-a42",
-    "name": "Artificial Green Wall Panel – Style A42",
+    "slug": "mq-ly2-50-x-100-cm-combination-decor-a42",
+    "name": "50 × 100 cm Combination Décor A42",
     "category": "green-walls",
     "code": "MQ-LY2",
     "codes": [
       "MQ-LY2"
     ],
-    "shortDescription": "50 × 100 cm mixed artificial greenery wall panel (style A42) for living walls and backdrops.",
-    "description": [
-      "50 × 100 cm mixed artificial greenery wall panel (style A42) for living walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Combination Décor A42 — item MQ-LY2.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style A42"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly2-green-wall-panel-a42-1.jpg",
-          "alt": "Artificial Green Wall Panel – Style A42",
+          "src": "/images/products/mq-ly2-50-x-100-cm-combination-decor-a42-1.jpg",
+          "alt": "MQ-LY2 50 × 100 cm Combination Décor A42 — product photo",
           "width": 363,
           "height": 483
         }
@@ -1149,20 +989,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY2"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "A42"
+        "label": "Original description",
+        "value": "50*100cm组合配饰A42"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm组合配饰A42"
       }
     ],
     "sources": [
@@ -1170,27 +1006,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly3-green-wall-panel-a09",
-    "name": "Artificial Green Wall Panel – Style A09",
+    "slug": "mq-ly3-50-x-100-cm-combination-decor-a09",
+    "name": "50 × 100 cm Combination Décor A09",
     "category": "green-walls",
     "code": "MQ-LY3",
     "codes": [
       "MQ-LY3"
     ],
-    "shortDescription": "50 × 100 cm mixed artificial greenery wall panel (style A09) for living walls and backdrops.",
-    "description": [
-      "50 × 100 cm mixed artificial greenery wall panel (style A09) for living walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Combination Décor A09 — item MQ-LY3.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style A09"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly3-green-wall-panel-a09-1.jpg",
-          "alt": "Artificial Green Wall Panel – Style A09",
+          "src": "/images/products/mq-ly3-50-x-100-cm-combination-decor-a09-1.jpg",
+          "alt": "MQ-LY3 50 × 100 cm Combination Décor A09 — product photo",
           "width": 363,
           "height": 483
         }
@@ -1202,20 +1035,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY3"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "A09"
+        "label": "Original description",
+        "value": "50*100cm组合配饰A09"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm组合配饰A09"
       }
     ],
     "sources": [
@@ -1223,27 +1052,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly4-green-wall-panel-0011",
-    "name": "Artificial Lawn Grass Wall Panel – Style 0011",
+    "slug": "mq-ly4-50-x-100-cm-square-lawn-0011",
+    "name": "50 × 100 cm Square Lawn 0011",
     "category": "green-walls",
     "code": "MQ-LY4",
     "codes": [
       "MQ-LY4"
     ],
-    "shortDescription": "50 × 100 cm artificial lawn-grass wall panel (style 0011) for green walls and backdrops.",
-    "description": [
-      "50 × 100 cm artificial lawn-grass wall panel (style 0011) for green walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Square Lawn 0011 — item MQ-LY4.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style 0011"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly4-green-wall-panel-0011-1.jpg",
-          "alt": "Artificial Lawn Grass Wall Panel – Style 0011",
+          "src": "/images/products/mq-ly4-50-x-100-cm-square-lawn-0011-1.jpg",
+          "alt": "MQ-LY4 50 × 100 cm Square Lawn 0011 — product photo",
           "width": 363,
           "height": 483
         }
@@ -1255,20 +1081,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY4"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "0011"
+        "label": "Original description",
+        "value": "50*100cm平方草坪0011"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm平方草坪0011"
       }
     ],
     "sources": [
@@ -1276,27 +1098,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly5-green-wall-panel-a77",
-    "name": "Artificial Green Wall Panel – Style A77",
+    "slug": "mq-ly5-50-x-100-cm-combination-decor-a77",
+    "name": "50 × 100 cm Combination Décor A77",
     "category": "green-walls",
     "code": "MQ-LY5",
     "codes": [
       "MQ-LY5"
     ],
-    "shortDescription": "50 × 100 cm mixed artificial greenery wall panel (style A77) for living walls and backdrops.",
-    "description": [
-      "50 × 100 cm mixed artificial greenery wall panel (style A77) for living walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Combination Décor A77 — item MQ-LY5.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style A77"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly5-green-wall-panel-a77-1.jpg",
-          "alt": "Artificial Green Wall Panel – Style A77",
+          "src": "/images/products/mq-ly5-50-x-100-cm-combination-decor-a77-1.jpg",
+          "alt": "MQ-LY5 50 × 100 cm Combination Décor A77 — product photo",
           "width": 363,
           "height": 483
         }
@@ -1308,20 +1127,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY5"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "A77"
+        "label": "Original description",
+        "value": "50*100cm组合配饰A77"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm组合配饰A77"
       }
     ],
     "sources": [
@@ -1329,27 +1144,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly6-green-wall-panel-a79",
-    "name": "Artificial Green Wall Panel – Style A79",
+    "slug": "mq-ly6-50-x-100-cm-combination-decor-a79",
+    "name": "50 × 100 cm Combination Décor A79",
     "category": "green-walls",
     "code": "MQ-LY6",
     "codes": [
       "MQ-LY6"
     ],
-    "shortDescription": "50 × 100 cm mixed artificial greenery wall panel (style A79) for living walls and backdrops.",
-    "description": [
-      "50 × 100 cm mixed artificial greenery wall panel (style A79) for living walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Combination Décor A79 — item MQ-LY6.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style A79"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly6-green-wall-panel-a79-1.jpg",
-          "alt": "Artificial Green Wall Panel – Style A79",
+          "src": "/images/products/mq-ly6-50-x-100-cm-combination-decor-a79-1.jpg",
+          "alt": "MQ-LY6 50 × 100 cm Combination Décor A79 — product photo",
           "width": 363,
           "height": 483
         }
@@ -1361,20 +1173,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY6"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "A79"
+        "label": "Original description",
+        "value": "50*100cm组合配饰A79"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm组合配饰A79"
       }
     ],
     "sources": [
@@ -1382,27 +1190,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly7-green-wall-panel-a30",
-    "name": "Artificial Green Wall Panel – Style A30",
+    "slug": "mq-ly7-50-x-100-cm-combination-decor-a30",
+    "name": "50 × 100 cm Combination Décor A30",
     "category": "green-walls",
     "code": "MQ-LY7",
     "codes": [
       "MQ-LY7"
     ],
-    "shortDescription": "50 × 100 cm mixed artificial greenery wall panel (style A30) for living walls and backdrops.",
-    "description": [
-      "50 × 100 cm mixed artificial greenery wall panel (style A30) for living walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Combination Décor A30 — item MQ-LY7.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style A30"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly7-green-wall-panel-a30-1.jpg",
-          "alt": "Artificial Green Wall Panel – Style A30",
+          "src": "/images/products/mq-ly7-50-x-100-cm-combination-decor-a30-1.jpg",
+          "alt": "MQ-LY7 50 × 100 cm Combination Décor A30 — product photo",
           "width": 363,
           "height": 483
         }
@@ -1414,20 +1219,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY7"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "A30"
+        "label": "Original description",
+        "value": "50*100cm组合配饰A30"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm组合配饰A30"
       }
     ],
     "sources": [
@@ -1435,27 +1236,24 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ly8-green-wall-panel-b01",
-    "name": "Artificial Green Wall Panel – Style B01",
+    "slug": "mq-ly8-50-x-100-cm-combination-decor-b01",
+    "name": "50 × 100 cm Combination Décor B01",
     "category": "green-walls",
     "code": "MQ-LY8",
     "codes": [
       "MQ-LY8"
     ],
-    "shortDescription": "50 × 100 cm mixed artificial greenery wall panel (style B01) for living walls and backdrops.",
-    "description": [
-      "50 × 100 cm mixed artificial greenery wall panel (style B01) for living walls and backdrops."
-    ],
+    "shortDescription": "50 × 100 cm Combination Décor B01 — item MQ-LY8.",
+    "description": [],
     "highlights": [
-      "50 × 100 cm",
-      "Style B01"
+      "50 × 100 cm"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ly8-green-wall-panel-b01-1.jpg",
-          "alt": "Artificial Green Wall Panel – Style B01",
+          "src": "/images/products/mq-ly8-50-x-100-cm-combination-decor-b01-1.jpg",
+          "alt": "MQ-LY8 50 × 100 cm Combination Décor B01 — product photo",
           "width": 478,
           "height": 638
         }
@@ -1467,20 +1265,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-LY8"
       },
       {
-        "label": "Panel size",
+        "label": "Size",
         "value": "50 × 100 cm"
       },
       {
-        "label": "Style reference",
-        "value": "B01"
+        "label": "Original description",
+        "value": "50*100cm 组合配饰B01"
       },
       {
         "label": "Packing",
         "value": "24 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*100cm组合配饰B01"
       }
     ],
     "sources": [
@@ -1488,36 +1282,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy1-round-mirror-silver-metal-flowers",
-    "name": "Round Wall Mirror with Silver Metal Flowers",
+    "slug": "mq-xy1-crafts",
+    "name": "Crafts",
     "category": "decorative-mirrors",
     "code": "MQ-XY1",
     "codes": [
       "MQ-XY1"
     ],
-    "shortDescription": "Round wall mirror framed by sculptural silver metal flowers.",
-    "description": [
-      "Round wall mirror framed by sculptural silver metal flowers."
-    ],
-    "highlights": [
-      "Round mirror",
-      "Silver metal flowers"
-    ],
+    "shortDescription": "Crafts — item MQ-XY1.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy1-round-mirror-silver-metal-flowers-1.jpg",
-          "alt": "Round wall mirror with silver metal flowers",
+          "src": "/images/products/mq-xy1-crafts-1.jpg",
+          "alt": "MQ-XY1 crafts — product photo",
           "width": 354,
           "height": 245
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy1-round-mirror-silver-metal-flowers-2.jpg",
-          "alt": "Mirror shown above the matching silver rose console (MQ-XY2)",
+          "src": "/images/products/mq-xy1-crafts-2.jpg",
+          "alt": "MQ-XY1 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 487
         }
@@ -1529,8 +1318,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY1"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1538,35 +1331,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy2-silver-rose-metal-console",
-    "name": "Silver Rose Metal Console",
+    "slug": "mq-xy2-crafts",
+    "name": "Crafts",
     "category": "accent-furniture",
     "code": "MQ-XY2",
     "codes": [
       "MQ-XY2"
     ],
-    "shortDescription": "Metal console with an open frame of oversized silver roses and leaves.",
-    "description": [
-      "Metal console with an open frame of oversized silver roses and leaves."
-    ],
-    "highlights": [
-      "Silver rose motif"
-    ],
+    "shortDescription": "Crafts — item MQ-XY2.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy2-silver-rose-metal-console-1.jpg",
-          "alt": "Silver rose metal console",
+          "src": "/images/products/mq-xy2-crafts-1.jpg",
+          "alt": "MQ-XY2 crafts — product photo",
           "width": 354,
           "height": 250
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy2-silver-rose-metal-console-2.jpg",
-          "alt": "Console shown below the matching round mirror (MQ-XY1)",
+          "src": "/images/products/mq-xy2-crafts-2.jpg",
+          "alt": "MQ-XY2 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 487
         }
@@ -1578,8 +1367,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY2"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1587,36 +1380,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy3-round-mirror-gold-leaf-frame",
-    "name": "Round Mirror with Gold Leaf & Flower Frame",
+    "slug": "mq-xy3-crafts",
+    "name": "Crafts",
     "category": "decorative-mirrors",
     "code": "MQ-XY3",
     "codes": [
       "MQ-XY3"
     ],
-    "shortDescription": "Round mirror wrapped in gold metal leaves with white flower accents.",
-    "description": [
-      "Round mirror wrapped in gold metal leaves with white flower accents."
-    ],
-    "highlights": [
-      "Gold leaf frame",
-      "White flowers"
-    ],
+    "shortDescription": "Crafts — item MQ-XY3.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy3-round-mirror-gold-leaf-frame-1.jpg",
-          "alt": "Round mirror with gold leaf frame",
+          "src": "/images/products/mq-xy3-crafts-1.jpg",
+          "alt": "MQ-XY3 crafts — product photo",
           "width": 354,
           "height": 296
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy3-round-mirror-gold-leaf-frame-2.jpg",
-          "alt": "Mirror shown above the matching gold leaf console (MQ-XY4)",
+          "src": "/images/products/mq-xy3-crafts-2.jpg",
+          "alt": "MQ-XY3 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 572
         }
@@ -1628,8 +1416,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY3"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1637,35 +1429,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy4-gold-leaf-metal-console",
-    "name": "Gold Leaf Metal Console",
+    "slug": "mq-xy4-crafts",
+    "name": "Crafts",
     "category": "accent-furniture",
     "code": "MQ-XY4",
     "codes": [
       "MQ-XY4"
     ],
-    "shortDescription": "Gold metal console with a tree-of-leaves front and white flower accents.",
-    "description": [
-      "Gold metal console with a tree-of-leaves front and white flower accents."
-    ],
-    "highlights": [
-      "Gold leaf motif"
-    ],
+    "shortDescription": "Crafts — item MQ-XY4.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy4-gold-leaf-metal-console-1.jpg",
-          "alt": "Gold leaf metal console",
+          "src": "/images/products/mq-xy4-crafts-1.jpg",
+          "alt": "MQ-XY4 crafts — product photo",
           "width": 354,
           "height": 291
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy4-gold-leaf-metal-console-2.jpg",
-          "alt": "Console shown below the matching gold leaf mirror (MQ-XY3)",
+          "src": "/images/products/mq-xy4-crafts-2.jpg",
+          "alt": "MQ-XY4 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 572
         }
@@ -1677,8 +1465,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY4"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1686,36 +1478,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy5-round-mirror-gold-ring-white-flower",
-    "name": "Round Mirror with Gold Rings & White Flower",
+    "slug": "mq-xy5-crafts",
+    "name": "Crafts",
     "category": "decorative-mirrors",
     "code": "MQ-XY5",
     "codes": [
       "MQ-XY5"
     ],
-    "shortDescription": "Round mirror with overlapping gold rings and a white metal flower.",
-    "description": [
-      "Round mirror with overlapping gold rings and a white metal flower."
-    ],
-    "highlights": [
-      "Gold rings",
-      "White flower"
-    ],
+    "shortDescription": "Crafts — item MQ-XY5.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy5-round-mirror-gold-ring-white-flower-1.jpg",
-          "alt": "Round mirror with gold rings and white flower",
+          "src": "/images/products/mq-xy5-crafts-1.jpg",
+          "alt": "MQ-XY5 crafts — product photo",
           "width": 354,
           "height": 332
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy5-round-mirror-gold-ring-white-flower-2.jpg",
-          "alt": "Mirror shown above the matching half-moon console (MQ-XY6)",
+          "src": "/images/products/mq-xy5-crafts-2.jpg",
+          "alt": "MQ-XY5 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 633
         }
@@ -1727,8 +1514,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY5"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1736,36 +1527,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy6-half-moon-gold-console-dragonfly",
-    "name": "Half-Moon Gold Console with Dragonfly",
+    "slug": "mq-xy6-crafts",
+    "name": "Crafts",
     "category": "accent-furniture",
     "code": "MQ-XY6",
     "codes": [
       "MQ-XY6"
     ],
-    "shortDescription": "Half-moon gold console with leaf panels and a sculpted dragonfly.",
-    "description": [
-      "Half-moon gold console with leaf panels and a sculpted dragonfly."
-    ],
-    "highlights": [
-      "Half-moon shape",
-      "Dragonfly motif"
-    ],
+    "shortDescription": "Crafts — item MQ-XY6.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy6-half-moon-gold-console-dragonfly-1.jpg",
-          "alt": "Half-moon gold console with dragonfly",
+          "src": "/images/products/mq-xy6-crafts-1.jpg",
+          "alt": "MQ-XY6 crafts — product photo",
           "width": 354,
           "height": 324
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy6-half-moon-gold-console-dragonfly-2.jpg",
-          "alt": "Console shown below the matching round mirror (MQ-XY5)",
+          "src": "/images/products/mq-xy6-crafts-2.jpg",
+          "alt": "MQ-XY6 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 633
         }
@@ -1777,8 +1563,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY6"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1786,27 +1576,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy7-gold-floral-metal-wall-art",
-    "name": "Gold Floral Metal Wall Art – Horizontal",
+    "slug": "mq-xy7-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY7",
     "codes": [
       "MQ-XY7"
     ],
-    "shortDescription": "Long horizontal metal wall art of gold flowers and rings.",
-    "description": [
-      "Long horizontal metal wall art of gold flowers and rings."
-    ],
-    "highlights": [
-      "Horizontal format",
-      "Gold finish"
-    ],
+    "shortDescription": "Crafts — item MQ-XY7.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy7-gold-floral-metal-wall-art-1.jpg",
-          "alt": "Gold Floral Metal Wall Art – Horizontal",
+          "src": "/images/products/mq-xy7-crafts-1.jpg",
+          "alt": "MQ-XY7 Crafts — product photo",
           "width": 363,
           "height": 156
         }
@@ -1818,8 +1603,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY7"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1827,35 +1616,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy8-gold-beaded-round-mirror",
-    "name": "Gold Beaded Round Wall Mirror",
+    "slug": "mq-xy8-crafts",
+    "name": "Crafts",
     "category": "decorative-mirrors",
     "code": "MQ-XY8",
     "codes": [
       "MQ-XY8"
     ],
-    "shortDescription": "Round wall mirror framed with large polished gold beads.",
-    "description": [
-      "Round wall mirror framed with large polished gold beads."
-    ],
-    "highlights": [
-      "Gold bead frame"
-    ],
+    "shortDescription": "Crafts — item MQ-XY8.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy8-gold-beaded-round-mirror-1.jpg",
-          "alt": "Gold beaded round wall mirror",
+          "src": "/images/products/mq-xy8-crafts-1.jpg",
+          "alt": "MQ-XY8 crafts — product photo",
           "width": 354,
           "height": 259
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy8-gold-beaded-round-mirror-2.jpg",
-          "alt": "Mirror shown above the matching beaded console (MQ-XY9)",
+          "src": "/images/products/mq-xy8-crafts-2.jpg",
+          "alt": "MQ-XY8 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 495
         }
@@ -1867,8 +1652,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY8"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1876,35 +1665,31 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy9-gold-beaded-console",
-    "name": "Gold Beaded Console",
+    "slug": "mq-xy9-crafts",
+    "name": "Crafts",
     "category": "accent-furniture",
     "code": "MQ-XY9",
     "codes": [
       "MQ-XY9"
     ],
-    "shortDescription": "Console with columns of polished gold beads on a gold base.",
-    "description": [
-      "Console with columns of polished gold beads on a gold base."
-    ],
-    "highlights": [
-      "Gold bead columns"
-    ],
+    "shortDescription": "Crafts — item MQ-XY9.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy9-gold-beaded-console-1.jpg",
-          "alt": "Gold beaded console",
+          "src": "/images/products/mq-xy9-crafts-1.jpg",
+          "alt": "MQ-XY9 crafts — product photo",
           "width": 354,
           "height": 251
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xy9-gold-beaded-console-2.jpg",
-          "alt": "Console shown below the matching beaded mirror (MQ-XY8)",
+          "src": "/images/products/mq-xy9-crafts-2.jpg",
+          "alt": "MQ-XY9 crafts — original photo showing the matching mirror and console set",
           "width": 363,
           "height": 495
         }
@@ -1916,8 +1701,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY9"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1925,27 +1714,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy10-gold-beaded-floor-mirror",
-    "name": "Gold Beaded Full-Length Floor Mirror",
+    "slug": "mq-xy10-crafts",
+    "name": "Crafts",
     "category": "decorative-mirrors",
     "code": "MQ-XY10",
     "codes": [
       "MQ-XY10"
     ],
-    "shortDescription": "Full-length oval floor mirror framed with polished gold beads.",
-    "description": [
-      "Full-length oval floor mirror framed with polished gold beads."
-    ],
-    "highlights": [
-      "Full-length",
-      "Gold bead frame"
-    ],
+    "shortDescription": "Crafts — item MQ-XY10.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy10-gold-beaded-floor-mirror-1.jpg",
-          "alt": "Gold Beaded Full-Length Floor Mirror",
+          "src": "/images/products/mq-xy10-crafts-1.jpg",
+          "alt": "MQ-XY10 Crafts — product photo",
           "width": 363,
           "height": 642
         }
@@ -1957,8 +1741,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY10"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -1967,27 +1755,22 @@ export const importedProducts: ImportedProduct[] = [
     "isNewArrival": true
   },
   {
-    "slug": "mq-xy11-gold-beaded-side-table",
-    "name": "Gold Beaded Side Table – Black Glass Top",
+    "slug": "mq-xy11-crafts",
+    "name": "Crafts",
     "category": "accent-furniture",
     "code": "MQ-XY11",
     "codes": [
       "MQ-XY11"
     ],
-    "shortDescription": "Side table on a beaded gold tripod base with a round black top.",
-    "description": [
-      "Side table on a beaded gold tripod base with a round black top."
-    ],
-    "highlights": [
-      "Beaded gold base",
-      "Round black top"
-    ],
+    "shortDescription": "Crafts — item MQ-XY11.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy11-gold-beaded-side-table-1.jpg",
-          "alt": "Gold Beaded Side Table – Black Glass Top",
+          "src": "/images/products/mq-xy11-crafts-1.jpg",
+          "alt": "MQ-XY11 Crafts — product photo",
           "width": 363,
           "height": 483
         }
@@ -1999,8 +1782,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY11"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2008,27 +1795,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy12-white-gold-lily-wall-art",
-    "name": "White & Gold Lily Metal Wall Art",
+    "slug": "mq-xy12-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY12",
     "codes": [
       "MQ-XY12"
     ],
-    "shortDescription": "Metal wall art of white lilies and gold blossoms on slender stems.",
-    "description": [
-      "Metal wall art of white lilies and gold blossoms on slender stems."
-    ],
-    "highlights": [
-      "White lilies",
-      "Gold blossoms"
-    ],
+    "shortDescription": "Crafts — item MQ-XY12.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy12-white-gold-lily-wall-art-1.jpg",
-          "alt": "White & Gold Lily Metal Wall Art",
+          "src": "/images/products/mq-xy12-crafts-1.jpg",
+          "alt": "MQ-XY12 Crafts — product photo",
           "width": 363,
           "height": 485
         }
@@ -2040,8 +1822,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY12"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2049,26 +1835,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy13-silver-leaf-wall-clock",
-    "name": "Silver Leaf Wall Clock with Flowers",
-    "category": "wall-clocks",
+    "slug": "mq-xy13-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY13",
     "codes": [
       "MQ-XY13"
     ],
-    "shortDescription": "Wall clock set in sweeping silver and gold metal leaves with flower accents.",
-    "description": [
-      "Wall clock set in sweeping silver and gold metal leaves with flower accents."
-    ],
-    "highlights": [
-      "Silver & gold leaves"
-    ],
+    "shortDescription": "Crafts — item MQ-XY13.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy13-silver-leaf-wall-clock-1.jpg",
-          "alt": "Silver Leaf Wall Clock with Flowers",
+          "src": "/images/products/mq-xy13-crafts-1.jpg",
+          "alt": "MQ-XY13 Crafts — product photo",
           "width": 363,
           "height": 210
         }
@@ -2080,8 +1862,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY13"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2089,26 +1875,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy14-gold-floral-wall-clock",
-    "name": "Gold Floral Wall Clock",
-    "category": "wall-clocks",
+    "slug": "mq-xy14-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY14",
     "codes": [
       "MQ-XY14"
     ],
-    "shortDescription": "Ornate wall clock surrounded by gold and silver metal blossoms.",
-    "description": [
-      "Ornate wall clock surrounded by gold and silver metal blossoms."
-    ],
-    "highlights": [
-      "Gold & silver blossoms"
-    ],
+    "shortDescription": "Crafts — item MQ-XY14.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy14-gold-floral-wall-clock-1.jpg",
-          "alt": "Gold Floral Wall Clock",
+          "src": "/images/products/mq-xy14-crafts-1.jpg",
+          "alt": "MQ-XY14 Crafts — product photo",
           "width": 363,
           "height": 269
         }
@@ -2120,8 +1902,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY14"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2129,26 +1915,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy15-geometric-panel-wall-clock",
-    "name": "Geometric Texture Panel Wall Clock",
-    "category": "wall-clocks",
+    "slug": "mq-xy15-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY15",
     "codes": [
       "MQ-XY15"
     ],
-    "shortDescription": "Wall clock on a composition of textured gold, silver and white panels.",
-    "description": [
-      "Wall clock on a composition of textured gold, silver and white panels."
-    ],
-    "highlights": [
-      "Textured panels"
-    ],
+    "shortDescription": "Crafts — item MQ-XY15.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy15-geometric-panel-wall-clock-1.jpg",
-          "alt": "Geometric Texture Panel Wall Clock",
+          "src": "/images/products/mq-xy15-crafts-1.jpg",
+          "alt": "MQ-XY15 Crafts — product photo",
           "width": 363,
           "height": 272
         }
@@ -2160,8 +1942,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY15"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2169,28 +1955,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy16-gold-lotus-vase-wall-sculpture",
-    "name": "Gold Lotus Vase Wall Sculpture",
+    "slug": "mq-xy16-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY16",
     "codes": [
-      "MQ-XY16",
-      "MQ-XY32"
+      "MQ-XY16"
     ],
-    "shortDescription": "Wall-mounted sculpture of gold lotus leaves rising from a gold vase.",
-    "description": [
-      "Wall-mounted sculpture of gold lotus leaves rising from a gold vase."
-    ],
-    "highlights": [
-      "Gold finish",
-      "Wall-mounted vase"
-    ],
+    "shortDescription": "Crafts — item MQ-XY16.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy16-gold-lotus-vase-wall-sculpture-1.jpg",
-          "alt": "Gold Lotus Vase Wall Sculpture",
+          "src": "/images/products/mq-xy16-crafts-1.jpg",
+          "alt": "MQ-XY16 Crafts — product photo",
           "width": 232,
           "height": 313
         }
@@ -2198,8 +1978,12 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-XY16, MQ-XY32"
+        "label": "Item code",
+        "value": "MQ-XY16"
+      },
+      {
+        "label": "Original description",
+        "value": "CRAFTS"
       },
       {
         "label": "Packing",
@@ -2211,27 +1995,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy17-gold-flower-vase-wall-sculpture",
-    "name": "Gold Flower Vase Wall Sculpture",
+    "slug": "mq-xy17-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY17",
     "codes": [
       "MQ-XY17"
     ],
-    "shortDescription": "Tall wall sculpture of gold flowers and leaves in a woven gold vase.",
-    "description": [
-      "Tall wall sculpture of gold flowers and leaves in a woven gold vase."
-    ],
-    "highlights": [
-      "Woven vase",
-      "Gold flowers"
-    ],
+    "shortDescription": "Crafts — item MQ-XY17.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy17-gold-flower-vase-wall-sculpture-1.jpg",
-          "alt": "Gold Flower Vase Wall Sculpture",
+          "src": "/images/products/mq-xy17-crafts-1.jpg",
+          "alt": "MQ-XY17 Crafts — product photo",
           "width": 363,
           "height": 484
         }
@@ -2243,6 +2022,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY17"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
         "value": "6 pcs per carton"
       }
@@ -2252,26 +2035,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy18-gold-silver-leaf-vase-wall-sculpture",
-    "name": "Gold & Silver Leaf Vase Wall Sculpture",
+    "slug": "mq-xy18-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY18",
     "codes": [
       "MQ-XY18"
     ],
-    "shortDescription": "Wall sculpture of gold and silver leaves with a white flower, in a gold vase.",
-    "description": [
-      "Wall sculpture of gold and silver leaves with a white flower, in a gold vase."
-    ],
-    "highlights": [
-      "Gold & silver leaves"
-    ],
+    "shortDescription": "Crafts — item MQ-XY18.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy18-gold-silver-leaf-vase-wall-sculpture-1.jpg",
-          "alt": "Gold & Silver Leaf Vase Wall Sculpture",
+          "src": "/images/products/mq-xy18-crafts-1.jpg",
+          "alt": "MQ-XY18 Crafts — product photo",
           "width": 363,
           "height": 644
         }
@@ -2283,6 +2062,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY18"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
         "value": "6 pcs per carton"
       }
@@ -2292,27 +2075,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy19-ivory-vase-white-rose-wall-sculpture",
-    "name": "Ivory Vase Wall Sculpture with White Rose",
+    "slug": "mq-xy19-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY19",
     "codes": [
       "MQ-XY19"
     ],
-    "shortDescription": "Wall sculpture of gold leaves and a white rose in a patterned ivory vase.",
-    "description": [
-      "Wall sculpture of gold leaves and a white rose in a patterned ivory vase."
-    ],
-    "highlights": [
-      "Ivory vase",
-      "White rose"
-    ],
+    "shortDescription": "Crafts — item MQ-XY19.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy19-ivory-vase-white-rose-wall-sculpture-1.jpg",
-          "alt": "Ivory Vase Wall Sculpture with White Rose",
+          "src": "/images/products/mq-xy19-crafts-1.jpg",
+          "alt": "MQ-XY19 Crafts — product photo",
           "width": 363,
           "height": 647
         }
@@ -2324,6 +2102,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY19"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
         "value": "6 pcs per carton"
       }
@@ -2333,26 +2115,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy20-gold-leaf-bouquet-wall-clock",
-    "name": "Gold Leaf Bouquet Wall Clock",
-    "category": "wall-clocks",
+    "slug": "mq-xy20-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY20",
     "codes": [
       "MQ-XY20"
     ],
-    "shortDescription": "Wall clock at the heart of a full bouquet of gold metal leaves.",
-    "description": [
-      "Wall clock at the heart of a full bouquet of gold metal leaves."
-    ],
-    "highlights": [
-      "Gold leaf bouquet"
-    ],
+    "shortDescription": "Crafts — item MQ-XY20.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy20-gold-leaf-bouquet-wall-clock-1.jpg",
-          "alt": "Gold Leaf Bouquet Wall Clock",
+          "src": "/images/products/mq-xy20-crafts-1.jpg",
+          "alt": "MQ-XY20 Crafts — product photo",
           "width": 352,
           "height": 470
         }
@@ -2364,8 +2142,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY20"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2373,26 +2155,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy21-white-lily-wall-clock",
-    "name": "White Lily Wall Clock with Gold Accents",
-    "category": "wall-clocks",
+    "slug": "mq-xy21-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY21",
     "codes": [
       "MQ-XY21"
     ],
-    "shortDescription": "Wall clock framed by white metal lilies and gold leaves.",
-    "description": [
-      "Wall clock framed by white metal lilies and gold leaves."
-    ],
-    "highlights": [
-      "White lilies"
-    ],
+    "shortDescription": "Crafts — item MQ-XY21.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy21-white-lily-wall-clock-1.jpg",
-          "alt": "White Lily Wall Clock with Gold Accents",
+          "src": "/images/products/mq-xy21-crafts-1.jpg",
+          "alt": "MQ-XY21 Crafts — product photo",
           "width": 363,
           "height": 205
         }
@@ -2404,8 +2182,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY21"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2413,26 +2195,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy23-gold-feather-wall-clock",
-    "name": "Gold Feather Wall Clock",
-    "category": "wall-clocks",
+    "slug": "mq-xy23-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY23",
     "codes": [
       "MQ-XY23"
     ],
-    "shortDescription": "Organic-shaped wall clock with a sweeping gold feather.",
-    "description": [
-      "Organic-shaped wall clock with a sweeping gold feather."
-    ],
-    "highlights": [
-      "Gold feather"
-    ],
+    "shortDescription": "Crafts — item MQ-XY23.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy23-gold-feather-wall-clock-1.jpg",
-          "alt": "Gold Feather Wall Clock",
+          "src": "/images/products/mq-xy23-crafts-1.jpg",
+          "alt": "MQ-XY23 Crafts — product photo",
           "width": 365,
           "height": 484
         }
@@ -2444,8 +2222,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY23"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2453,26 +2235,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy24-gold-leaf-branch-wall-clock",
-    "name": "Gold Leaf Branch Wall Clock",
-    "category": "wall-clocks",
+    "slug": "mq-xy24-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY24",
     "codes": [
       "MQ-XY24"
     ],
-    "shortDescription": "Wall clock set among wide branches of gold and ivory leaves.",
-    "description": [
-      "Wall clock set among wide branches of gold and ivory leaves."
-    ],
-    "highlights": [
-      "Gold & ivory leaves"
-    ],
+    "shortDescription": "Crafts — item MQ-XY24.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy24-gold-leaf-branch-wall-clock-1.jpg",
-          "alt": "Gold Leaf Branch Wall Clock",
+          "src": "/images/products/mq-xy24-crafts-1.jpg",
+          "alt": "MQ-XY24 Crafts — product photo",
           "width": 363,
           "height": 204
         }
@@ -2484,8 +2262,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY24"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2493,26 +2275,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy25-black-gold-leaf-vine-wall-art",
-    "name": "Black & Gold Leaf Vine Wall Art",
+    "slug": "mq-xy25-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY25",
     "codes": [
       "MQ-XY25"
     ],
-    "shortDescription": "Set of vertical metal vines with black and gold leaves.",
-    "description": [
-      "Set of vertical metal vines with black and gold leaves."
-    ],
-    "highlights": [
-      "Black & gold leaves"
-    ],
+    "shortDescription": "Crafts — item MQ-XY25.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy25-black-gold-leaf-vine-wall-art-1.jpg",
-          "alt": "Black & Gold Leaf Vine Wall Art",
+          "src": "/images/products/mq-xy25-crafts-1.jpg",
+          "alt": "MQ-XY25 Crafts — product photo",
           "width": 363,
           "height": 483
         }
@@ -2524,8 +2302,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY25"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2533,27 +2315,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy26-triple-ring-gold-wall-mirror",
-    "name": "Triple-Ring Gold Wall Mirror",
+    "slug": "mq-xy26-crafts",
+    "name": "Crafts",
     "category": "decorative-mirrors",
     "code": "MQ-XY26",
     "codes": [
       "MQ-XY26"
     ],
-    "shortDescription": "Wall mirror of three linked gold-framed circles with flower accents.",
-    "description": [
-      "Wall mirror of three linked gold-framed circles with flower accents."
-    ],
-    "highlights": [
-      "Three mirrors",
-      "Gold frames"
-    ],
+    "shortDescription": "Crafts — item MQ-XY26.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy26-triple-ring-gold-wall-mirror-1.jpg",
-          "alt": "Triple-Ring Gold Wall Mirror",
+          "src": "/images/products/mq-xy26-crafts-1.jpg",
+          "alt": "MQ-XY26 Crafts — product photo",
           "width": 363,
           "height": 255
         }
@@ -2565,8 +2342,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY26"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2574,26 +2355,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy27-gold-blossom-vase-wall-sculpture",
-    "name": "Gold Blossom Vase Wall Sculpture",
+    "slug": "mq-xy27-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY27",
     "codes": [
       "MQ-XY27"
     ],
-    "shortDescription": "Tall wall sculpture of gold blossoms in a textured gold vase.",
-    "description": [
-      "Tall wall sculpture of gold blossoms in a textured gold vase."
-    ],
-    "highlights": [
-      "Gold blossoms"
-    ],
+    "shortDescription": "Crafts — item MQ-XY27.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy27-gold-blossom-vase-wall-sculpture-1.jpg",
-          "alt": "Gold Blossom Vase Wall Sculpture",
+          "src": "/images/products/mq-xy27-crafts-1.jpg",
+          "alt": "MQ-XY27 Crafts — product photo",
           "width": 268,
           "height": 360
         }
@@ -2605,6 +2382,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY27"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
         "value": "6 pcs per carton"
       }
@@ -2614,27 +2395,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy28-white-feather-wall-clock-butterflies",
-    "name": "White Feather Wall Clock with Butterflies",
-    "category": "wall-clocks",
+    "slug": "mq-xy28-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY28",
     "codes": [
       "MQ-XY28"
     ],
-    "shortDescription": "Ivory feather-shaped wall clock with gold butterflies.",
-    "description": [
-      "Ivory feather-shaped wall clock with gold butterflies."
-    ],
-    "highlights": [
-      "Feather shape",
-      "Gold butterflies"
-    ],
+    "shortDescription": "Crafts — item MQ-XY28.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy28-white-feather-wall-clock-butterflies-1.jpg",
-          "alt": "White Feather Wall Clock with Butterflies",
+          "src": "/images/products/mq-xy28-crafts-1.jpg",
+          "alt": "MQ-XY28 Crafts — product photo",
           "width": 359,
           "height": 202
         }
@@ -2646,8 +2422,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY28"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2655,27 +2435,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy29-gold-ginkgo-tree-table-clock",
-    "name": "Gold Ginkgo Tree Table Clock",
-    "category": "wall-clocks",
+    "slug": "mq-xy29-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY29",
     "codes": [
       "MQ-XY29"
     ],
-    "shortDescription": "Table clock beneath a sculpted tree with gold ginkgo leaves, on a gold base.",
-    "description": [
-      "Table clock beneath a sculpted tree with gold ginkgo leaves, on a gold base."
-    ],
-    "highlights": [
-      "Table clock",
-      "Gold ginkgo leaves"
-    ],
+    "shortDescription": "Crafts — item MQ-XY29.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy29-gold-ginkgo-tree-table-clock-1.jpg",
-          "alt": "Gold Ginkgo Tree Table Clock",
+          "src": "/images/products/mq-xy29-crafts-1.jpg",
+          "alt": "MQ-XY29 Crafts — product photo",
           "width": 351,
           "height": 471
         }
@@ -2687,6 +2462,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY29"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
         "value": "12 pcs per carton"
       }
@@ -2696,27 +2475,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy30-gold-monstera-leaf-wall-art",
-    "name": "Gold Monstera Leaf Wall Art",
+    "slug": "mq-xy30-crafts",
+    "name": "Crafts",
     "category": "metal-wall-art",
     "code": "MQ-XY30",
     "codes": [
       "MQ-XY30"
     ],
-    "shortDescription": "Pair of gold monstera-leaf metal wall pieces with white flowers.",
-    "description": [
-      "Pair of gold monstera-leaf metal wall pieces with white flowers."
-    ],
-    "highlights": [
-      "Monstera leaves",
-      "Pair as pictured"
-    ],
+    "shortDescription": "Crafts — item MQ-XY30.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy30-gold-monstera-leaf-wall-art-1.jpg",
-          "alt": "Gold Monstera Leaf Wall Art",
+          "src": "/images/products/mq-xy30-crafts-1.jpg",
+          "alt": "MQ-XY30 Crafts — product photo",
           "width": 363,
           "height": 485
         }
@@ -2728,8 +2502,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY30"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2737,26 +2515,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy31-black-gold-leaf-wall-clock",
-    "name": "Black & Gold Leaf Wall Clock",
-    "category": "wall-clocks",
+    "slug": "mq-xy31-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
     "code": "MQ-XY31",
     "codes": [
       "MQ-XY31"
     ],
-    "shortDescription": "Wall clock in a spray of black, gold and silver metal leaves.",
-    "description": [
-      "Wall clock in a spray of black, gold and silver metal leaves."
-    ],
-    "highlights": [
-      "Black & gold leaves"
-    ],
+    "shortDescription": "Crafts — item MQ-XY31.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy31-black-gold-leaf-wall-clock-1.jpg",
-          "alt": "Black & Gold Leaf Wall Clock",
+          "src": "/images/products/mq-xy31-crafts-1.jpg",
+          "alt": "MQ-XY31 Crafts — product photo",
           "width": 363,
           "height": 204
         }
@@ -2768,8 +2542,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY31"
       },
       {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -2777,27 +2555,62 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xy33-gold-blossom-wall-clock-56cm",
-    "name": "Gold Blossom Wall Clock – 56 × 56 cm",
-    "category": "wall-clocks",
-    "code": "MQ-XY33",
+    "slug": "mq-xy32-crafts",
+    "name": "Crafts",
+    "category": "metal-wall-art",
+    "code": "MQ-XY32",
     "codes": [
-      "MQ-XY33"
+      "MQ-XY32"
     ],
-    "shortDescription": "Round black-face wall clock ringed with gold metal blossoms.",
-    "description": [
-      "Round black-face wall clock ringed with gold metal blossoms."
-    ],
-    "highlights": [
-      "56 × 56 cm",
-      "Black clock face"
-    ],
+    "shortDescription": "Crafts — item MQ-XY32.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xy33-gold-blossom-wall-clock-56cm-1.jpg",
-          "alt": "Gold Blossom Wall Clock – 56 × 56 cm",
+          "src": "/images/products/mq-xy32-crafts-1.jpg",
+          "alt": "MQ-XY32 Crafts — product photo",
+          "width": 232,
+          "height": 313
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XY32"
+      },
+      {
+        "label": "Original description",
+        "value": "CRAFTS"
+      },
+      {
+        "label": "Packing",
+        "value": "6 pcs per carton"
+      }
+    ],
+    "sources": [
+      "9-30 loading list"
+    ]
+  },
+  {
+    "slug": "mq-xy33-crafts",
+    "name": "Crafts",
+    "category": "decorative-clocks",
+    "code": "MQ-XY33",
+    "codes": [
+      "MQ-XY33"
+    ],
+    "shortDescription": "Crafts — item MQ-XY33.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xy33-crafts-1.jpg",
+          "alt": "MQ-XY33 Crafts — product photo",
           "width": 363,
           "height": 290
         }
@@ -2809,8 +2622,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XY33"
       },
       {
-        "label": "Size",
-        "value": "56 × 56 cm (marked on supplier photo, ref. W38)"
+        "label": "Size marked on supplier photo",
+        "value": "W38 · 56 × 56 cm"
+      },
+      {
+        "label": "Original description",
+        "value": "CRAFTS"
       },
       {
         "label": "Packing",
@@ -2822,28 +2639,26 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc1-led-wall-art-clock-white-feather",
-    "name": "LED Wall Art with Clock – White Feather",
+    "slug": "mq-xc1-60-x-120-with-light-and-clock",
+    "name": "60 × 120 with Light and Clock",
     "category": "led-wall-art",
     "code": "MQ-XC1",
     "codes": [
       "MQ-XC1"
     ],
-    "shortDescription": "Illuminated wall art with a sculpted white feather and an integrated clock.",
-    "description": [
-      "Illuminated wall art with a sculpted white feather and an integrated clock."
-    ],
+    "shortDescription": "60 × 120 with Light and Clock — item MQ-XC1.",
+    "description": [],
     "highlights": [
       "60 × 120 cm",
-      "Built-in lighting",
-      "Integrated clock"
+      "Light",
+      "Clock"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc1-led-wall-art-clock-white-feather-1.jpg",
-          "alt": "LED Wall Art with Clock – White Feather",
+          "src": "/images/products/mq-xc1-60-x-120-with-light-and-clock-1.jpg",
+          "alt": "MQ-XC1 60 × 120 with Light and Clock — product photo",
           "width": 425,
           "height": 400
         }
@@ -2856,19 +2671,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "60 × 120 cm"
+        "value": "60 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting and clock"
+        "label": "Original description",
+        "value": "60*120加灯加钟"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "60*120加灯加钟"
       }
     ],
     "sources": [
@@ -2876,28 +2687,26 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc2-led-wall-art-clock-bonsai-deer",
-    "name": "LED Wall Art with Clock – Bonsai & Deer",
+    "slug": "mq-xc2-60-x-120-with-light-and-clock",
+    "name": "60 × 120 with Light and Clock",
     "category": "led-wall-art",
     "code": "MQ-XC2",
     "codes": [
       "MQ-XC2"
     ],
-    "shortDescription": "Illuminated landscape wall art with bonsai, deer and an integrated clock.",
-    "description": [
-      "Illuminated landscape wall art with bonsai, deer and an integrated clock."
-    ],
+    "shortDescription": "60 × 120 with Light and Clock — item MQ-XC2.",
+    "description": [],
     "highlights": [
       "60 × 120 cm",
-      "Built-in lighting",
-      "Integrated clock"
+      "Light",
+      "Clock"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc2-led-wall-art-clock-bonsai-deer-1.jpg",
-          "alt": "LED Wall Art with Clock – Bonsai & Deer",
+          "src": "/images/products/mq-xc2-60-x-120-with-light-and-clock-1.jpg",
+          "alt": "MQ-XC2 60 × 120 with Light and Clock — product photo",
           "width": 363,
           "height": 172
         }
@@ -2910,19 +2719,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "60 × 120 cm"
+        "value": "60 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting and clock"
+        "label": "Original description",
+        "value": "60*120加灯加钟"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "60*120加灯加钟"
       }
     ],
     "sources": [
@@ -2930,28 +2735,26 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc3-led-wall-art-clock-golden-wave",
-    "name": "LED Wall Art with Clock – Golden Wave",
+    "slug": "mq-xc3-60-x-120-with-light-and-clock",
+    "name": "60 × 120 with Light and Clock",
     "category": "led-wall-art",
     "code": "MQ-XC3",
     "codes": [
       "MQ-XC3"
     ],
-    "shortDescription": "Illuminated wall art with flowing gold waves and an integrated clock.",
-    "description": [
-      "Illuminated wall art with flowing gold waves and an integrated clock."
-    ],
+    "shortDescription": "60 × 120 with Light and Clock — item MQ-XC3.",
+    "description": [],
     "highlights": [
       "60 × 120 cm",
-      "Built-in lighting",
-      "Integrated clock"
+      "Light",
+      "Clock"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc3-led-wall-art-clock-golden-wave-1.jpg",
-          "alt": "LED Wall Art with Clock – Golden Wave",
+          "src": "/images/products/mq-xc3-60-x-120-with-light-and-clock-1.jpg",
+          "alt": "MQ-XC3 60 × 120 with Light and Clock — product photo",
           "width": 359,
           "height": 154
         }
@@ -2964,19 +2767,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "60 × 120 cm"
+        "value": "60 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting and clock"
+        "label": "Original description",
+        "value": "60*120加灯加钟"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "60*120加灯加钟"
       }
     ],
     "sources": [
@@ -2984,27 +2783,25 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc4-led-wall-art-mountain-bonsai",
-    "name": "LED Wall Art – Mountain Bonsai",
+    "slug": "mq-xc4-60-x-120-with-light",
+    "name": "60 × 120 with Light",
     "category": "led-wall-art",
     "code": "MQ-XC4",
     "codes": [
       "MQ-XC4"
     ],
-    "shortDescription": "Illuminated wall art of a bonsai over layered mountains.",
-    "description": [
-      "Illuminated wall art of a bonsai over layered mountains."
-    ],
+    "shortDescription": "60 × 120 with Light — item MQ-XC4.",
+    "description": [],
     "highlights": [
       "60 × 120 cm",
-      "Built-in lighting"
+      "Light"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc4-led-wall-art-mountain-bonsai-1.jpg",
-          "alt": "LED Wall Art – Mountain Bonsai",
+          "src": "/images/products/mq-xc4-60-x-120-with-light-1.jpg",
+          "alt": "MQ-XC4 60 × 120 with Light — product photo",
           "width": 366,
           "height": 378
         }
@@ -3017,19 +2814,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "60 × 120 cm"
+        "value": "60 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting"
+        "label": "Original description",
+        "value": "60*120加灯"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "60*120加灯"
       }
     ],
     "sources": [
@@ -3037,28 +2830,26 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc5-led-wall-art-clock-gold-ribbon",
-    "name": "LED Wall Art with Clock – Gold Ribbon",
+    "slug": "mq-xc5-60-x-120-with-light-and-clock",
+    "name": "60 × 120 with Light and Clock",
     "category": "led-wall-art",
     "code": "MQ-XC5",
     "codes": [
       "MQ-XC5"
     ],
-    "shortDescription": "Vertical illuminated wall art with a gold ribbon and an integrated clock.",
-    "description": [
-      "Vertical illuminated wall art with a gold ribbon and an integrated clock."
-    ],
+    "shortDescription": "60 × 120 with Light and Clock — item MQ-XC5.",
+    "description": [],
     "highlights": [
       "60 × 120 cm",
-      "Built-in lighting",
-      "Integrated clock"
+      "Light",
+      "Clock"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc5-led-wall-art-clock-gold-ribbon-1.jpg",
-          "alt": "LED Wall Art with Clock – Gold Ribbon",
+          "src": "/images/products/mq-xc5-60-x-120-with-light-and-clock-1.jpg",
+          "alt": "MQ-XC5 60 × 120 with Light and Clock — product photo",
           "width": 309,
           "height": 411
         }
@@ -3071,19 +2862,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "60 × 120 cm"
+        "value": "60 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting and clock"
+        "label": "Original description",
+        "value": "60*120加灯加钟"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "60*120加灯加钟"
       }
     ],
     "sources": [
@@ -3091,27 +2878,25 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc6-led-wall-art-peacock",
-    "name": "LED Wall Art – Peacock",
+    "slug": "mq-xc6-50-x-120-with-light-wall-art",
+    "name": "50 × 120 with Light",
     "category": "led-wall-art",
     "code": "MQ-XC6",
     "codes": [
       "MQ-XC6"
     ],
-    "shortDescription": "Vertical illuminated wall art of a jewel-toned peacock among blossoms.",
-    "description": [
-      "Vertical illuminated wall art of a jewel-toned peacock among blossoms."
-    ],
+    "shortDescription": "50 × 120 with Light — item MQ-XC6.",
+    "description": [],
     "highlights": [
       "50 × 120 cm",
-      "Built-in lighting"
+      "Light"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc6-led-wall-art-peacock-1.jpg",
-          "alt": "LED Wall Art – Peacock",
+          "src": "/images/products/mq-xc6-50-x-120-with-light-wall-art-1.jpg",
+          "alt": "MQ-XC6 50 × 120 with Light — product photo",
           "width": 363,
           "height": 715
         }
@@ -3124,19 +2909,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "50 × 120 cm"
+        "value": "50 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting"
+        "label": "Original description",
+        "value": "50*120加灯"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*120加灯"
       }
     ],
     "sources": [
@@ -3145,28 +2926,26 @@ export const importedProducts: ImportedProduct[] = [
     "isNewArrival": true
   },
   {
-    "slug": "mq-xc7-led-wall-art-clock-bonsai-moon",
-    "name": "LED Wall Art with Clock – Bonsai Moon",
+    "slug": "mq-xc7-50-x-120-with-light-and-clock-wall-art",
+    "name": "50 × 120 with Light and Clock",
     "category": "led-wall-art",
     "code": "MQ-XC7",
     "codes": [
       "MQ-XC7"
     ],
-    "shortDescription": "Vertical illuminated wall art with a bonsai, moon motif and integrated clock.",
-    "description": [
-      "Vertical illuminated wall art with a bonsai, moon motif and integrated clock."
-    ],
+    "shortDescription": "50 × 120 with Light and Clock — item MQ-XC7.",
+    "description": [],
     "highlights": [
       "50 × 120 cm",
-      "Built-in lighting",
-      "Integrated clock"
+      "Light",
+      "Clock"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc7-led-wall-art-clock-bonsai-moon-1.jpg",
-          "alt": "LED Wall Art with Clock – Bonsai Moon",
+          "src": "/images/products/mq-xc7-50-x-120-with-light-and-clock-wall-art-1.jpg",
+          "alt": "MQ-XC7 50 × 120 with Light and Clock — product photo",
           "width": 363,
           "height": 493
         }
@@ -3179,19 +2958,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "50 × 120 cm"
+        "value": "50 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting and clock"
+        "label": "Original description",
+        "value": "50*120加灯加钟"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "50*120加灯加钟"
       }
     ],
     "sources": [
@@ -3199,26 +2974,25 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc8-led-wall-art-golden-tree",
-    "name": "LED Wall Art – Golden Tree",
+    "slug": "mq-xc8-60-x-120-with-light",
+    "name": "60 × 120 with Light",
     "category": "led-wall-art",
     "code": "MQ-XC8",
     "codes": [
       "MQ-XC8"
     ],
-    "shortDescription": "Illuminated wall art of a golden tree within a glowing ring.",
-    "description": [
-      "Illuminated wall art of a golden tree within a glowing ring."
-    ],
+    "shortDescription": "60 × 120 with Light — item MQ-XC8.",
+    "description": [],
     "highlights": [
-      "Built-in lighting"
+      "60 × 120 cm",
+      "Light"
     ],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc8-led-wall-art-golden-tree-1.jpg",
-          "alt": "LED wall art with a golden tree",
+          "src": "/images/products/mq-xc8-60-x-120-with-light-1.jpg",
+          "alt": "MQ-XC8 LED wall art — product photo",
           "width": 354,
           "height": 510
         }
@@ -3231,19 +3005,15 @@ export const importedProducts: ImportedProduct[] = [
       },
       {
         "label": "Size",
-        "value": "60 × 120 cm (document); the photo is marked 60 × 150"
+        "value": "60 × 120 (as written in the source)"
       },
       {
-        "label": "Features",
-        "value": "Built-in lighting"
+        "label": "Original description",
+        "value": "60*120加灯"
       },
       {
         "label": "Packing",
         "value": "5 pcs per carton"
-      },
-      {
-        "label": "Supplier description",
-        "value": "60*120加灯"
       }
     ],
     "sources": [
@@ -3251,29 +3021,62 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx10-tripod-floor-lamp-wood-shelf",
-    "name": "Tripod Floor Lamp with Wooden Shelf",
-    "category": "floor-lamps",
-    "code": "MQ-XX10",
+    "slug": "mq-tf-1-stand",
+    "name": "Stand",
+    "category": "display-stands",
+    "code": "MQ-TF-1",
     "codes": [
-      "MQ-XX10",
-      "MQ-XX10A"
+      "MQ-TF-1"
     ],
-    "shortDescription": "Gold tripod floor lamp with a drum shade and a round wooden shelf; the shade is packed separately.",
-    "description": [
-      "Gold tripod floor lamp with a drum shade and a round wooden shelf; the shade is packed separately."
-    ],
-    "highlights": [
-      "Tripod base",
-      "Wooden shelf",
-      "Drum shade"
-    ],
+    "shortDescription": "Stand — item MQ-TF-1.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx10-tripod-floor-lamp-wood-shelf-1.jpg",
-          "alt": "Tripod floor lamp with drum shade and round wooden shelf",
+          "src": "/images/products/mq-tf-1-stand-1.jpg",
+          "alt": "MQ-TF-1 Stand — product photo",
+          "width": 365,
+          "height": 375
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-TF-1"
+      },
+      {
+        "label": "Original description",
+        "value": "STAND"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "9-30 loading list"
+    ]
+  },
+  {
+    "slug": "mq-xx10-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX10",
+    "codes": [
+      "MQ-XX10"
+    ],
+    "shortDescription": "Lamp — item MQ-XX10.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx10-lamp-1.jpg",
+          "alt": "MQ-XX10 Lamp — product photo",
           "width": 363,
           "height": 779
         }
@@ -3281,12 +3084,12 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-XX10, MQ-XX10A"
+        "label": "Item code",
+        "value": "MQ-XX10"
       },
       {
-        "label": "Components",
-        "value": "Lamp (MQ-XX10) + lamp cover (MQ-XX10A), packed separately"
+        "label": "Original description",
+        "value": "LAMP"
       },
       {
         "label": "Packing",
@@ -3298,36 +3101,71 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx12-gold-crystal-chandelier",
-    "name": "Gold Crystal Chandelier",
+    "slug": "mq-xx10a-lamp-cover",
+    "name": "Lamp Cover",
+    "category": "lamp-components",
+    "code": "MQ-XX10A",
+    "codes": [
+      "MQ-XX10A"
+    ],
+    "shortDescription": "Lamp Cover — item MQ-XX10A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx10a-lamp-cover-1.jpg",
+          "alt": "MQ-XX10A Lamp Cover — product photo",
+          "width": 363,
+          "height": 779
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX10A"
+      },
+      {
+        "label": "Original description",
+        "value": "lamp cover"
+      },
+      {
+        "label": "Packing",
+        "value": "8 pcs per carton"
+      }
+    ],
+    "sources": [
+      "9-30 loading list"
+    ]
+  },
+  {
+    "slug": "mq-xx12-lamp",
+    "name": "Lamp",
     "category": "ceiling-lights",
     "code": "MQ-XX12",
     "codes": [
       "MQ-XX12"
     ],
-    "shortDescription": "Tiered chandelier of gold panels and cascading clear crystals.",
-    "description": [
-      "Tiered chandelier of gold panels and cascading clear crystals."
-    ],
-    "highlights": [
-      "Gold panels",
-      "Crystal drops"
-    ],
+    "shortDescription": "Lamp — item MQ-XX12.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx12-gold-crystal-chandelier-1.jpg",
-          "alt": "Gold crystal chandelier",
+          "src": "/images/products/mq-xx12-lamp-1.jpg",
+          "alt": "MQ-XX12 lamp — photo from Container 2 summary",
           "width": 382,
           "height": 510
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xx12-gold-crystal-chandelier-2.jpg",
-          "alt": "Gold crystal chandelier, alternate view",
+          "src": "/images/products/mq-xx12-lamp-2.jpg",
+          "alt": "MQ-XX12 lamp — photo from 9-30 loading list",
           "width": 363,
           "height": 483
         }
@@ -3339,8 +3177,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XX12"
       },
       {
+        "label": "Original description",
+        "value": "LAMP"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
+      },
+      {
+        "label": "Outer carton (Container 2)",
+        "value": "38 × 38 × 24 cm"
       }
     ],
     "sources": [
@@ -3350,36 +3196,31 @@ export const importedProducts: ImportedProduct[] = [
     "isNewArrival": true
   },
   {
-    "slug": "mq-xx16-spiral-led-ring-pendant",
-    "name": "Spiral LED Ring Pendant Light",
+    "slug": "mq-xx16-lamp",
+    "name": "Lamp",
     "category": "ceiling-lights",
     "code": "MQ-XX16",
     "codes": [
       "MQ-XX16"
     ],
-    "shortDescription": "Modern pendant with a spiralling LED band inside a gold ring.",
-    "description": [
-      "Modern pendant with a spiralling LED band inside a gold ring."
-    ],
-    "highlights": [
-      "LED spiral",
-      "Gold ring"
-    ],
+    "shortDescription": "Lamp — item MQ-XX16.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx16-spiral-led-ring-pendant-1.jpg",
-          "alt": "Spiral LED ring pendant light",
+          "src": "/images/products/mq-xx16-lamp-1.jpg",
+          "alt": "MQ-XX16 lamp — photo from Container 2 summary",
           "width": 510,
           "height": 431
         }
       },
       {
-        "label": "View 2",
+        "label": "Photo 2",
         "image": {
-          "src": "/images/products/mq-xx16-spiral-led-ring-pendant-2.jpg",
-          "alt": "Spiral LED ring pendant light, alternate view",
+          "src": "/images/products/mq-xx16-lamp-2.jpg",
+          "alt": "MQ-XX16 lamp — photo from 9-30 loading list",
           "width": 363,
           "height": 306
         }
@@ -3391,8 +3232,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XX16"
       },
       {
+        "label": "Original description",
+        "value": "LAMP"
+      },
+      {
         "label": "Packing",
         "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (Container 2)",
+        "value": "53 × 53 × 33 cm"
       }
     ],
     "sources": [
@@ -3401,27 +3250,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx17-gold-antler-table-lamp",
-    "name": "Gold Antler Table Lamp",
+    "slug": "mq-xx17-lamp",
+    "name": "Lamp",
     "category": "table-lamps",
     "code": "MQ-XX17",
     "codes": [
       "MQ-XX17"
     ],
-    "shortDescription": "Gold cylinder table lamp topped with clear antler-shaped acrylic.",
-    "description": [
-      "Gold cylinder table lamp topped with clear antler-shaped acrylic."
-    ],
-    "highlights": [
-      "Gold base",
-      "Clear antler top"
-    ],
+    "shortDescription": "Lamp — item MQ-XX17.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx17-gold-antler-table-lamp-1.jpg",
-          "alt": "Gold table lamp with clear antler-shaped shade",
+          "src": "/images/products/mq-xx17-lamp-1.jpg",
+          "alt": "MQ-XX17 Lamp — product photo",
           "width": 363,
           "height": 644
         }
@@ -3433,6 +3277,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XX17"
       },
       {
+        "label": "Original description",
+        "value": "LAMP"
+      },
+      {
         "label": "Packing",
         "value": "60 pcs per carton"
       }
@@ -3442,27 +3290,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx18-gold-bird-table-lamp",
-    "name": "Gold Bird Table Lamp",
+    "slug": "mq-xx18-lamp",
+    "name": "Lamp",
     "category": "table-lamps",
     "code": "MQ-XX18",
     "codes": [
       "MQ-XX18"
     ],
-    "shortDescription": "Sculptural table lamp shaped like a white bird with a gold beak, on a gold base.",
-    "description": [
-      "Sculptural table lamp shaped like a white bird with a gold beak, on a gold base."
-    ],
-    "highlights": [
-      "Bird silhouette",
-      "Gold base"
-    ],
+    "shortDescription": "Lamp — item MQ-XX18.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx18-gold-bird-table-lamp-1.jpg",
-          "alt": "Gold and white bird-shaped table lamp",
+          "src": "/images/products/mq-xx18-lamp-1.jpg",
+          "alt": "MQ-XX18 Lamp — product photo",
           "width": 363,
           "height": 644
         }
@@ -3474,6 +3317,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XX18"
       },
       {
+        "label": "Original description",
+        "value": "LAMP"
+      },
+      {
         "label": "Packing",
         "value": "36 pcs per carton"
       }
@@ -3483,27 +3330,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx19-crystal-crescent-table-lamp",
-    "name": "Crystal Crescent Table Lamp",
+    "slug": "mq-xx19-lamp",
+    "name": "Lamp",
     "category": "table-lamps",
     "code": "MQ-XX19",
     "codes": [
       "MQ-XX19"
     ],
-    "shortDescription": "Table lamp with a crystal-studded crescent on a slender gold stand.",
-    "description": [
-      "Table lamp with a crystal-studded crescent on a slender gold stand."
-    ],
-    "highlights": [
-      "Crystal crescent",
-      "Gold stand"
-    ],
+    "shortDescription": "Lamp — item MQ-XX19.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx19-crystal-crescent-table-lamp-1.jpg",
-          "alt": "Crystal crescent table lamp on a gold stand",
+          "src": "/images/products/mq-xx19-lamp-1.jpg",
+          "alt": "MQ-XX19 Lamp — product photo",
           "width": 363,
           "height": 644
         }
@@ -3515,6 +3357,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XX19"
       },
       {
+        "label": "Original description",
+        "value": "LAMP"
+      },
+      {
         "label": "Packing",
         "value": "12 pcs per carton"
       }
@@ -3524,27 +3370,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx23-crystal-flush-ceiling-light-20cm",
-    "name": "Crystal Flush Ceiling Light – Ø 20 cm",
+    "slug": "mq-xx23-lamp",
+    "name": "Lamp",
     "category": "ceiling-lights",
     "code": "MQ-XX23",
     "codes": [
       "MQ-XX23"
     ],
-    "shortDescription": "Compact flush-mount ceiling light with tiers of clear crystals and a gold canopy.",
-    "description": [
-      "Compact flush-mount ceiling light with tiers of clear crystals and a gold canopy."
-    ],
-    "highlights": [
-      "Ø 20 cm",
-      "Crystal tiers"
-    ],
+    "shortDescription": "Lamp — item MQ-XX23.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx23-crystal-flush-ceiling-light-20cm-1.jpg",
-          "alt": "Crystal flush-mount ceiling light",
+          "src": "/images/products/mq-xx23-lamp-1.jpg",
+          "alt": "MQ-XX23 Lamp — product photo",
           "width": 238,
           "height": 240
         }
@@ -3556,12 +3397,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XX23"
       },
       {
-        "label": "Diameter",
-        "value": "20 cm (marked on supplier photo)"
+        "label": "Size marked on supplier photo",
+        "value": "Diam 20 cm"
+      },
+      {
+        "label": "Original description",
+        "value": "LAMP"
       },
       {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -3569,27 +3414,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx24-crystal-pendant-light-25cm",
-    "name": "Crystal Pendant Light – Ø 25 cm",
+    "slug": "mq-xx24-lamp",
+    "name": "Lamp",
     "category": "ceiling-lights",
     "code": "MQ-XX24",
     "codes": [
       "MQ-XX24"
     ],
-    "shortDescription": "Pendant light with layered clear crystals beneath a gold ring.",
-    "description": [
-      "Pendant light with layered clear crystals beneath a gold ring."
-    ],
-    "highlights": [
-      "Ø 25 cm",
-      "Crystal tiers"
-    ],
+    "shortDescription": "Lamp — item MQ-XX24.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xx24-crystal-pendant-light-25cm-1.jpg",
-          "alt": "Crystal pendant light",
+          "src": "/images/products/mq-xx24-lamp-1.jpg",
+          "alt": "MQ-XX24 Lamp — product photo",
           "width": 222,
           "height": 218
         }
@@ -3601,12 +3441,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XX24"
       },
       {
-        "label": "Diameter",
-        "value": "25 cm (marked on supplier photo)"
+        "label": "Size marked on supplier photo",
+        "value": "Diam 25 cm"
+      },
+      {
+        "label": "Original description",
+        "value": "LAMP"
       },
       {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton (carton 538-542) ·  pcs per carton (carton )"
       }
     ],
     "sources": [
@@ -3614,3269 +3458,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xx2-glass-blossom-floor-lamp",
-    "name": "Floor Lamp – Five Glass Blossoms",
-    "category": "floor-lamps",
-    "code": "MQ-XX2",
-    "codes": [
-      "MQ-XX2",
-      "MQ-XX2A"
-    ],
-    "shortDescription": "Gold floor lamp with five clear glass blossom shades on curving stems.",
-    "description": [
-      "Gold floor lamp with five clear glass blossom shades on curving stems."
-    ],
-    "highlights": [
-      "Five glass shades",
-      "Gold finish"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx2-glass-blossom-floor-lamp-1.jpg",
-          "alt": "Floor Lamp – Five Glass Blossoms",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX2, MQ-XX2A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX2) + lamp stand (MQ-XX2A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx3-spiral-led-floor-lamp",
-    "name": "Spiral LED Floor Lamp",
-    "category": "floor-lamps",
-    "code": "MQ-XX3",
-    "codes": [
-      "MQ-XX3",
-      "MQ-XX3A"
-    ],
-    "shortDescription": "Sculptural floor lamp with a twisting LED ribbon on a gold base.",
-    "description": [
-      "Sculptural floor lamp with a twisting LED ribbon on a gold base."
-    ],
-    "highlights": [
-      "LED spiral",
-      "Gold base"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx3-spiral-led-floor-lamp-1.jpg",
-          "alt": "Spiral LED Floor Lamp",
-          "width": 325,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX3, MQ-XX3A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX3) + lamp stand (MQ-XX3A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx4-white-petal-floor-lamp",
-    "name": "Floor Lamp – Five White Petals",
-    "category": "floor-lamps",
-    "code": "MQ-XX4",
-    "codes": [
-      "MQ-XX4",
-      "MQ-XX4A"
-    ],
-    "shortDescription": "Gold floor lamp with five white petal shades arranged up a curving stem.",
-    "description": [
-      "Gold floor lamp with five white petal shades arranged up a curving stem."
-    ],
-    "highlights": [
-      "Five petal shades"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx4-white-petal-floor-lamp-1.jpg",
-          "alt": "Floor Lamp – Five White Petals",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX4, MQ-XX4A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX4) + lamp stand (MQ-XX4A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx5-five-globe-floor-lamp",
-    "name": "Globe Floor Lamp – Five Opal Globes",
-    "category": "floor-lamps",
-    "code": "MQ-XX5",
-    "codes": [
-      "MQ-XX5",
-      "MQ-XX5A"
-    ],
-    "shortDescription": "Gold floor lamp with five opal-white globes on slender branches.",
-    "description": [
-      "Gold floor lamp with five opal-white globes on slender branches."
-    ],
-    "highlights": [
-      "Five opal globes"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx5-five-globe-floor-lamp-1.jpg",
-          "alt": "Globe Floor Lamp – Five Opal Globes",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX5, MQ-XX5A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX5) + lamp stand (MQ-XX5A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx6-three-globe-floor-lamp",
-    "name": "Globe Floor Lamp – Three Opal Globes",
-    "category": "floor-lamps",
-    "code": "MQ-XX6",
-    "codes": [
-      "MQ-XX6",
-      "MQ-XX6A"
-    ],
-    "shortDescription": "Gold floor lamp with three opal-white globes on a curved arm.",
-    "description": [
-      "Gold floor lamp with three opal-white globes on a curved arm."
-    ],
-    "highlights": [
-      "Three opal globes"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx6-three-globe-floor-lamp-1.jpg",
-          "alt": "Globe Floor Lamp – Three Opal Globes",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX6, MQ-XX6A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX6) + lamp stand (MQ-XX6A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx7-gold-woven-shade-floor-lamp",
-    "name": "Gold Woven-Shade Floor Lamp",
-    "category": "floor-lamps",
-    "code": "MQ-XX7",
-    "codes": [
-      "MQ-XX7",
-      "MQ-XX7A",
-      "MQ-XX7B"
-    ],
-    "shortDescription": "Floor lamp with a gold woven main shade and two smaller matching shades.",
-    "description": [
-      "Floor lamp with a gold woven main shade and two smaller matching shades."
-    ],
-    "highlights": [
-      "Woven gold shades"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx7-gold-woven-shade-floor-lamp-1.jpg",
-          "alt": "Gold Woven-Shade Floor Lamp",
-          "width": 382,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX7, MQ-XX7A, MQ-XX7B"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX7) + lamp stand (MQ-XX7A) + lamp head cover (MQ-XX7B), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "6 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ],
-    "isNewArrival": true
-  },
-  {
-    "slug": "mq-xx8-tulip-floor-lamp",
-    "name": "Tulip Floor Lamp – Four White Blooms",
-    "category": "floor-lamps",
-    "code": "MQ-XX8",
-    "codes": [
-      "MQ-XX8",
-      "MQ-XX8A"
-    ],
-    "shortDescription": "Gold floor lamp with four white tulip-shaped shades.",
-    "description": [
-      "Gold floor lamp with four white tulip-shaped shades."
-    ],
-    "highlights": [
-      "Four tulip shades"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx8-tulip-floor-lamp-1.jpg",
-          "alt": "Tulip Floor Lamp – Four White Blooms",
-          "width": 382,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX8, MQ-XX8A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX8) + lamp stand (MQ-XX8A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx9-gold-lantern-floor-lamp",
-    "name": "Gold Lantern Floor Lamp – Three Shades",
-    "category": "floor-lamps",
-    "code": "MQ-XX9",
-    "codes": [
-      "MQ-XX9",
-      "MQ-XX9A"
-    ],
-    "shortDescription": "Gold floor lamp with three lantern-style shades on arched arms.",
-    "description": [
-      "Gold floor lamp with three lantern-style shades on arched arms."
-    ],
-    "highlights": [
-      "Three lantern shades"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx9-gold-lantern-floor-lamp-1.jpg",
-          "alt": "Gold Lantern Floor Lamp – Three Shades",
-          "width": 300,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX9, MQ-XX9A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX9) + lamp stand (MQ-XX9A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx11-crystal-cluster-chandelier",
-    "name": "Crystal Cluster Chandelier",
-    "category": "ceiling-lights",
-    "code": "MQ-XX11",
-    "codes": [
-      "MQ-XX11"
-    ],
-    "shortDescription": "Ceiling chandelier with crystal pendants hanging at staggered heights from a gold canopy.",
-    "description": [
-      "Ceiling chandelier with crystal pendants hanging at staggered heights from a gold canopy."
-    ],
-    "highlights": [
-      "Crystal pendants",
-      "Gold canopy"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx11-crystal-cluster-chandelier-1.jpg",
-          "alt": "Crystal Cluster Chandelier",
-          "width": 382,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-XX11"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx13-gold-ribbon-led-chandelier",
-    "name": "Gold Ribbon LED Chandelier",
-    "category": "ceiling-lights",
-    "code": "MQ-XX13",
-    "codes": [
-      "MQ-XX13"
-    ],
-    "shortDescription": "Chandelier of flowing gold and white LED ribbons.",
-    "description": [
-      "Chandelier of flowing gold and white LED ribbons."
-    ],
-    "highlights": [
-      "LED ribbons"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx13-gold-ribbon-led-chandelier-1.jpg",
-          "alt": "Gold Ribbon LED Chandelier",
-          "width": 328,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-XX13"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx14-crystal-floor-lamp-pleated-shade",
-    "name": "Crystal Floor Lamp with Pleated Shade",
-    "category": "floor-lamps",
-    "code": "MQ-XX14",
-    "codes": [
-      "MQ-XX14",
-      "MQ-XX14A"
-    ],
-    "shortDescription": "Gold floor lamp with crystal details and a pleated ivory shade.",
-    "description": [
-      "Gold floor lamp with crystal details and a pleated ivory shade."
-    ],
-    "highlights": [
-      "Crystal details",
-      "Pleated shade"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx14-crystal-floor-lamp-pleated-shade-1.jpg",
-          "alt": "Crystal Floor Lamp with Pleated Shade",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-XX14, MQ-XX14A"
-      },
-      {
-        "label": "Components",
-        "value": "lamp (MQ-XX14) + lamp stand (MQ-XX14A), packed separately"
-      },
-      {
-        "label": "Packing",
-        "value": "2 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx15-gold-led-loop-ceiling-light",
-    "name": "Gold LED Loop Ceiling Light",
-    "category": "ceiling-lights",
-    "code": "MQ-XX15",
-    "codes": [
-      "MQ-XX15"
-    ],
-    "shortDescription": "Ceiling light of interlacing gold LED loops.",
-    "description": [
-      "Ceiling light of interlacing gold LED loops."
-    ],
-    "highlights": [
-      "Interlaced LED loops"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx15-gold-led-loop-ceiling-light-1.jpg",
-          "alt": "Gold LED Loop Ceiling Light",
-          "width": 510,
-          "height": 436
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-XX15"
-      },
-      {
-        "label": "Packing",
-        "value": "2 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx20-crescent-moon-table-lamp",
-    "name": "Crescent Moon Table Lamp – Crystal Stem",
-    "category": "table-lamps",
-    "code": "MQ-XX20",
-    "codes": [
-      "MQ-XX20"
-    ],
-    "shortDescription": "Table lamp with a frosted crescent on a faceted crystal stem and gold base.",
-    "description": [
-      "Table lamp with a frosted crescent on a faceted crystal stem and gold base."
-    ],
-    "highlights": [
-      "Crescent shade",
-      "Crystal stem"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx20-crescent-moon-table-lamp-1.jpg",
-          "alt": "Crescent Moon Table Lamp – Crystal Stem",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-XX20"
-      },
-      {
-        "label": "Packing",
-        "value": "12 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx21-crystal-shade-table-lamp",
-    "name": "Crystal Shade Table Lamp",
-    "category": "table-lamps",
-    "code": "MQ-XX21",
-    "codes": [
-      "MQ-XX21"
-    ],
-    "shortDescription": "Table lamp with a ribbed crystal-effect shade on a gold base.",
-    "description": [
-      "Table lamp with a ribbed crystal-effect shade on a gold base."
-    ],
-    "highlights": [
-      "Crystal-effect shade"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx21-crystal-shade-table-lamp-1.jpg",
-          "alt": "Crystal Shade Table Lamp",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-XX21"
-      },
-      {
-        "label": "Packing",
-        "value": "20 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-xx22-pink-feather-table-lamp",
-    "name": "Pink Feather Table Lamp",
-    "category": "table-lamps",
-    "code": "MQ-XX22",
-    "codes": [
-      "MQ-XX22"
-    ],
-    "shortDescription": "Table lamp with a soft pink feather shade on a crystal and gold stand.",
-    "description": [
-      "Table lamp with a soft pink feather shade on a crystal and gold stand."
-    ],
-    "highlights": [
-      "Pink feather shade"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-xx22-pink-feather-table-lamp-1.jpg",
-          "alt": "Pink Feather Table Lamp",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-XX22"
-      },
-      {
-        "label": "Packing",
-        "value": "12 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-ll-rgb-led-light-strip-kit",
-    "name": "RGB LED Light Strip Kit",
-    "category": "led-strips",
-    "code": "MQ3-LL-1",
-    "codes": [
-      "MQ3-LL-1",
-      "MQ3-LL-2",
-      "MQ3-LL-3",
-      "MQ3-LL-4",
-      "MQ3-LL-5"
-    ],
-    "shortDescription": "RGB LED light strip with remote, offered in 5 m, 10 m and 15 m lengths, plus a matching LED power supply.",
-    "description": [
-      "RGB LED light strip with remote, offered in 5 m, 10 m and 15 m lengths, plus a matching LED power supply."
-    ],
-    "highlights": [
-      "5 m, 10 m or 15 m",
-      "Remote included as pictured"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-ll-rgb-led-light-strip-kit-1.jpg",
-          "alt": "RGB LED light strip kit with remote and controller",
-          "width": 372,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ3-LL-1, MQ3-LL-2, MQ3-LL-3, MQ3-LL-4, MQ3-LL-5"
-      },
-      {
-        "label": "Packing",
-        "value": "60 strips per carton; power supply 100 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ],
-    "variants": [
-      {
-        "code": "MQ3-LL-1",
-        "label": "RGB light strip, 5 m"
-      },
-      {
-        "code": "MQ3-LL-2",
-        "label": "RGB light strip, 5 m"
-      },
-      {
-        "code": "MQ3-LL-3",
-        "label": "RGB light strip, 10 m"
-      },
-      {
-        "code": "MQ3-LL-4",
-        "label": "RGB light strip, 15 m"
-      },
-      {
-        "code": "MQ3-LL-5",
-        "label": "LED power supply"
-      }
-    ]
-  },
-  {
-    "slug": "mq-1-half-arch-led-mirror",
-    "name": "Half-Arch LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-1",
-    "codes": [
-      "MQ-1"
-    ],
-    "shortDescription": "Half-arch wall mirror with a soft LED halo.",
-    "description": [
-      "Half-arch wall mirror with a soft LED halo."
-    ],
-    "highlights": [
-      "Half-arch shape",
-      "LED backlight"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-1-half-arch-led-mirror-1.jpg",
-          "alt": "Half-Arch LED Mirror",
-          "width": 510,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-1"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-2-organic-led-mirror",
-    "name": "Organic LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-2",
-    "codes": [
-      "MQ-2"
-    ],
-    "shortDescription": "Tall organic-shaped mirror with a glowing LED edge.",
-    "description": [
-      "Tall organic-shaped mirror with a glowing LED edge."
-    ],
-    "highlights": [
-      "Organic shape",
-      "LED backlight"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-2-organic-led-mirror-1.jpg",
-          "alt": "Organic LED Mirror",
-          "width": 510,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-2"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-3-frameless-capsule-led-mirror",
-    "name": "Frameless LED Mirror – Capsule",
-    "category": "led-mirrors",
-    "code": "MQ-3",
-    "codes": [
-      "MQ-3"
-    ],
-    "shortDescription": "Frameless capsule-shaped mirror with a continuous LED outline.",
-    "description": [
-      "Frameless capsule-shaped mirror with a continuous LED outline."
-    ],
-    "highlights": [
-      "Capsule shape",
-      "Frameless"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-3-frameless-capsule-led-mirror-1.jpg",
-          "alt": "Frameless LED Mirror – Capsule",
-          "width": 510,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-3"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-5-gold-frame-arched-bulb-mirror",
-    "name": "Gold-Frame Arched Mirror with Bulbs",
-    "category": "led-mirrors",
-    "code": "MQ-5",
-    "codes": [
-      "MQ-5"
-    ],
-    "shortDescription": "Full-length arched mirror in a gold frame lined with globe bulbs.",
-    "description": [
-      "Full-length arched mirror in a gold frame lined with globe bulbs."
-    ],
-    "highlights": [
-      "Arched, full-length",
-      "Gold frame"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-5-gold-frame-arched-bulb-mirror-1.jpg",
-          "alt": "Gold-Frame Arched Mirror with Bulbs",
-          "width": 451,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-5"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-7-gold-led-oval-floor-mirror",
-    "name": "Gold LED Oval Floor Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-7",
-    "codes": [
-      "MQ-7"
-    ],
-    "shortDescription": "Full-length oval floor mirror with a gold frame and LED glow.",
-    "description": [
-      "Full-length oval floor mirror with a gold frame and LED glow."
-    ],
-    "highlights": [
-      "Full-length oval",
-      "Gold frame"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-7-gold-led-oval-floor-mirror-1.jpg",
-          "alt": "Gold LED Oval Floor Mirror",
-          "width": 366,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-7"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-9-gold-led-arched-floor-mirror",
-    "name": "Gold LED Arched Floor Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-9",
-    "codes": [
-      "MQ-9"
-    ],
-    "shortDescription": "Full-length arched floor mirror with a gold frame and LED edge.",
-    "description": [
-      "Full-length arched floor mirror with a gold frame and LED edge."
-    ],
-    "highlights": [
-      "Arched, full-length",
-      "Gold frame"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-9-gold-led-arched-floor-mirror-1.jpg",
-          "alt": "Gold LED Arched Floor Mirror",
-          "width": 427,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-9"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ],
-    "isNewArrival": true
-  },
-  {
-    "slug": "mq-10-walnut-led-mirror",
-    "name": "Walnut LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-10",
-    "codes": [
-      "MQ-10"
-    ],
-    "shortDescription": "Free-standing organic mirror in a walnut frame with LED lighting.",
-    "description": [
-      "Free-standing organic mirror in a walnut frame with LED lighting."
-    ],
-    "highlights": [
-      "Walnut frame",
-      "LED lighting"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-10-walnut-led-mirror-1.jpg",
-          "alt": "Walnut LED Mirror",
-          "width": 498,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-10"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-11-full-length-led-mirror",
-    "name": "Full-Length LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-11",
-    "codes": [
-      "MQ-11"
-    ],
-    "shortDescription": "Rectangular full-length mirror with an LED border.",
-    "description": [
-      "Rectangular full-length mirror with an LED border."
-    ],
-    "highlights": [
-      "Full-length",
-      "LED border"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-11-full-length-led-mirror-1.jpg",
-          "alt": "Full-Length LED Mirror",
-          "width": 272,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-11"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-12-gold-led-full-length-mirror",
-    "name": "Gold LED Full-Length Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-12",
-    "codes": [
-      "MQ-12",
-      "MQ-16"
-    ],
-    "shortDescription": "Full-length mirror with an ornate gold frame and LED lighting.",
-    "description": [
-      "Full-length mirror with an ornate gold frame and LED lighting."
-    ],
-    "highlights": [
-      "Full-length",
-      "Ornate gold frame"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-12-gold-led-full-length-mirror-1.jpg",
-          "alt": "Gold LED Full-Length Mirror",
-          "width": 406,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-12, MQ-16"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-14-coffee-wave-mirror",
-    "name": "Coffee Wave Mirror",
-    "category": "decorative-mirrors",
-    "code": "MQ-14",
-    "codes": [
-      "MQ-14"
-    ],
-    "shortDescription": "Full-length wave-edged mirror in a coffee-brown frame.",
-    "description": [
-      "Full-length wave-edged mirror in a coffee-brown frame."
-    ],
-    "highlights": [
-      "Wave frame",
-      "Coffee colour"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-14-coffee-wave-mirror-1.jpg",
-          "alt": "Coffee Wave Mirror",
-          "width": 304,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-14"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-17-horizontal-led-mirror",
-    "name": "Horizontal LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-17",
-    "codes": [
-      "MQ-17"
-    ],
-    "shortDescription": "Horizontal capsule mirror with soft LED backlighting.",
-    "description": [
-      "Horizontal capsule mirror with soft LED backlighting."
-    ],
-    "highlights": [
-      "Horizontal format",
-      "LED backlight"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-17-horizontal-led-mirror-1.jpg",
-          "alt": "Horizontal LED Mirror",
-          "width": 510,
-          "height": 375
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-17"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-18-frameless-rectangular-led-mirror",
-    "name": "Frameless LED Mirror – Rectangular",
-    "category": "led-mirrors",
-    "code": "MQ-18",
-    "codes": [
-      "MQ-18"
-    ],
-    "shortDescription": "Frameless rectangular mirror with an LED border.",
-    "description": [
-      "Frameless rectangular mirror with an LED border."
-    ],
-    "highlights": [
-      "Rectangular",
-      "Frameless"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-18-frameless-rectangular-led-mirror-1.jpg",
-          "alt": "Frameless LED Mirror – Rectangular",
-          "width": 372,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-18"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-19-kitty-silhouette-led-mirror",
-    "name": "Kitty Silhouette LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-19",
-    "codes": [
-      "MQ-19"
-    ],
-    "shortDescription": "Playful cat-silhouette mirror with an LED outline.",
-    "description": [
-      "Playful cat-silhouette mirror with an LED outline."
-    ],
-    "highlights": [
-      "Character shape",
-      "LED outline"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-19-kitty-silhouette-led-mirror-1.jpg",
-          "alt": "Kitty Silhouette LED Mirror",
-          "width": 468,
-          "height": 453
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-19"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-20-ivory-wave-mirror",
-    "name": "Ivory Wave Mirror",
-    "category": "decorative-mirrors",
-    "code": "MQ-20",
-    "codes": [
-      "MQ-20"
-    ],
-    "shortDescription": "Full-length wave-edged mirror in an ivory frame.",
-    "description": [
-      "Full-length wave-edged mirror in an ivory frame."
-    ],
-    "highlights": [
-      "Wave frame",
-      "Ivory colour"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-20-ivory-wave-mirror-1.jpg",
-          "alt": "Ivory Wave Mirror",
-          "width": 429,
-          "height": 453
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-20"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-21-gold-led-rounded-mirror",
-    "name": "Gold LED Mirror – Rounded Rectangle",
-    "category": "led-mirrors",
-    "code": "MQ-21",
-    "codes": [
-      "MQ-21"
-    ],
-    "shortDescription": "Rounded-rectangle LED mirror for bathrooms and vanities.",
-    "description": [
-      "Rounded-rectangle LED mirror for bathrooms and vanities."
-    ],
-    "highlights": [
-      "Rounded corners",
-      "LED lighting"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-21-gold-led-rounded-mirror-1.jpg",
-          "alt": "Gold LED Mirror – Rounded Rectangle",
-          "width": 510,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-21"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-22-heart-led-mirror",
-    "name": "Heart LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-22",
-    "codes": [
-      "MQ-22"
-    ],
-    "shortDescription": "Heart-shaped mirror with a soft LED outline.",
-    "description": [
-      "Heart-shaped mirror with a soft LED outline."
-    ],
-    "highlights": [
-      "Heart shape",
-      "LED outline"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-22-heart-led-mirror-1.jpg",
-          "alt": "Heart LED Mirror",
-          "width": 496,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-22"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-23-acrylic-led-mirror",
-    "name": "Acrylic LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-23",
-    "codes": [
-      "MQ-23"
-    ],
-    "shortDescription": "Round mirror with a crystal-effect acrylic LED surround.",
-    "description": [
-      "Round mirror with a crystal-effect acrylic LED surround."
-    ],
-    "highlights": [
-      "Acrylic surround",
-      "Round"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-23-acrylic-led-mirror-1.jpg",
-          "alt": "Acrylic LED Mirror",
-          "width": 510,
-          "height": 489
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-23"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-24-flower-led-mirror",
-    "name": "Flower LED Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-24",
-    "codes": [
-      "MQ-24"
-    ],
-    "shortDescription": "Scalloped flower-shaped mirror with LED backlighting.",
-    "description": [
-      "Scalloped flower-shaped mirror with LED backlighting."
-    ],
-    "highlights": [
-      "Flower shape",
-      "LED backlight"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-24-flower-led-mirror-1.jpg",
-          "alt": "Flower LED Mirror",
-          "width": 382,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-24"
-      },
-      {
-        "label": "Packing",
-        "value": "5 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-25-wood-frame-mirror",
-    "name": "Wood-Frame Floor Mirror",
-    "category": "decorative-mirrors",
-    "code": "MQ-25",
-    "codes": [
-      "MQ-25"
-    ],
-    "shortDescription": "Full-length rectangular mirror in a wood frame.",
-    "description": [
-      "Full-length rectangular mirror in a wood frame."
-    ],
-    "highlights": [
-      "Wood frame",
-      "Full-length"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-25-wood-frame-mirror-1.jpg",
-          "alt": "Wood-Frame Floor Mirror",
-          "width": 311,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-25"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-26-walnut-swivel-mirror",
-    "name": "Walnut Swivel Mirror",
-    "category": "decorative-mirrors",
-    "code": "MQ-26",
-    "codes": [
-      "MQ-26"
-    ],
-    "shortDescription": "Free-standing wave-edged walnut mirror on a swivel stand.",
-    "description": [
-      "Free-standing wave-edged walnut mirror on a swivel stand."
-    ],
-    "highlights": [
-      "Walnut finish",
-      "Swivel"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-26-walnut-swivel-mirror-1.jpg",
-          "alt": "Walnut Swivel Mirror",
-          "width": 232,
-          "height": 241
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-26"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-27-round-edge-mirror",
-    "name": "Round Edge Mirror",
-    "category": "decorative-mirrors",
-    "code": "MQ-27",
-    "codes": [
-      "MQ-27"
-    ],
-    "shortDescription": "Round wall mirror with a fine metal edge and hanging cord.",
-    "description": [
-      "Round wall mirror with a fine metal edge and hanging cord."
-    ],
-    "highlights": [
-      "Round",
-      "Fine edge"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-27-round-edge-mirror-1.jpg",
-          "alt": "Round Edge Mirror",
-          "width": 382,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-27"
-      },
-      {
-        "label": "Packing",
-        "value": "10 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-28-heart-edge-mirror",
-    "name": "Heart Edge Mirror",
-    "category": "decorative-mirrors",
-    "code": "MQ-28",
-    "codes": [
-      "MQ-28"
-    ],
-    "shortDescription": "Heart-shaped wall mirror with a fine gold edge.",
-    "description": [
-      "Heart-shaped wall mirror with a fine gold edge."
-    ],
-    "highlights": [
-      "Heart shape",
-      "Gold edge"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-28-heart-edge-mirror-1.jpg",
-          "alt": "Heart Edge Mirror",
-          "width": 382,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-28"
-      },
-      {
-        "label": "Packing",
-        "value": "12 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-29-apple-edge-mirror",
-    "name": "Apple Edge Mirror",
-    "category": "decorative-mirrors",
-    "code": "MQ-29",
-    "codes": [
-      "MQ-29"
-    ],
-    "shortDescription": "Apple-shaped wall mirror with a fine gold edge.",
-    "description": [
-      "Apple-shaped wall mirror with a fine gold edge."
-    ],
-    "highlights": [
-      "Apple shape",
-      "Gold edge"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-29-apple-edge-mirror-1.jpg",
-          "alt": "Apple Edge Mirror",
-          "width": 510,
-          "height": 492
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-29"
-      },
-      {
-        "label": "Packing",
-        "value": "12 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-37-acrylic-table-mirror",
-    "name": "Acrylic Table Mirror",
-    "category": "led-mirrors",
-    "code": "MQ-37",
-    "codes": [
-      "MQ-37"
-    ],
-    "shortDescription": "Round table mirror with a crystal-effect acrylic surround on a stand.",
-    "description": [
-      "Round table mirror with a crystal-effect acrylic surround on a stand."
-    ],
-    "highlights": [
-      "Table-top",
-      "Acrylic surround"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-37-acrylic-table-mirror-1.jpg",
-          "alt": "Acrylic Table Mirror",
-          "width": 510,
-          "height": 496
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-37"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-33-gold-pvc-framed-art",
-    "name": "Gold PVC Framed Art",
-    "category": "framed-art",
-    "code": "MQ-33",
-    "codes": [
-      "MQ-33"
-    ],
-    "shortDescription": "Gold PVC-framed artwork, as pictured with a landscape and blossom design.",
-    "description": [
-      "Gold PVC-framed artwork, as pictured with a landscape and blossom design."
-    ],
-    "highlights": [
-      "Gold PVC frame"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-33-gold-pvc-framed-art-1.jpg",
-          "alt": "Gold PVC Framed Art",
-          "width": 510,
-          "height": 184
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-33"
-      },
-      {
-        "label": "Packing",
-        "value": "10 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-34-gold-aluminum-framed-art-clock",
-    "name": "Gold Aluminium Framed Art with Clock",
-    "category": "framed-art",
-    "code": "MQ-34",
-    "codes": [
-      "MQ-34"
-    ],
-    "shortDescription": "Gold aluminium-framed calligraphy artwork with an integrated clock.",
-    "description": [
-      "Gold aluminium-framed calligraphy artwork with an integrated clock."
-    ],
-    "highlights": [
-      "Aluminium frame",
-      "Integrated clock"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-34-gold-aluminum-framed-art-clock-1.jpg",
-          "alt": "Gold Aluminium Framed Art with Clock",
-          "width": 510,
-          "height": 260
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-34"
-      },
-      {
-        "label": "Packing",
-        "value": "8 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-35-gold-aluminum-framed-art",
-    "name": "Gold Aluminium Framed Art",
-    "category": "framed-art",
-    "code": "MQ-35",
-    "codes": [
-      "MQ-35"
-    ],
-    "shortDescription": "Gold aluminium-framed artwork with a black and gold door motif, as pictured.",
-    "description": [
-      "Gold aluminium-framed artwork with a black and gold door motif, as pictured."
-    ],
-    "highlights": [
-      "Aluminium frame"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-35-gold-aluminum-framed-art-1.jpg",
-          "alt": "Gold Aluminium Framed Art",
-          "width": 391,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-35"
-      },
-      {
-        "label": "Packing",
-        "value": "6 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-36-gold-aluminum-led-framed-art",
-    "name": "Gold Aluminium LED Framed Art",
-    "category": "framed-art",
-    "code": "MQ-36",
-    "codes": [
-      "MQ-36"
-    ],
-    "shortDescription": "Gold aluminium-framed calligraphy artwork with LED lighting.",
-    "description": [
-      "Gold aluminium-framed calligraphy artwork with LED lighting."
-    ],
-    "highlights": [
-      "Aluminium frame",
-      "LED lighting"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-36-gold-aluminum-led-framed-art-1.jpg",
-          "alt": "Gold Aluminium LED Framed Art",
-          "width": 435,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-36"
-      },
-      {
-        "label": "Packing",
-        "value": "10 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jwt3993-pink-blossom-tree-white-pot",
-    "name": "Artificial Pink Blossom Tree – White Pot",
-    "category": "artificial-trees",
-    "code": "MQ3-JWT3993",
-    "codes": [
-      "MQ3-JWT3993"
-    ],
-    "shortDescription": "Artificial tree with a canopy of pink blossoms, shown in a white planter.",
-    "description": [
-      "Artificial tree with a canopy of pink blossoms, shown in a white planter."
-    ],
-    "highlights": [
-      "Pink blossoms",
-      "White planter"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt3993-pink-blossom-tree-white-pot-1.jpg",
-          "alt": "Artificial pink blossom tree",
-          "width": 340,
-          "height": 510
-        }
-      },
-      {
-        "label": "View 2",
-        "image": {
-          "src": "/images/products/mq3-jwt3993-pink-blossom-tree-white-pot-2.jpg",
-          "alt": "White planter detail",
-          "width": 483,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT3993"
-      },
-      {
-        "label": "Packing",
-        "value": "2 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jws2282-artificial-palm-tree",
-    "name": "Artificial Palm Tree",
-    "category": "artificial-trees",
-    "code": "MQ3-JWS2282",
-    "codes": [
-      "MQ3-JWS2282"
-    ],
-    "shortDescription": "Tall artificial palm tree with a slender trunk and full crown of fronds.",
-    "description": [
-      "Tall artificial palm tree with a slender trunk and full crown of fronds."
-    ],
-    "highlights": [
-      "Tall trunk",
-      "Full crown"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jws2282-artificial-palm-tree-1.jpg",
-          "alt": "Artificial Palm Tree",
-          "width": 371,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWS2282"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jws4222-artificial-broadleaf-plant",
-    "name": "Artificial Broadleaf Plant",
-    "category": "potted-plants",
-    "code": "MQ3-JWS4222",
-    "codes": [
-      "MQ3-JWS4222"
-    ],
-    "shortDescription": "Artificial plant with broad green leaves on a natural-look trunk.",
-    "description": [
-      "Artificial plant with broad green leaves on a natural-look trunk."
-    ],
-    "highlights": [
-      "Broad leaves"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jws4222-artificial-broadleaf-plant-1.jpg",
-          "alt": "Artificial Broadleaf Plant",
-          "width": 340,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWS4222"
-      },
-      {
-        "label": "Packing",
-        "value": "2 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jwt3700-white-blossom-tree",
-    "name": "Artificial White Blossom Tree",
-    "category": "artificial-trees",
-    "code": "MQ3-JWT3700",
-    "codes": [
-      "MQ3-JWT3700"
-    ],
-    "shortDescription": "Artificial tree with a dense canopy of white blossoms, in a white pot.",
-    "description": [
-      "Artificial tree with a dense canopy of white blossoms, in a white pot."
-    ],
-    "highlights": [
-      "White blossoms"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt3700-white-blossom-tree-1.jpg",
-          "alt": "Artificial White Blossom Tree",
-          "width": 382,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT3700"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jwt4138-pink-blossom-tree",
-    "name": "Artificial Pink Blossom Tree",
-    "category": "artificial-trees",
-    "code": "MQ3-JWT4138",
-    "codes": [
-      "MQ3-JWT4138"
-    ],
-    "shortDescription": "Artificial tree with soft pink blossoms on branching trunks.",
-    "description": [
-      "Artificial tree with soft pink blossoms on branching trunks."
-    ],
-    "highlights": [
-      "Soft pink blossoms"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt4138-pink-blossom-tree-1.jpg",
-          "alt": "Artificial Pink Blossom Tree",
-          "width": 340,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT4138"
-      },
-      {
-        "label": "Packing",
-        "value": "2 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jws4076-multi-stem-broadleaf-plant",
-    "name": "Artificial Multi-Stem Broadleaf Plant",
-    "category": "potted-plants",
-    "code": "MQ3-JWS4076",
-    "codes": [
-      "MQ3-JWS4076"
-    ],
-    "shortDescription": "Multi-stem artificial plant with large glossy tropical leaves.",
-    "description": [
-      "Multi-stem artificial plant with large glossy tropical leaves."
-    ],
-    "highlights": [
-      "Multi-stem",
-      "Tropical leaves"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jws4076-multi-stem-broadleaf-plant-1.jpg",
-          "alt": "Artificial Multi-Stem Broadleaf Plant",
-          "width": 358,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWS4076"
-      },
-      {
-        "label": "Packing",
-        "value": "4 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jwt3844-cherry-blossom-tree",
-    "name": "Artificial Cherry Blossom Tree – Wide Canopy",
-    "category": "artificial-trees",
-    "code": "MQ3-JWT3844",
-    "codes": [
-      "MQ3-JWT3844"
-    ],
-    "shortDescription": "Artificial cherry blossom tree with a wide canopy of pink flowers.",
-    "description": [
-      "Artificial cherry blossom tree with a wide canopy of pink flowers."
-    ],
-    "highlights": [
-      "Wide pink canopy"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt3844-cherry-blossom-tree-1.jpg",
-          "alt": "Artificial Cherry Blossom Tree – Wide Canopy",
-          "width": 510,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT3844"
-      },
-      {
-        "label": "Packing",
-        "value": "2 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ],
-    "isNewArrival": true
-  },
-  {
-    "slug": "mq3-jwt4196-red-edge-dracaena",
-    "name": "Artificial Red-Edge Dracaena",
-    "category": "potted-plants",
-    "code": "MQ3-JWT4196",
-    "codes": [
-      "MQ3-JWT4196"
-    ],
-    "shortDescription": "Multi-trunk artificial dracaena with red-edged leaves.",
-    "description": [
-      "Multi-trunk artificial dracaena with red-edged leaves."
-    ],
-    "highlights": [
-      "Red-edged leaves",
-      "Multi-trunk"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt4196-red-edge-dracaena-1.jpg",
-          "alt": "Artificial Red-Edge Dracaena",
-          "width": 340,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT4196"
-      },
-      {
-        "label": "Packing",
-        "value": "4 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jwt3868-artificial-areca-palm",
-    "name": "Artificial Areca Palm",
-    "category": "potted-plants",
-    "code": "MQ3-JWT3868",
-    "codes": [
-      "MQ3-JWT3868"
-    ],
-    "shortDescription": "Artificial areca palm with feathery, arching fronds.",
-    "description": [
-      "Artificial areca palm with feathery, arching fronds."
-    ],
-    "highlights": [
-      "Arching fronds"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt3868-artificial-areca-palm-1.jpg",
-          "alt": "Artificial Areca Palm",
-          "width": 340,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT3868"
-      },
-      {
-        "label": "Packing",
-        "value": "4 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jwt3813-artificial-pine-bonsai",
-    "name": "Artificial Pine Bonsai",
-    "category": "potted-plants",
-    "code": "MQ3-JWT3813",
-    "codes": [
-      "MQ3-JWT3813"
-    ],
-    "shortDescription": "Artificial pine bonsai in a low oval dish.",
-    "description": [
-      "Artificial pine bonsai in a low oval dish."
-    ],
-    "highlights": [
-      "Bonsai form",
-      "Oval dish"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt3813-artificial-pine-bonsai-1.jpg",
-          "alt": "Artificial Pine Bonsai",
-          "width": 510,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT3813"
-      },
-      {
-        "label": "Packing",
-        "value": "4 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq3-jwt3819-artificial-cloud-bonsai",
-    "name": "Artificial Cloud Bonsai",
-    "category": "potted-plants",
-    "code": "MQ3-JWT3819",
-    "codes": [
-      "MQ3-JWT3819"
-    ],
-    "shortDescription": "Artificial bonsai with dense cloud-pruned foliage in a round bowl.",
-    "description": [
-      "Artificial bonsai with dense cloud-pruned foliage in a round bowl."
-    ],
-    "highlights": [
-      "Cloud-pruned",
-      "Round bowl"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq3-jwt3819-artificial-cloud-bonsai-1.jpg",
-          "alt": "Artificial Cloud Bonsai",
-          "width": 510,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ3-JWT3819"
-      },
-      {
-        "label": "Packing",
-        "value": "4 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s1-pine-spray",
-    "name": "Artificial Pine Spray",
-    "category": "flower-stems",
-    "code": "MQ-S1",
-    "codes": [
-      "MQ-S1"
-    ],
-    "shortDescription": "Artificial Pine Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Pine Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s1-pine-spray-1.jpg",
-          "alt": "Artificial Pine Spray",
-          "width": 510,
-          "height": 287
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S1"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s2-frosted-white-hanging-stem",
-    "name": "Artificial Frosted White Hanging Stem",
-    "category": "flower-stems",
-    "code": "MQ-S2",
-    "codes": [
-      "MQ-S2"
-    ],
-    "shortDescription": "Artificial Frosted White Hanging Stem for arrangements, vases and styling.",
-    "description": [
-      "Artificial Frosted White Hanging Stem for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s2-frosted-white-hanging-stem-1.jpg",
-          "alt": "Artificial Frosted White Hanging Stem",
-          "width": 510,
-          "height": 287
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S2"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s3-frosted-silver-hanging-stem",
-    "name": "Artificial Frosted Silver Hanging Stem",
-    "category": "flower-stems",
-    "code": "MQ-S3",
-    "codes": [
-      "MQ-S3"
-    ],
-    "shortDescription": "Artificial Frosted Silver Hanging Stem for arrangements, vases and styling.",
-    "description": [
-      "Artificial Frosted Silver Hanging Stem for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s3-frosted-silver-hanging-stem-1.jpg",
-          "alt": "Artificial Frosted Silver Hanging Stem",
-          "width": 510,
-          "height": 287
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S3"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s4-frosted-white-spray",
-    "name": "Artificial Frosted White Spray",
-    "category": "flower-stems",
-    "code": "MQ-S4",
-    "codes": [
-      "MQ-S4"
-    ],
-    "shortDescription": "Artificial Frosted White Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Frosted White Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s4-frosted-white-spray-1.jpg",
-          "alt": "Artificial Frosted White Spray",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S4"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s5-grey-green-foliage-spray",
-    "name": "Artificial Grey-Green Foliage Spray",
-    "category": "flower-stems",
-    "code": "MQ-S5",
-    "codes": [
-      "MQ-S5"
-    ],
-    "shortDescription": "Artificial Grey-Green Foliage Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Grey-Green Foliage Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s5-grey-green-foliage-spray-1.jpg",
-          "alt": "Artificial Grey-Green Foliage Spray",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S5"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s6-fern-spray",
-    "name": "Artificial Fern Spray",
-    "category": "flower-stems",
-    "code": "MQ-S6",
-    "codes": [
-      "MQ-S6"
-    ],
-    "shortDescription": "Artificial Fern Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Fern Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s6-fern-spray-1.jpg",
-          "alt": "Artificial Fern Spray",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S6"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s7-round-leaf-hanging-greenery",
-    "name": "Artificial Round-Leaf Hanging Greenery",
-    "category": "flower-stems",
-    "code": "MQ-S7",
-    "codes": [
-      "MQ-S7"
-    ],
-    "shortDescription": "Artificial Round-Leaf Hanging Greenery for arrangements, vases and styling.",
-    "description": [
-      "Artificial Round-Leaf Hanging Greenery for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s7-round-leaf-hanging-greenery-1.jpg",
-          "alt": "Artificial Round-Leaf Hanging Greenery",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S7"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s8-feathery-green-spray",
-    "name": "Artificial Feathery Green Spray",
-    "category": "flower-stems",
-    "code": "MQ-S8",
-    "codes": [
-      "MQ-S8"
-    ],
-    "shortDescription": "Artificial Feathery Green Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Feathery Green Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s8-feathery-green-spray-1.jpg",
-          "alt": "Artificial Feathery Green Spray",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S8"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s9-mixed-wildflower-bundle",
-    "name": "Artificial Mixed Wildflower Bundle",
-    "category": "flower-stems",
-    "code": "MQ-S9",
-    "codes": [
-      "MQ-S9"
-    ],
-    "shortDescription": "Artificial Mixed Wildflower Bundle for arrangements, vases and styling.",
-    "description": [
-      "Artificial Mixed Wildflower Bundle for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s9-mixed-wildflower-bundle-1.jpg",
-          "alt": "Artificial Mixed Wildflower Bundle",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S9"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s10-grass-leaf-spray",
-    "name": "Artificial Grass & Leaf Spray",
-    "category": "flower-stems",
-    "code": "MQ-S10",
-    "codes": [
-      "MQ-S10"
-    ],
-    "shortDescription": "Artificial Grass & Leaf Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Grass & Leaf Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s10-grass-leaf-spray-1.jpg",
-          "alt": "Artificial Grass & Leaf Spray",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S10"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s12-white-blossom-spray",
-    "name": "Artificial White Blossom Spray",
-    "category": "flower-stems",
-    "code": "MQ-S12",
-    "codes": [
-      "MQ-S12"
-    ],
-    "shortDescription": "Artificial White Blossom Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial White Blossom Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "300 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s12-white-blossom-spray-1.jpg",
-          "alt": "Artificial White Blossom Spray",
-          "width": 510,
-          "height": 383
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S12"
-      },
-      {
-        "label": "Packing",
-        "value": "300 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s13-green-white-flower-spray",
-    "name": "Artificial Green & White Flower Spray",
-    "category": "flower-stems",
-    "code": "MQ-S13",
-    "codes": [
-      "MQ-S13"
-    ],
-    "shortDescription": "Artificial Green & White Flower Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Green & White Flower Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "300 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s13-green-white-flower-spray-1.jpg",
-          "alt": "Artificial Green & White Flower Spray",
-          "width": 510,
-          "height": 383
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S13"
-      },
-      {
-        "label": "Packing",
-        "value": "300 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s14-green-leaf-spray",
-    "name": "Artificial Green Leaf Spray",
-    "category": "flower-stems",
-    "code": "MQ-S14",
-    "codes": [
-      "MQ-S14"
-    ],
-    "shortDescription": "Artificial Green Leaf Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Green Leaf Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "300 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s14-green-leaf-spray-1.jpg",
-          "alt": "Artificial Green Leaf Spray",
-          "width": 510,
-          "height": 383
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S14"
-      },
-      {
-        "label": "Packing",
-        "value": "300 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s15-bright-green-pine-spray",
-    "name": "Artificial Bright Green Pine Spray",
-    "category": "flower-stems",
-    "code": "MQ-S15",
-    "codes": [
-      "MQ-S15"
-    ],
-    "shortDescription": "Artificial Bright Green Pine Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Bright Green Pine Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "300 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s15-bright-green-pine-spray-1.jpg",
-          "alt": "Artificial Bright Green Pine Spray",
-          "width": 510,
-          "height": 383
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S15"
-      },
-      {
-        "label": "Packing",
-        "value": "300 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s16-ornamental-grass-stems",
-    "name": "Artificial Ornamental Grass Stems",
-    "category": "flower-stems",
-    "code": "MQ-S16",
-    "codes": [
-      "MQ-S16"
-    ],
-    "shortDescription": "Artificial Ornamental Grass Stems for arrangements, vases and styling.",
-    "description": [
-      "Artificial Ornamental Grass Stems for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s16-ornamental-grass-stems-1.jpg",
-          "alt": "Artificial Ornamental Grass Stems",
-          "width": 510,
-          "height": 287
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S16"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s17-lavender-spray",
-    "name": "Artificial Lavender Spray",
-    "category": "flower-stems",
-    "code": "MQ-S17",
-    "codes": [
-      "MQ-S17"
-    ],
-    "shortDescription": "Artificial Lavender Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Lavender Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s17-lavender-spray-1.jpg",
-          "alt": "Artificial Lavender Spray",
-          "width": 510,
-          "height": 383
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S17"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s18-lavender-stem-long",
-    "name": "Artificial Lavender Stem – Long",
-    "category": "flower-stems",
-    "code": "MQ-S18",
-    "codes": [
-      "MQ-S18"
-    ],
-    "shortDescription": "Artificial Lavender Stem – Long for arrangements, vases and styling.",
-    "description": [
-      "Artificial Lavender Stem – Long for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s18-lavender-stem-long-1.jpg",
-          "alt": "Artificial Lavender Stem – Long",
-          "width": 510,
-          "height": 383
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S18"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s19-trailing-green-stem",
-    "name": "Artificial Trailing Green Stem",
-    "category": "flower-stems",
-    "code": "MQ-S19",
-    "codes": [
-      "MQ-S19"
-    ],
-    "shortDescription": "Artificial Trailing Green Stem for arrangements, vases and styling.",
-    "description": [
-      "Artificial Trailing Green Stem for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s19-trailing-green-stem-1.jpg",
-          "alt": "Artificial Trailing Green Stem",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S19"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s20-cedar-spray",
-    "name": "Artificial Cedar Spray",
-    "category": "flower-stems",
-    "code": "MQ-S20",
-    "codes": [
-      "MQ-S20"
-    ],
-    "shortDescription": "Artificial Cedar Spray for arrangements, vases and styling.",
-    "description": [
-      "Artificial Cedar Spray for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s20-cedar-spray-1.jpg",
-          "alt": "Artificial Cedar Spray",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S20"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s21-trailing-leaf-vine",
-    "name": "Artificial Trailing Leaf Vine",
-    "category": "flower-stems",
-    "code": "MQ-S21",
-    "codes": [
-      "MQ-S21"
-    ],
-    "shortDescription": "Artificial Trailing Leaf Vine for arrangements, vases and styling.",
-    "description": [
-      "Artificial Trailing Leaf Vine for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "100 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s21-trailing-leaf-vine-1.jpg",
-          "alt": "Artificial Trailing Leaf Vine",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S21"
-      },
-      {
-        "label": "Packing",
-        "value": "100 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s22-dried-look-stem",
-    "name": "Artificial Dried-Look Stem",
-    "category": "flower-stems",
-    "code": "MQ-S22",
-    "codes": [
-      "MQ-S22"
-    ],
-    "shortDescription": "Artificial Dried-Look Stem for arrangements, vases and styling.",
-    "description": [
-      "Artificial Dried-Look Stem for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "200 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s22-dried-look-stem-1.jpg",
-          "alt": "Artificial Dried-Look Stem",
-          "width": 510,
-          "height": 287
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S22"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s23-hanging-fern-ball",
-    "name": "Artificial Hanging Fern Ball",
-    "category": "flower-stems",
-    "code": "MQ-S23",
-    "codes": [
-      "MQ-S23"
-    ],
-    "shortDescription": "Artificial Hanging Fern Ball for arrangements, vases and styling.",
-    "description": [
-      "Artificial Hanging Fern Ball for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "24 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s23-hanging-fern-ball-1.jpg",
-          "alt": "Artificial Hanging Fern Ball",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S23"
-      },
-      {
-        "label": "Packing",
-        "value": "24 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-s24-fern-ball",
-    "name": "Artificial Fern Ball",
-    "category": "flower-stems",
-    "code": "MQ-S24",
-    "codes": [
-      "MQ-S24"
-    ],
-    "shortDescription": "Artificial Fern Ball for arrangements, vases and styling.",
-    "description": [
-      "Artificial Fern Ball for arrangements, vases and styling."
-    ],
-    "highlights": [
-      "36 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-s24-fern-ball-1.jpg",
-          "alt": "Artificial Fern Ball",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-S24"
-      },
-      {
-        "label": "Packing",
-        "value": "36 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-ipg6-chalk-line-scriber-set",
-    "name": "4-Piece Scriber Set (Chalk Line)",
+    "slug": "mq-ipg6-4-piece-scriber-set",
+    "name": "4-piece scriber set",
     "category": "tool-sets",
     "code": "MQ-IPG6",
     "codes": [
       "MQ-IPG6"
     ],
-    "shortDescription": "Four-piece chalk-line scriber set with reel and chalk.",
-    "description": [
-      "Four-piece chalk-line scriber set with reel and chalk."
-    ],
-    "highlights": [
-      "113 g / 30 m"
-    ],
+    "shortDescription": "4-piece scriber set — item MQ-IPG6.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg6-chalk-line-scriber-set-1.jpg",
-          "alt": "4-Piece Scriber Set (Chalk Line)",
+          "src": "/images/products/mq-ipg6-4-piece-scriber-set-1.jpg",
+          "alt": "MQ-IPG6 4-piece scriber set — product photo",
           "width": 197,
           "height": 199
         }
@@ -6888,8 +3485,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG6"
       },
       {
-        "label": "Size (as marked)",
-        "value": "113 g / 30 m"
+        "label": "Original name",
+        "value": "4-piece scriber set"
       },
       {
         "label": "Packing",
@@ -6902,25 +3499,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg12-10-piece-screwdriver-bit-set",
-    "name": "10-Piece Screwdriver Bit Set",
+    "name": "10-piece screwdriver bit set",
     "category": "tool-sets",
     "code": "MQ-IPG12",
     "codes": [
       "MQ-IPG12"
     ],
-    "shortDescription": "Ten-piece double-ended screwdriver bit set.",
-    "description": [
-      "Ten-piece double-ended screwdriver bit set."
-    ],
-    "highlights": [
-      "65 mm · PH2 / PH2"
-    ],
+    "shortDescription": "10-piece screwdriver bit set — item MQ-IPG12.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg12-10-piece-screwdriver-bit-set-1.jpg",
-          "alt": "10-Piece Screwdriver Bit Set",
+          "alt": "MQ-IPG12 10-piece screwdriver bit set — product photo",
           "width": 196,
           "height": 199
         }
@@ -6932,8 +3525,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG12"
       },
       {
-        "label": "Size (as marked)",
-        "value": "65 mm · PH2 / PH2"
+        "label": "Original name",
+        "value": "10-piece screwdriver bit set"
       },
       {
         "label": "Packing",
@@ -6946,25 +3539,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg13-5-piece-impact-bit-set",
-    "name": "5-Piece Impact Bit Set",
+    "name": "5-piece impact bit set",
     "category": "tool-sets",
     "code": "MQ-IPG13",
     "codes": [
       "MQ-IPG13"
     ],
-    "shortDescription": "Five-piece impact screwdriver bit set.",
-    "description": [
-      "Five-piece impact screwdriver bit set."
-    ],
-    "highlights": [
-      "90 mm · PH2"
-    ],
+    "shortDescription": "5-piece impact bit set — item MQ-IPG13.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg13-5-piece-impact-bit-set-1.jpg",
-          "alt": "5-Piece Impact Bit Set",
+          "alt": "MQ-IPG13 5-piece impact bit set — product photo",
           "width": 196,
           "height": 199
         }
@@ -6976,8 +3565,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG13"
       },
       {
-        "label": "Size (as marked)",
-        "value": "90 mm · PH2"
+        "label": "Original name",
+        "value": "5-piece impact bit set"
       },
       {
         "label": "Packing",
@@ -6990,25 +3579,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg14-32-piece-impact-bit-set",
-    "name": "32-Piece Impact Bit Set",
+    "name": "32-piece impact bit set",
     "category": "tool-sets",
     "code": "MQ-IPG14",
     "codes": [
       "MQ-IPG14"
     ],
-    "shortDescription": "32-piece impact bit set in a carry case.",
-    "description": [
-      "32-piece impact bit set in a carry case."
-    ],
-    "highlights": [
-      "32 pcs · PH2, PH1"
-    ],
+    "shortDescription": "32-piece impact bit set — item MQ-IPG14.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg14-32-piece-impact-bit-set-1.jpg",
-          "alt": "32-Piece Impact Bit Set",
+          "alt": "MQ-IPG14 32-piece impact bit set — product photo",
           "width": 196,
           "height": 199
         }
@@ -7020,8 +3605,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG14"
       },
       {
-        "label": "Size (as marked)",
-        "value": "32 pcs · PH2, PH1"
+        "label": "Original name",
+        "value": "32-piece impact bit set"
       },
       {
         "label": "Packing",
@@ -7033,26 +3618,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ipg15-10-piece-magnetic-bit-set",
-    "name": "10-Piece Plastic Magnet Bit Set",
+    "slug": "mq-ipg15-10-piece-plastic-magnet-set",
+    "name": "10-piece plastic magnet set",
     "category": "tool-sets",
     "code": "MQ-IPG15",
     "codes": [
       "MQ-IPG15"
     ],
-    "shortDescription": "Ten double-ended bits with plastic magnetic collars.",
-    "description": [
-      "Ten double-ended bits with plastic magnetic collars."
-    ],
-    "highlights": [
-      "65 mm · PH2 / PH2"
-    ],
+    "shortDescription": "10-piece plastic magnet set — item MQ-IPG15.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg15-10-piece-magnetic-bit-set-1.jpg",
-          "alt": "10-Piece Plastic Magnet Bit Set",
+          "src": "/images/products/mq-ipg15-10-piece-plastic-magnet-set-1.jpg",
+          "alt": "MQ-IPG15 10-piece plastic magnet set — product photo",
           "width": 196,
           "height": 200
         }
@@ -7064,8 +3645,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG15"
       },
       {
-        "label": "Size (as marked)",
-        "value": "65 mm · PH2 / PH2"
+        "label": "Original name",
+        "value": "10-piece plastic magnet set"
       },
       {
         "label": "Packing",
@@ -7078,25 +3659,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg24-3-in-1-staple-gun-set",
-    "name": "3-in-1 Staple Gun Set",
+    "name": "3-in-1 staple gun set",
     "category": "tool-sets",
     "code": "MQ-IPG24",
     "codes": [
       "MQ-IPG24"
     ],
-    "shortDescription": "Heavy-duty 3-in-1 staple gun set.",
-    "description": [
-      "Heavy-duty 3-in-1 staple gun set."
-    ],
-    "highlights": [
-      "3-in-1"
-    ],
+    "shortDescription": "3-in-1 staple gun set — item MQ-IPG24.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg24-3-in-1-staple-gun-set-1.jpg",
-          "alt": "3-in-1 Staple Gun Set",
+          "alt": "MQ-IPG24 3-in-1 staple gun set — product photo",
           "width": 197,
           "height": 199
         }
@@ -7108,8 +3685,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG24"
       },
       {
-        "label": "Size (as marked)",
-        "value": "3-in-1"
+        "label": "Original name",
+        "value": "3-in-1 staple gun set"
       },
       {
         "label": "Packing",
@@ -7122,25 +3699,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg30-6-piece-screwdriver-set",
-    "name": "6-Piece Screwdriver Set",
+    "name": "6-piece screwdriver set",
     "category": "tool-sets",
     "code": "MQ-IPG30",
     "codes": [
       "MQ-IPG30"
     ],
-    "shortDescription": "Six-piece slotted and Phillips screwdriver set.",
-    "description": [
-      "Six-piece slotted and Phillips screwdriver set."
-    ],
-    "highlights": [
-      "6 pcs"
-    ],
+    "shortDescription": "6-piece screwdriver set — item MQ-IPG30.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg30-6-piece-screwdriver-set-1.jpg",
-          "alt": "6-Piece Screwdriver Set",
+          "alt": "MQ-IPG30 6-piece screwdriver set — product photo",
           "width": 197,
           "height": 198
         }
@@ -7152,8 +3725,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG30"
       },
       {
-        "label": "Size (as marked)",
-        "value": "6 pcs"
+        "label": "Original name",
+        "value": "6-piece screwdriver set"
       },
       {
         "label": "Packing",
@@ -7166,25 +3739,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg45-4-piece-cordless-power-tool-kit",
-    "name": "4-Piece Cordless Power Tool Kit – 21 V",
+    "name": "4-piece cordless power tool kit",
     "category": "power-tools",
     "code": "MQ-IPG45",
     "codes": [
       "MQ-IPG45"
     ],
-    "shortDescription": "Four-piece 21 V cordless power tool kit with batteries and case, as pictured.",
-    "description": [
-      "Four-piece 21 V cordless power tool kit with batteries and case, as pictured."
-    ],
-    "highlights": [
-      "21 V"
-    ],
+    "shortDescription": "4-piece cordless power tool kit — item MQ-IPG45.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg45-4-piece-cordless-power-tool-kit-1.jpg",
-          "alt": "4-Piece Cordless Power Tool Kit – 21 V",
+          "alt": "MQ-IPG45 4-piece cordless power tool kit — product photo",
           "width": 197,
           "height": 199
         }
@@ -7196,8 +3765,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG45"
       },
       {
-        "label": "Size (as marked)",
-        "value": "21 V"
+        "label": "Original name",
+        "value": "4-piece cordless power tool kit"
       },
       {
         "label": "Packing",
@@ -7210,25 +3779,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg25-voltage-tester",
-    "name": "Voltage Tester",
+    "name": "Voltage tester",
     "category": "power-tools",
     "code": "MQ-IPG25",
     "codes": [
       "MQ-IPG25"
     ],
-    "shortDescription": "Screwdriver-style voltage tester.",
-    "description": [
-      "Screwdriver-style voltage tester."
-    ],
-    "highlights": [
-      "4 × 180 mm"
-    ],
+    "shortDescription": "Voltage tester — item MQ-IPG25.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg25-voltage-tester-1.jpg",
-          "alt": "Voltage Tester",
+          "alt": "MQ-IPG25 Voltage tester — product photo",
           "width": 197,
           "height": 199
         }
@@ -7240,8 +3805,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG25"
       },
       {
-        "label": "Size (as marked)",
-        "value": "4 × 180 mm"
+        "label": "Original name",
+        "value": "Voltage tester"
       },
       {
         "label": "Packing",
@@ -7254,35 +3819,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg26-aluminum-level",
-    "name": "Aluminium Spirit Level",
+    "name": "Aluminum level",
     "category": "power-tools",
     "code": "MQ-IPG26",
     "codes": [
-      "MQ-IPG26",
-      "MQ-IPG27"
+      "MQ-IPG26"
     ],
-    "shortDescription": "Aluminium spirit level in 50 cm and 80 cm lengths.",
-    "description": [
-      "Aluminium spirit level in 50 cm and 80 cm lengths."
-    ],
-    "highlights": [
-      "50 cm or 80 cm"
-    ],
+    "shortDescription": "Aluminum level — item MQ-IPG26.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg26-aluminum-level-1.jpg",
-          "alt": "Aluminium spirit level, 50 cm",
-          "width": 197,
-          "height": 199
-        }
-      },
-      {
-        "label": "View 2",
-        "image": {
-          "src": "/images/products/mq-ipg26-aluminum-level-2.jpg",
-          "alt": "Aluminium spirit level, 80 cm",
+          "alt": "MQ-IPG26 Aluminum level — product photo",
           "width": 197,
           "height": 199
         }
@@ -7290,53 +3841,79 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-IPG26, MQ-IPG27"
+        "label": "Item code",
+        "value": "MQ-IPG26"
       },
       {
-        "label": "Lengths (as marked)",
-        "value": "50 cm, 80 cm"
+        "label": "Original name",
+        "value": "Aluminum level"
       },
       {
         "label": "Packing",
-        "value": "50 cm: 40 pcs per carton · 80 cm: 20 pcs per carton"
+        "value": "40 pcs per carton"
       }
     ],
     "sources": [
       "Container 2 packing summary"
-    ],
-    "variants": [
-      {
-        "code": "MQ-IPG26",
-        "label": "50 cm · 40 pcs per carton"
-      },
-      {
-        "code": "MQ-IPG27",
-        "label": "80 cm · 20 pcs per carton"
-      }
     ]
   },
   {
-    "slug": "mq-ipg46-cordless-drill-21v",
-    "name": "Cordless Drill – 21 V",
+    "slug": "mq-ipg27-aluminum-level",
+    "name": "Aluminum level",
+    "category": "power-tools",
+    "code": "MQ-IPG27",
+    "codes": [
+      "MQ-IPG27"
+    ],
+    "shortDescription": "Aluminum level — item MQ-IPG27.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg27-aluminum-level-1.jpg",
+          "alt": "MQ-IPG27 Aluminum level — product photo",
+          "width": 197,
+          "height": 199
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG27"
+      },
+      {
+        "label": "Original name",
+        "value": "Aluminum level"
+      },
+      {
+        "label": "Packing",
+        "value": "20 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg46-cordless-drill",
+    "name": "Cordless drill",
     "category": "power-tools",
     "code": "MQ-IPG46",
     "codes": [
       "MQ-IPG46"
     ],
-    "shortDescription": "21 V cordless drill with battery, as pictured.",
-    "description": [
-      "21 V cordless drill with battery, as pictured."
-    ],
-    "highlights": [
-      "21 V"
-    ],
+    "shortDescription": "Cordless drill — item MQ-IPG46.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg46-cordless-drill-21v-1.jpg",
-          "alt": "Cordless Drill – 21 V",
+          "src": "/images/products/mq-ipg46-cordless-drill-1.jpg",
+          "alt": "MQ-IPG46 Cordless drill — product photo",
           "width": 197,
           "height": 198
         }
@@ -7348,8 +3925,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG46"
       },
       {
-        "label": "Size (as marked)",
-        "value": "21 V"
+        "label": "Original name",
+        "value": "Cordless drill"
       },
       {
         "label": "Packing",
@@ -7362,25 +3939,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg47-sliding-compound-miter-saw",
-    "name": "Sliding Compound Miter Saw – 255 mm",
+    "name": "Sliding compound miter saw",
     "category": "power-tools",
     "code": "MQ-IPG47",
     "codes": [
       "MQ-IPG47"
     ],
-    "shortDescription": "Sliding compound miter saw for precise angled cuts.",
-    "description": [
-      "Sliding compound miter saw for precise angled cuts."
-    ],
-    "highlights": [
-      "255 mm"
-    ],
+    "shortDescription": "Sliding compound miter saw — item MQ-IPG47.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg47-sliding-compound-miter-saw-1.jpg",
-          "alt": "Sliding Compound Miter Saw – 255 mm",
+          "alt": "MQ-IPG47 Sliding compound miter saw — product photo",
           "width": 197,
           "height": 199
         }
@@ -7392,12 +3965,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG47"
       },
       {
-        "label": "Size (as marked)",
-        "value": "255 mm"
+        "label": "Original name",
+        "value": "Sliding compound miter saw"
       },
       {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -7405,26 +3978,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ipg48-laser-level-5m",
-    "name": "Laser Level – 5 m",
+    "slug": "mq-ipg48-laser-level",
+    "name": "Laser level",
     "category": "power-tools",
     "code": "MQ-IPG48",
     "codes": [
       "MQ-IPG48"
     ],
-    "shortDescription": "Cross-line laser level with tripod base and case.",
-    "description": [
-      "Cross-line laser level with tripod base and case."
-    ],
-    "highlights": [
-      "5 m"
-    ],
+    "shortDescription": "Laser level — item MQ-IPG48.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg48-laser-level-5m-1.jpg",
-          "alt": "Laser Level – 5 m",
+          "src": "/images/products/mq-ipg48-laser-level-1.jpg",
+          "alt": "MQ-IPG48 Laser level — product photo",
           "width": 197,
           "height": 199
         }
@@ -7436,8 +4005,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG48"
       },
       {
-        "label": "Size (as marked)",
-        "value": "5 m"
+        "label": "Original name",
+        "value": "Laser level"
       },
       {
         "label": "Packing",
@@ -7449,26 +4018,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ipg49-laser-level-25m",
-    "name": "3D Laser Level – 25 m",
+    "slug": "mq-ipg49-laser-level",
+    "name": "Laser level",
     "category": "power-tools",
     "code": "MQ-IPG49",
     "codes": [
       "MQ-IPG49"
     ],
-    "shortDescription": "Multi-line laser level with digital display and case.",
-    "description": [
-      "Multi-line laser level with digital display and case."
-    ],
-    "highlights": [
-      "25 m"
-    ],
+    "shortDescription": "Laser level — item MQ-IPG49.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg49-laser-level-25m-1.jpg",
-          "alt": "3D Laser Level – 25 m",
+          "src": "/images/products/mq-ipg49-laser-level-1.jpg",
+          "alt": "MQ-IPG49 Laser level — product photo",
           "width": 197,
           "height": 199
         }
@@ -7480,8 +4045,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG49"
       },
       {
-        "label": "Size (as marked)",
-        "value": "25 m"
+        "label": "Original name",
+        "value": "Laser level"
       },
       {
         "label": "Packing",
@@ -7494,25 +4059,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg50-cordless-blower",
-    "name": "Cordless Blower",
+    "name": "Cordless blower",
     "category": "power-tools",
     "code": "MQ-IPG50",
     "codes": [
       "MQ-IPG50"
     ],
-    "shortDescription": "Compact cordless blower.",
-    "description": [
-      "Compact cordless blower."
-    ],
-    "highlights": [
-      "48 m/s · 0–35,000 r/min"
-    ],
+    "shortDescription": "Cordless blower — item MQ-IPG50.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg50-cordless-blower-1.jpg",
-          "alt": "Cordless Blower",
+          "alt": "MQ-IPG50 Cordless blower — product photo",
           "width": 505,
           "height": 510
         }
@@ -7524,8 +4085,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG50"
       },
       {
-        "label": "Size (as marked)",
-        "value": "48 m/s · 0–35,000 r/min"
+        "label": "Original name",
+        "value": "Cordless blower"
       },
       {
         "label": "Packing",
@@ -7537,26 +4098,110 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ipg3-sealant-gun-skeleton",
-    "name": "Sealant Gun – Skeleton Frame",
+    "slug": "mq-fz7-tape-dispenser",
+    "name": "Tape dispenser",
+    "category": "packing-supplies",
+    "code": "MQ-FZ7",
+    "codes": [
+      "MQ-FZ7"
+    ],
+    "shortDescription": "Tape dispenser — item MQ-FZ7.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-fz7-tape-dispenser-1.jpg",
+          "alt": "MQ-FZ7 Tape dispenser — product photo",
+          "width": 510,
+          "height": 252
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-FZ7"
+      },
+      {
+        "label": "Original name",
+        "value": "Tape dispenser"
+      },
+      {
+        "label": "Packing",
+        "value": "100 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "63 × 34 × 45 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-y3-packaging-tool",
+    "name": "Packaging tool",
+    "category": "packing-supplies",
+    "code": "MQ-Y3",
+    "codes": [
+      "MQ-Y3"
+    ],
+    "shortDescription": "Packaging tool — item MQ-Y3.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-y3-packaging-tool-1.jpg",
+          "alt": "MQ-Y3 Packaging tool — product photo",
+          "width": 510,
+          "height": 190
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-Y3"
+      },
+      {
+        "label": "Original name",
+        "value": "Packaging tool"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "40 × 12 × 12 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg3-sealant-gun",
+    "name": "Sealant gun",
     "category": "hand-tools",
     "code": "MQ-IPG3",
     "codes": [
       "MQ-IPG3"
     ],
-    "shortDescription": "Skeleton-frame caulking and sealant gun.",
-    "description": [
-      "Skeleton-frame caulking and sealant gun."
-    ],
-    "highlights": [
-      "9 in / 225 mm"
-    ],
+    "shortDescription": "Sealant gun — item MQ-IPG3.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg3-sealant-gun-skeleton-1.jpg",
-          "alt": "Sealant Gun – Skeleton Frame",
+          "src": "/images/products/mq-ipg3-sealant-gun-1.jpg",
+          "alt": "MQ-IPG3 Sealant gun — product photo",
           "width": 197,
           "height": 194
         }
@@ -7568,8 +4213,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG3"
       },
       {
-        "label": "Size (as marked)",
-        "value": "9 in / 225 mm"
+        "label": "Original name",
+        "value": "Sealant gun"
       },
       {
         "label": "Packing",
@@ -7581,26 +4226,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ipg4-sealant-gun-barrel",
-    "name": "Sealant Gun – Clear Barrel",
+    "slug": "mq-ipg4-sealant-gun",
+    "name": "Sealant gun",
     "category": "hand-tools",
     "code": "MQ-IPG4",
     "codes": [
       "MQ-IPG4"
     ],
-    "shortDescription": "Sealant gun with a clear barrel for sausage packs and bulk sealant.",
-    "description": [
-      "Sealant gun with a clear barrel for sausage packs and bulk sealant."
-    ],
-    "highlights": [
-      "9 in / 225 mm"
-    ],
+    "shortDescription": "Sealant gun — item MQ-IPG4.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg4-sealant-gun-barrel-1.jpg",
-          "alt": "Sealant Gun – Clear Barrel",
+          "src": "/images/products/mq-ipg4-sealant-gun-1.jpg",
+          "alt": "MQ-IPG4 Sealant gun — product photo",
           "width": 197,
           "height": 199
         }
@@ -7612,8 +4253,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG4"
       },
       {
-        "label": "Size (as marked)",
-        "value": "9 in / 225 mm"
+        "label": "Original name",
+        "value": "Sealant gun"
       },
       {
         "label": "Packing",
@@ -7626,25 +4267,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg5-self-locking-tape-measure",
-    "name": "Self-Locking Tape Measure",
+    "name": "Self-locking tape measure",
     "category": "hand-tools",
     "code": "MQ-IPG5",
     "codes": [
       "MQ-IPG5"
     ],
-    "shortDescription": "Self-locking tape measure.",
-    "description": [
-      "Self-locking tape measure."
-    ],
-    "highlights": [
-      "10 m × 25 mm"
-    ],
+    "shortDescription": "Self-locking tape measure — item MQ-IPG5.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg5-self-locking-tape-measure-1.jpg",
-          "alt": "Self-Locking Tape Measure",
+          "alt": "MQ-IPG5 Self-locking tape measure — product photo",
           "width": 197,
           "height": 196
         }
@@ -7656,8 +4293,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG5"
       },
       {
-        "label": "Size (as marked)",
-        "value": "10 m × 25 mm"
+        "label": "Original name",
+        "value": "Self-locking tape measure"
       },
       {
         "label": "Packing",
@@ -7670,25 +4307,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg7-straight-aviation-snips",
-    "name": "Straight Aviation Snips",
+    "name": "Straight aviation snips",
     "category": "hand-tools",
     "code": "MQ-IPG7",
     "codes": [
       "MQ-IPG7"
     ],
-    "shortDescription": "Straight-cut aviation snips for sheet metal.",
-    "description": [
-      "Straight-cut aviation snips for sheet metal."
-    ],
-    "highlights": [
-      "10 in / 250 mm"
-    ],
+    "shortDescription": "Straight aviation snips — item MQ-IPG7.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg7-straight-aviation-snips-1.jpg",
-          "alt": "Straight Aviation Snips",
+          "alt": "MQ-IPG7 Straight aviation snips — product photo",
           "width": 197,
           "height": 199
         }
@@ -7700,8 +4333,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG7"
       },
       {
-        "label": "Size (as marked)",
-        "value": "10 in / 250 mm"
+        "label": "Original name",
+        "value": "Straight aviation snips"
       },
       {
         "label": "Packing",
@@ -7714,25 +4347,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg8-test-pen-pliers",
-    "name": "Test Pen Pliers",
+    "name": "Test pen pliers",
     "category": "hand-tools",
     "code": "MQ-IPG8",
     "codes": [
       "MQ-IPG8"
     ],
-    "shortDescription": "Multi-function pliers with a built-in test pen.",
-    "description": [
-      "Multi-function pliers with a built-in test pen."
-    ],
-    "highlights": [
-      "9 in"
-    ],
+    "shortDescription": "Test pen pliers — item MQ-IPG8.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg8-test-pen-pliers-1.jpg",
-          "alt": "Test Pen Pliers",
+          "alt": "MQ-IPG8 Test pen pliers — product photo",
           "width": 510,
           "height": 504
         }
@@ -7744,8 +4373,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG8"
       },
       {
-        "label": "Size (as marked)",
-        "value": "9 in"
+        "label": "Original name",
+        "value": "Test pen pliers"
       },
       {
         "label": "Packing",
@@ -7758,25 +4387,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg9-wire-pliers",
-    "name": "Wire Pliers",
+    "name": "Wire pliers",
     "category": "hand-tools",
     "code": "MQ-IPG9",
     "codes": [
       "MQ-IPG9"
     ],
-    "shortDescription": "Combination wire pliers.",
-    "description": [
-      "Combination wire pliers."
-    ],
-    "highlights": [
-      "8 in / 203 mm"
-    ],
+    "shortDescription": "Wire pliers — item MQ-IPG9.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg9-wire-pliers-1.jpg",
-          "alt": "Wire Pliers",
+          "alt": "MQ-IPG9 Wire pliers — product photo",
           "width": 197,
           "height": 199
         }
@@ -7788,8 +4413,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG9"
       },
       {
-        "label": "Size (as marked)",
-        "value": "8 in / 203 mm"
+        "label": "Original name",
+        "value": "Wire pliers"
       },
       {
         "label": "Packing",
@@ -7802,25 +4427,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg10-long-nose-pliers",
-    "name": "Long-Nose Pliers",
+    "name": "Long-nose pliers",
     "category": "hand-tools",
     "code": "MQ-IPG10",
     "codes": [
       "MQ-IPG10"
     ],
-    "shortDescription": "Long-nose pliers.",
-    "description": [
-      "Long-nose pliers."
-    ],
-    "highlights": [
-      "6 in"
-    ],
+    "shortDescription": "Long-nose pliers — item MQ-IPG10.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg10-long-nose-pliers-1.jpg",
-          "alt": "Long-Nose Pliers",
+          "alt": "MQ-IPG10 Long-nose pliers — product photo",
           "width": 510,
           "height": 504
         }
@@ -7832,8 +4453,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG10"
       },
       {
-        "label": "Size (as marked)",
-        "value": "6 in"
+        "label": "Original name",
+        "value": "Long-nose pliers"
       },
       {
         "label": "Packing",
@@ -7846,25 +4467,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg11-cutting-pliers",
-    "name": "Cutting Pliers",
+    "name": "Cutting pliers",
     "category": "hand-tools",
     "code": "MQ-IPG11",
     "codes": [
       "MQ-IPG11"
     ],
-    "shortDescription": "Diagonal cutting pliers.",
-    "description": [
-      "Diagonal cutting pliers."
-    ],
-    "highlights": [
-      "6 in / 150 mm"
-    ],
+    "shortDescription": "Cutting pliers — item MQ-IPG11.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg11-cutting-pliers-1.jpg",
-          "alt": "Cutting Pliers",
+          "alt": "MQ-IPG11 Cutting pliers — product photo",
           "width": 510,
           "height": 504
         }
@@ -7876,8 +4493,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG11"
       },
       {
-        "label": "Size (as marked)",
-        "value": "6 in / 150 mm"
+        "label": "Original name",
+        "value": "Cutting pliers"
       },
       {
         "label": "Packing",
@@ -7890,25 +4507,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg16-utility-knife",
-    "name": "Utility Knife – 18 mm",
+    "name": "Utility knife",
     "category": "hand-tools",
     "code": "MQ-IPG16",
     "codes": [
       "MQ-IPG16"
     ],
-    "shortDescription": "Snap-off utility knife.",
-    "description": [
-      "Snap-off utility knife."
-    ],
-    "highlights": [
-      "18 cm · 0.6 mm"
-    ],
+    "shortDescription": "Utility knife — item MQ-IPG16.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg16-utility-knife-1.jpg",
-          "alt": "Utility Knife – 18 mm",
+          "alt": "MQ-IPG16 Utility knife — product photo",
           "width": 197,
           "height": 199
         }
@@ -7920,8 +4533,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG16"
       },
       {
-        "label": "Size (as marked)",
-        "value": "18 cm · 0.6 mm"
+        "label": "Original name",
+        "value": "Utility knife"
       },
       {
         "label": "Packing",
@@ -7934,25 +4547,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg17-utility-knife-blades",
-    "name": "Utility Knife Blades – 18 mm",
+    "name": "Utility knife blades",
     "category": "hand-tools",
     "code": "MQ-IPG17",
     "codes": [
       "MQ-IPG17"
     ],
-    "shortDescription": "Snap-off replacement blades.",
-    "description": [
-      "Snap-off replacement blades."
-    ],
-    "highlights": [
-      "18 mm / 0.5 mm"
-    ],
+    "shortDescription": "Utility knife blades — item MQ-IPG17.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg17-utility-knife-blades-1.jpg",
-          "alt": "Utility Knife Blades – 18 mm",
+          "alt": "MQ-IPG17 Utility knife blades — product photo",
           "width": 197,
           "height": 199
         }
@@ -7964,8 +4573,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG17"
       },
       {
-        "label": "Size (as marked)",
-        "value": "18 mm / 0.5 mm"
+        "label": "Original name",
+        "value": "Utility knife blades"
       },
       {
         "label": "Packing",
@@ -7978,35 +4587,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg18-rubber-mallet",
-    "name": "Rubber Mallet",
+    "name": "Rubber mallet",
     "category": "hand-tools",
     "code": "MQ-IPG18",
     "codes": [
-      "MQ-IPG18",
-      "MQ-IPG19"
+      "MQ-IPG18"
     ],
-    "shortDescription": "Rubber mallet in 12 oz and 16 oz weights.",
-    "description": [
-      "Rubber mallet in 12 oz and 16 oz weights."
-    ],
-    "highlights": [
-      "12 oz or 16 oz"
-    ],
+    "shortDescription": "Rubber mallet — item MQ-IPG18.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg18-rubber-mallet-1.jpg",
-          "alt": "Rubber mallet, 12 oz",
-          "width": 197,
-          "height": 199
-        }
-      },
-      {
-        "label": "View 2",
-        "image": {
-          "src": "/images/products/mq-ipg18-rubber-mallet-2.jpg",
-          "alt": "Rubber mallet, 16 oz",
+          "alt": "MQ-IPG18 Rubber mallet — product photo",
           "width": 197,
           "height": 199
         }
@@ -8014,12 +4609,12 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-IPG18, MQ-IPG19"
+        "label": "Item code",
+        "value": "MQ-IPG18"
       },
       {
-        "label": "Weights (as marked)",
-        "value": "12 oz, 16 oz"
+        "label": "Original name",
+        "value": "Rubber mallet"
       },
       {
         "label": "Packing",
@@ -8028,39 +4623,65 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "sources": [
       "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg19-rubber-mallet",
+    "name": "Rubber mallet",
+    "category": "hand-tools",
+    "code": "MQ-IPG19",
+    "codes": [
+      "MQ-IPG19"
     ],
-    "variants": [
+    "shortDescription": "Rubber mallet — item MQ-IPG19.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
       {
-        "code": "MQ-IPG18",
-        "label": "12 oz"
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg19-rubber-mallet-1.jpg",
+          "alt": "MQ-IPG19 Rubber mallet — product photo",
+          "width": 197,
+          "height": 199
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG19"
       },
       {
-        "code": "MQ-IPG19",
-        "label": "16 oz"
+        "label": "Original name",
+        "value": "Rubber mallet"
+      },
+      {
+        "label": "Packing",
+        "value": "36 pcs per carton"
       }
+    ],
+    "sources": [
+      "Container 2 packing summary"
     ]
   },
   {
     "slug": "mq-ipg20-octagonal-hammer",
-    "name": "Octagonal Hammer – 3 lb",
+    "name": "Octagonal hammer",
     "category": "hand-tools",
     "code": "MQ-IPG20",
     "codes": [
       "MQ-IPG20"
     ],
-    "shortDescription": "Drop-forged octagonal sledge hammer.",
-    "description": [
-      "Drop-forged octagonal sledge hammer."
-    ],
-    "highlights": [
-      "3 lb"
-    ],
+    "shortDescription": "Octagonal hammer — item MQ-IPG20.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg20-octagonal-hammer-1.jpg",
-          "alt": "Octagonal Hammer – 3 lb",
+          "alt": "MQ-IPG20 Octagonal hammer — product photo",
           "width": 197,
           "height": 197
         }
@@ -8072,8 +4693,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG20"
       },
       {
-        "label": "Size (as marked)",
-        "value": "3 lb"
+        "label": "Original name",
+        "value": "Octagonal hammer"
       },
       {
         "label": "Packing",
@@ -8086,25 +4707,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg21-stone-hammer",
-    "name": "Stone Hammer – 1000 g",
+    "name": "Stone hammer",
     "category": "hand-tools",
     "code": "MQ-IPG21",
     "codes": [
       "MQ-IPG21"
     ],
-    "shortDescription": "Drop-forged stone hammer.",
-    "description": [
-      "Drop-forged stone hammer."
-    ],
-    "highlights": [
-      "1000 g"
-    ],
+    "shortDescription": "Stone hammer — item MQ-IPG21.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg21-stone-hammer-1.jpg",
-          "alt": "Stone Hammer – 1000 g",
+          "alt": "MQ-IPG21 Stone hammer — product photo",
           "width": 196,
           "height": 197
         }
@@ -8116,8 +4733,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG21"
       },
       {
-        "label": "Size (as marked)",
-        "value": "1000 g"
+        "label": "Original name",
+        "value": "Stone hammer"
       },
       {
         "label": "Packing",
@@ -8130,25 +4747,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg22-double-handle-cutter",
-    "name": "Double-Handle Cutter",
+    "name": "Double-handle cutter",
     "category": "hand-tools",
     "code": "MQ-IPG22",
     "codes": [
       "MQ-IPG22"
     ],
-    "shortDescription": "Heavy-duty double-handle tool.",
-    "description": [
-      "Heavy-duty double-handle tool."
-    ],
-    "highlights": [
-      "1 in / 25 mm"
-    ],
+    "shortDescription": "Double-handle cutter — item MQ-IPG22.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg22-double-handle-cutter-1.jpg",
-          "alt": "Double-Handle Cutter",
+          "alt": "MQ-IPG22 Double-handle cutter — product photo",
           "width": 197,
           "height": 194
         }
@@ -8160,8 +4773,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG22"
       },
       {
-        "label": "Size (as marked)",
-        "value": "1 in / 25 mm"
+        "label": "Original name",
+        "value": "Double-handle cutter"
       },
       {
         "label": "Packing",
@@ -8174,25 +4787,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg23-hedge-shears",
-    "name": "Hedge Shears",
+    "name": "Hedge shears",
     "category": "hand-tools",
     "code": "MQ-IPG23",
     "codes": [
       "MQ-IPG23"
     ],
-    "shortDescription": "Straight-blade hedge shears.",
-    "description": [
-      "Straight-blade hedge shears."
-    ],
-    "highlights": [
-      "19.5 cm"
-    ],
+    "shortDescription": "Hedge shears — item MQ-IPG23.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg23-hedge-shears-1.jpg",
-          "alt": "Hedge Shears",
+          "alt": "MQ-IPG23 Hedge shears — product photo",
           "width": 505,
           "height": 510
         }
@@ -8204,8 +4813,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG23"
       },
       {
-        "label": "Size (as marked)",
-        "value": "19.5 cm"
+        "label": "Original name",
+        "value": "Hedge shears"
       },
       {
         "label": "Packing",
@@ -8218,25 +4827,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg28-black-work-gloves",
-    "name": "Black Work Gloves",
+    "name": "Black work gloves",
     "category": "hand-tools",
     "code": "MQ-IPG28",
     "codes": [
       "MQ-IPG28"
     ],
-    "shortDescription": "Leather-palm work gloves.",
-    "description": [
-      "Leather-palm work gloves."
-    ],
-    "highlights": [
-      "10.5 in / 267 mm"
-    ],
+    "shortDescription": "Black work gloves — item MQ-IPG28.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg28-black-work-gloves-1.jpg",
-          "alt": "Black Work Gloves",
+          "alt": "MQ-IPG28 Black work gloves — product photo",
           "width": 295,
           "height": 298
         }
@@ -8248,8 +4853,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG28"
       },
       {
-        "label": "Size (as marked)",
-        "value": "10.5 in / 267 mm"
+        "label": "Original name",
+        "value": "Black work gloves"
       },
       {
         "label": "Packing",
@@ -8262,25 +4867,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg29-reinforced-fingertip-gloves",
-    "name": "Reinforced Fingertip Gloves",
+    "name": "Reinforced fingertip gloves",
     "category": "hand-tools",
     "code": "MQ-IPG29",
     "codes": [
       "MQ-IPG29"
     ],
-    "shortDescription": "Coated work gloves with reinforced fingertips.",
-    "description": [
-      "Coated work gloves with reinforced fingertips."
-    ],
-    "highlights": [
-      "XL · 260 mm"
-    ],
+    "shortDescription": "Reinforced fingertip gloves — item MQ-IPG29.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg29-reinforced-fingertip-gloves-1.jpg",
-          "alt": "Reinforced Fingertip Gloves",
+          "alt": "MQ-IPG29 Reinforced fingertip gloves — product photo",
           "width": 196,
           "height": 199
         }
@@ -8292,8 +4893,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG29"
       },
       {
-        "label": "Size (as marked)",
-        "value": "XL · 260 mm"
+        "label": "Original name",
+        "value": "Reinforced fingertip gloves"
       },
       {
         "label": "Packing",
@@ -8310,31 +4911,17 @@ export const importedProducts: ImportedProduct[] = [
     "category": "hand-tools",
     "code": "MQ-IPG31",
     "codes": [
-      "MQ-IPG31",
-      "MQ-IPG32"
+      "MQ-IPG31"
     ],
-    "shortDescription": "Cushion-grip screwdriver in two sizes.",
-    "description": [
-      "Cushion-grip screwdriver in two sizes."
-    ],
-    "highlights": [
-      "6 × 100 mm or 6 × 150 mm"
-    ],
+    "shortDescription": "Screwdriver — item MQ-IPG31.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg31-screwdriver-1.jpg",
-          "alt": "Screwdriver, 6 × 100 mm",
-          "width": 196,
-          "height": 197
-        }
-      },
-      {
-        "label": "View 2",
-        "image": {
-          "src": "/images/products/mq-ipg31-screwdriver-2.jpg",
-          "alt": "Screwdriver, 6 × 150 mm",
+          "alt": "MQ-IPG31 Screwdriver — product photo",
           "width": 196,
           "height": 197
         }
@@ -8342,12 +4929,12 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-IPG31, MQ-IPG32"
+        "label": "Item code",
+        "value": "MQ-IPG31"
       },
       {
-        "label": "Sizes (as marked)",
-        "value": "6 × 100-4#, 6 × 150-6#"
+        "label": "Original name",
+        "value": "Screwdriver"
       },
       {
         "label": "Packing",
@@ -8356,39 +4943,65 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "sources": [
       "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg32-screwdriver",
+    "name": "Screwdriver",
+    "category": "hand-tools",
+    "code": "MQ-IPG32",
+    "codes": [
+      "MQ-IPG32"
     ],
-    "variants": [
+    "shortDescription": "Screwdriver — item MQ-IPG32.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
       {
-        "code": "MQ-IPG31",
-        "label": "6 × 100 mm (#4)"
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg32-screwdriver-1.jpg",
+          "alt": "MQ-IPG32 Screwdriver — product photo",
+          "width": 196,
+          "height": 197
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG32"
       },
       {
-        "code": "MQ-IPG32",
-        "label": "6 × 150 mm (#6)"
+        "label": "Original name",
+        "value": "Screwdriver"
+      },
+      {
+        "label": "Packing",
+        "value": "120 pcs per carton"
       }
+    ],
+    "sources": [
+      "Container 2 packing summary"
     ]
   },
   {
     "slug": "mq-ipg33-dual-purpose-screwdriver",
-    "name": "Dual-Purpose Screwdriver",
+    "name": "Dual-purpose screwdriver",
     "category": "hand-tools",
     "code": "MQ-IPG33",
     "codes": [
       "MQ-IPG33"
     ],
-    "shortDescription": "Reversible dual-purpose screwdriver.",
-    "description": [
-      "Reversible dual-purpose screwdriver."
-    ],
-    "highlights": [
-      "6.3 × 150-6#"
-    ],
+    "shortDescription": "Dual-purpose screwdriver — item MQ-IPG33.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg33-dual-purpose-screwdriver-1.jpg",
-          "alt": "Dual-Purpose Screwdriver",
+          "alt": "MQ-IPG33 Dual-purpose screwdriver — product photo",
           "width": 197,
           "height": 197
         }
@@ -8400,8 +5013,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG33"
       },
       {
-        "label": "Size (as marked)",
-        "value": "6.3 × 150-6#"
+        "label": "Original name",
+        "value": "Dual-purpose screwdriver"
       },
       {
         "label": "Packing",
@@ -8414,25 +5027,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg34-cleaning-scraper",
-    "name": "Cleaning Scraper",
+    "name": "Cleaning scraper",
     "category": "hand-tools",
     "code": "MQ-IPG34",
     "codes": [
       "MQ-IPG34"
     ],
-    "shortDescription": "Long-handled cleaning scraper.",
-    "description": [
-      "Long-handled cleaning scraper."
-    ],
-    "highlights": [
-      "0.5 mm / 30 cm"
-    ],
+    "shortDescription": "Cleaning scraper — item MQ-IPG34.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg34-cleaning-scraper-1.jpg",
-          "alt": "Cleaning Scraper",
+          "alt": "MQ-IPG34 Cleaning scraper — product photo",
           "width": 197,
           "height": 199
         }
@@ -8444,8 +5053,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG34"
       },
       {
-        "label": "Size (as marked)",
-        "value": "0.5 mm / 30 cm"
+        "label": "Original name",
+        "value": "Cleaning scraper"
       },
       {
         "label": "Packing",
@@ -8458,65 +5067,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg35-putty-knife",
-    "name": "Putty Knife",
+    "name": "Putty knife",
     "category": "hand-tools",
     "code": "MQ-IPG35",
     "codes": [
-      "MQ-IPG35",
-      "MQ-IPG36",
-      "MQ-IPG37",
-      "MQ-IPG38",
-      "MQ-IPG39"
+      "MQ-IPG35"
     ],
-    "shortDescription": "Stainless putty knife from 2 to 6 inches.",
-    "description": [
-      "Stainless putty knife from 2 to 6 inches."
-    ],
-    "highlights": [
-      "2 in to 6 in"
-    ],
+    "shortDescription": "Putty knife — item MQ-IPG35.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg35-putty-knife-1.jpg",
-          "alt": "Putty knife, 2 in",
-          "width": 197,
-          "height": 194
-        }
-      },
-      {
-        "label": "View 2",
-        "image": {
-          "src": "/images/products/mq-ipg35-putty-knife-2.jpg",
-          "alt": "Putty knife, 3 in",
-          "width": 197,
-          "height": 194
-        }
-      },
-      {
-        "label": "View 3",
-        "image": {
-          "src": "/images/products/mq-ipg35-putty-knife-3.jpg",
-          "alt": "Putty knife, 4 in",
-          "width": 197,
-          "height": 194
-        }
-      },
-      {
-        "label": "View 4",
-        "image": {
-          "src": "/images/products/mq-ipg35-putty-knife-4.jpg",
-          "alt": "Putty knife, 5 in",
-          "width": 197,
-          "height": 194
-        }
-      },
-      {
-        "label": "View 5",
-        "image": {
-          "src": "/images/products/mq-ipg35-putty-knife-5.jpg",
-          "alt": "Putty knife, 6 in",
+          "alt": "MQ-IPG35 Putty knife — product photo",
           "width": 197,
           "height": 194
         }
@@ -8524,12 +5089,12 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-IPG35, MQ-IPG36, MQ-IPG37, MQ-IPG38, MQ-IPG39"
+        "label": "Item code",
+        "value": "MQ-IPG35"
       },
       {
-        "label": "Sizes (as marked)",
-        "value": "2, 3, 4, 5, 6 in"
+        "label": "Original name",
+        "value": "Putty knife"
       },
       {
         "label": "Packing",
@@ -8538,71 +5103,185 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "sources": [
       "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg36-putty-knife",
+    "name": "Putty knife",
+    "category": "hand-tools",
+    "code": "MQ-IPG36",
+    "codes": [
+      "MQ-IPG36"
     ],
-    "variants": [
+    "shortDescription": "Putty knife — item MQ-IPG36.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
       {
-        "code": "MQ-IPG35",
-        "label": "2 in"
-      },
-      {
-        "code": "MQ-IPG36",
-        "label": "3 in"
-      },
-      {
-        "code": "MQ-IPG37",
-        "label": "4 in"
-      },
-      {
-        "code": "MQ-IPG38",
-        "label": "5 in"
-      },
-      {
-        "code": "MQ-IPG39",
-        "label": "6 in"
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg36-putty-knife-1.jpg",
+          "alt": "MQ-IPG36 Putty knife — product photo",
+          "width": 197,
+          "height": 194
+        }
       }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG36"
+      },
+      {
+        "label": "Original name",
+        "value": "Putty knife"
+      },
+      {
+        "label": "Packing",
+        "value": "120 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg37-putty-knife",
+    "name": "Putty knife",
+    "category": "hand-tools",
+    "code": "MQ-IPG37",
+    "codes": [
+      "MQ-IPG37"
+    ],
+    "shortDescription": "Putty knife — item MQ-IPG37.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg37-putty-knife-1.jpg",
+          "alt": "MQ-IPG37 Putty knife — product photo",
+          "width": 197,
+          "height": 194
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG37"
+      },
+      {
+        "label": "Original name",
+        "value": "Putty knife"
+      },
+      {
+        "label": "Packing",
+        "value": "120 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg38-putty-knife",
+    "name": "Putty knife",
+    "category": "hand-tools",
+    "code": "MQ-IPG38",
+    "codes": [
+      "MQ-IPG38"
+    ],
+    "shortDescription": "Putty knife — item MQ-IPG38.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg38-putty-knife-1.jpg",
+          "alt": "MQ-IPG38 Putty knife — product photo",
+          "width": 197,
+          "height": 194
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG38"
+      },
+      {
+        "label": "Original name",
+        "value": "Putty knife"
+      },
+      {
+        "label": "Packing",
+        "value": "120 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg39-putty-knife",
+    "name": "Putty knife",
+    "category": "hand-tools",
+    "code": "MQ-IPG39",
+    "codes": [
+      "MQ-IPG39"
+    ],
+    "shortDescription": "Putty knife — item MQ-IPG39.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg39-putty-knife-1.jpg",
+          "alt": "MQ-IPG39 Putty knife — product photo",
+          "width": 197,
+          "height": 194
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG39"
+      },
+      {
+        "label": "Original name",
+        "value": "Putty knife"
+      },
+      {
+        "label": "Packing",
+        "value": "120 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
     ]
   },
   {
     "slug": "mq-ipg40-aluminum-scraper",
-    "name": "Aluminium Scraper",
+    "name": "Aluminum scraper",
     "category": "hand-tools",
     "code": "MQ-IPG40",
     "codes": [
-      "MQ-IPG40",
-      "MQ-IPG41",
-      "MQ-IPG42"
+      "MQ-IPG40"
     ],
-    "shortDescription": "Wide aluminium plastering scraper in three widths.",
-    "description": [
-      "Wide aluminium plastering scraper in three widths."
-    ],
-    "highlights": [
-      "150, 250 or 400 mm"
-    ],
+    "shortDescription": "Aluminum scraper — item MQ-IPG40.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg40-aluminum-scraper-1.jpg",
-          "alt": "Aluminium scraper, 150 mm",
-          "width": 197,
-          "height": 199
-        }
-      },
-      {
-        "label": "View 2",
-        "image": {
-          "src": "/images/products/mq-ipg40-aluminum-scraper-2.jpg",
-          "alt": "Aluminium scraper, 250 mm",
-          "width": 197,
-          "height": 199
-        }
-      },
-      {
-        "label": "View 3",
-        "image": {
-          "src": "/images/products/mq-ipg40-aluminum-scraper-3.jpg",
-          "alt": "Aluminium scraper, 400 mm",
+          "alt": "MQ-IPG40 Aluminum scraper — product photo",
           "width": 197,
           "height": 199
         }
@@ -8610,57 +5289,119 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-IPG40, MQ-IPG41, MQ-IPG42"
+        "label": "Item code",
+        "value": "MQ-IPG40"
       },
       {
-        "label": "Widths (as marked)",
-        "value": "150, 250, 400 mm"
+        "label": "Original name",
+        "value": "Aluminum scraper"
       },
       {
         "label": "Packing",
-        "value": "150 & 250 mm: 120 pcs per carton · 400 mm: 60 pcs per carton"
+        "value": "120 pcs per carton"
       }
     ],
     "sources": [
       "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg41-aluminum-scraper",
+    "name": "Aluminum scraper",
+    "category": "hand-tools",
+    "code": "MQ-IPG41",
+    "codes": [
+      "MQ-IPG41"
     ],
-    "variants": [
+    "shortDescription": "Aluminum scraper — item MQ-IPG41.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
       {
-        "code": "MQ-IPG40",
-        "label": "150 mm · 120 pcs per carton"
-      },
-      {
-        "code": "MQ-IPG41",
-        "label": "250 mm · 120 pcs per carton"
-      },
-      {
-        "code": "MQ-IPG42",
-        "label": "400 mm · 60 pcs per carton"
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg41-aluminum-scraper-1.jpg",
+          "alt": "MQ-IPG41 Aluminum scraper — product photo",
+          "width": 197,
+          "height": 199
+        }
       }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG41"
+      },
+      {
+        "label": "Original name",
+        "value": "Aluminum scraper"
+      },
+      {
+        "label": "Packing",
+        "value": "120 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg42-aluminum-scraper",
+    "name": "Aluminum scraper",
+    "category": "hand-tools",
+    "code": "MQ-IPG42",
+    "codes": [
+      "MQ-IPG42"
+    ],
+    "shortDescription": "Aluminum scraper — item MQ-IPG42.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg42-aluminum-scraper-1.jpg",
+          "alt": "MQ-IPG42 Aluminum scraper — product photo",
+          "width": 197,
+          "height": 199
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG42"
+      },
+      {
+        "label": "Original name",
+        "value": "Aluminum scraper"
+      },
+      {
+        "label": "Packing",
+        "value": "60 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
     ]
   },
   {
     "slug": "mq-ipg43-metal-cutting-disc",
-    "name": "Metal Cutting Disc – 4.5 in",
+    "name": "Metal cutting disc",
     "category": "hand-tools",
     "code": "MQ-IPG43",
     "codes": [
       "MQ-IPG43"
     ],
-    "shortDescription": "T41 metal cutting disc.",
-    "description": [
-      "T41 metal cutting disc."
-    ],
-    "highlights": [
-      "T41 · 4.5 in · 115 × 1.2 × 22.23 mm"
-    ],
+    "shortDescription": "Metal cutting disc — item MQ-IPG43.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg43-metal-cutting-disc-1.jpg",
-          "alt": "Metal Cutting Disc – 4.5 in",
+          "alt": "MQ-IPG43 Metal cutting disc — product photo",
           "width": 510,
           "height": 508
         }
@@ -8672,8 +5413,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG43"
       },
       {
-        "label": "Size (as marked)",
-        "value": "T41 · 4.5 in · 115 × 1.2 × 22.23 mm"
+        "label": "Original name",
+        "value": "Metal cutting disc"
       },
       {
         "label": "Packing",
@@ -8686,25 +5427,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg44-cold-pressed-dry-blade",
-    "name": "Cold-Pressed Dry Cutting Blade – 4.5 in",
+    "name": "Cold-pressed dry blade",
     "category": "hand-tools",
     "code": "MQ-IPG44",
     "codes": [
       "MQ-IPG44"
     ],
-    "shortDescription": "Cold-pressed diamond dry-cutting blade.",
-    "description": [
-      "Cold-pressed diamond dry-cutting blade."
-    ],
-    "highlights": [
-      "4.5 in · 115 mm · 13,000 max"
-    ],
+    "shortDescription": "Cold-pressed dry blade — item MQ-IPG44.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg44-cold-pressed-dry-blade-1.jpg",
-          "alt": "Cold-Pressed Dry Cutting Blade – 4.5 in",
+          "alt": "MQ-IPG44 Cold-pressed dry blade — product photo",
           "width": 196,
           "height": 196
         }
@@ -8716,8 +5453,8 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG44"
       },
       {
-        "label": "Size (as marked)",
-        "value": "4.5 in · 115 mm · 13,000 max"
+        "label": "Original name",
+        "value": "Cold-pressed dry blade"
       },
       {
         "label": "Packing",
@@ -8729,26 +5466,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ipg52-folding-utility-knife",
-    "name": "Folding Utility Knife",
+    "slug": "mq-ipg52-utility-knife",
+    "name": "Utility knife",
     "category": "hand-tools",
     "code": "MQ-IPG52",
     "codes": [
       "MQ-IPG52"
     ],
-    "shortDescription": "Folding utility knife on a blister card.",
-    "description": [
-      "Folding utility knife on a blister card."
-    ],
-    "highlights": [
-      "Folding design"
-    ],
+    "shortDescription": "Utility knife — item MQ-IPG52.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg52-folding-utility-knife-1.jpg",
-          "alt": "Folding Utility Knife",
+          "src": "/images/products/mq-ipg52-utility-knife-1.jpg",
+          "alt": "MQ-IPG52 Utility knife — product photo",
           "width": 382,
           "height": 510
         }
@@ -8760,6 +5493,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG52"
       },
       {
+        "label": "Original name",
+        "value": "Utility knife"
+      },
+      {
         "label": "Packing",
         "value": "240 pcs per carton"
       }
@@ -8769,26 +5506,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-ipg53-utility-knife-with-blades",
-    "name": "Utility Knife with Blades",
+    "slug": "mq-ipg53-utility-knife-blades",
+    "name": "Utility knife blades",
     "category": "hand-tools",
     "code": "MQ-IPG53",
     "codes": [
       "MQ-IPG53"
     ],
-    "shortDescription": "Utility knife pack with replacement blades.",
-    "description": [
-      "Utility knife pack with replacement blades."
-    ],
-    "highlights": [
-      "Blades included as pictured"
-    ],
+    "shortDescription": "Utility knife blades — item MQ-IPG53.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-ipg53-utility-knife-with-blades-1.jpg",
-          "alt": "Utility Knife with Blades",
+          "src": "/images/products/mq-ipg53-utility-knife-blades-1.jpg",
+          "alt": "MQ-IPG53 Utility knife blades — product photo",
           "width": 287,
           "height": 510
         }
@@ -8800,6 +5533,10 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG53"
       },
       {
+        "label": "Original name",
+        "value": "Utility knife blades"
+      },
+      {
         "label": "Packing",
         "value": "600 pcs per carton"
       }
@@ -8809,176 +5546,23 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-fz7-tape-dispenser",
-    "name": "Tape Dispenser",
-    "category": "packing-supplies",
-    "code": "MQ-FZ7",
+    "slug": "mq-kx1-acoustic-panel",
+    "name": "Acoustic panel",
+    "category": "acoustic-panels",
+    "code": "MQ-KX1",
     "codes": [
-      "MQ-FZ7"
+      "MQ-KX1"
     ],
-    "shortDescription": "Hand-held packing tape dispenser.",
-    "description": [
-      "Hand-held packing tape dispenser."
-    ],
-    "highlights": [
-      "Hand-held"
-    ],
+    "shortDescription": "Acoustic panel — item MQ-KX1.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-fz7-tape-dispenser-1.jpg",
-          "alt": "Tape Dispenser",
-          "width": 510,
-          "height": 252
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-FZ7"
-      },
-      {
-        "label": "Packing",
-        "value": "100 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-y3-packaging-tool",
-    "name": "Packaging Tool",
-    "category": "packing-supplies",
-    "code": "MQ-Y3",
-    "codes": [
-      "MQ-Y3"
-    ],
-    "shortDescription": "Packaging tool, boxed as pictured.",
-    "description": [
-      "Packaging tool, boxed as pictured."
-    ],
-    "highlights": [
-      "Boxed"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-y3-packaging-tool-1.jpg",
-          "alt": "Packaging Tool",
-          "width": 510,
-          "height": 190
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-Y3"
-      },
-      {
-        "label": "Packing",
-        "value": "2 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-ipg1-silicone-sealant-300ml",
-    "name": "Silicone Sealant – 300 ml",
-    "category": "adhesives-sealants",
-    "code": "MQ-IPG1",
-    "codes": [
-      "MQ-IPG1",
-      "MQ-IPG2"
-    ],
-    "shortDescription": "300 ml silicone sealant cartridge in clear or white.",
-    "description": [
-      "300 ml silicone sealant cartridge in clear or white."
-    ],
-    "highlights": [
-      "300 ml",
-      "Clear or white"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-ipg1-silicone-sealant-300ml-1.jpg",
-          "alt": "Clear silicone sealant, 300 ml",
-          "width": 196,
-          "height": 199
-        }
-      },
-      {
-        "label": "View 2",
-        "image": {
-          "src": "/images/products/mq-ipg1-silicone-sealant-300ml-2.jpg",
-          "alt": "White silicone sealant, 300 ml",
-          "width": 197,
-          "height": 199
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item codes",
-        "value": "MQ-IPG1, MQ-IPG2"
-      },
-      {
-        "label": "Volume (as marked)",
-        "value": "300 ml"
-      },
-      {
-        "label": "Colours",
-        "value": "Clear, white"
-      },
-      {
-        "label": "Packing",
-        "value": "24 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ],
-    "variants": [
-      {
-        "code": "MQ-IPG1",
-        "label": "Clear, 300 ml"
-      },
-      {
-        "code": "MQ-IPG2",
-        "label": "White, 300 ml"
-      }
-    ]
-  },
-  {
-    "slug": "mq-sx1-705-cp-glue",
-    "name": "705 CP Glue",
-    "category": "adhesives-sealants",
-    "code": "MQ-SX1",
-    "codes": [
-      "MQ-SX1"
-    ],
-    "shortDescription": "705 CP adhesive, supplied in sets.",
-    "description": [
-      "705 CP adhesive, supplied in sets."
-    ],
-    "highlights": [
-      "50 sets per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-sx1-705-cp-glue-1.jpg",
-          "alt": "705 CP Glue",
-          "width": 287,
+          "src": "/images/products/mq-kx1-acoustic-panel-1.jpg",
+          "alt": "MQ-KX1 Acoustic panel — product photo",
+          "width": 461,
           "height": 510
         }
       }
@@ -8986,351 +5570,11 @@ export const importedProducts: ImportedProduct[] = [
     "specifications": [
       {
         "label": "Item code",
-        "value": "MQ-SX1"
+        "value": "MQ-KX1"
       },
       {
-        "label": "Packing",
-        "value": "50 sets per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-sx2-705-glue",
-    "name": "705 Glue",
-    "category": "adhesives-sealants",
-    "code": "MQ-SX2",
-    "codes": [
-      "MQ-SX2"
-    ],
-    "shortDescription": "705 adhesive bottle.",
-    "description": [
-      "705 adhesive bottle."
-    ],
-    "highlights": [
-      "100 pcs per carton"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-sx2-705-glue-1.jpg",
-          "alt": "705 Glue",
-          "width": 287,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-SX2"
-      },
-      {
-        "label": "Packing",
-        "value": "100 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-fz1-packing-tape",
-    "name": "Packing Tape",
-    "category": "packing-supplies",
-    "code": "MQ-FZ1",
-    "codes": [
-      "MQ-FZ1"
-    ],
-    "shortDescription": "Clear packing tape roll.",
-    "description": [
-      "Clear packing tape roll."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-fz1-packing-tape-1.jpg",
-          "alt": "Packing Tape",
-          "width": 510,
-          "height": 412
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-FZ1"
-      },
-      {
-        "label": "Packing",
-        "value": "72 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-fz2-goldenpower-packing-tape",
-    "name": "GoldenPower Packing Tape",
-    "category": "packing-supplies",
-    "code": "MQ-FZ2",
-    "codes": [
-      "MQ-FZ2"
-    ],
-    "shortDescription": "GoldenPower packing tape roll.",
-    "description": [
-      "GoldenPower packing tape roll."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-fz2-goldenpower-packing-tape-1.jpg",
-          "alt": "GoldenPower Packing Tape",
-          "width": 510,
-          "height": 406
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-FZ2"
-      },
-      {
-        "label": "Packing",
-        "value": "72 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-fz3-electrical-tape-black",
-    "name": "Electrical Tape – Black",
-    "category": "packing-supplies",
-    "code": "MQ-FZ3",
-    "codes": [
-      "MQ-FZ3"
-    ],
-    "shortDescription": "Black PVC electrical insulating tape.",
-    "description": [
-      "Black PVC electrical insulating tape."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-fz3-electrical-tape-black-1.jpg",
-          "alt": "Electrical Tape – Black",
-          "width": 510,
-          "height": 187
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-FZ3"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-fz4-electrical-tape-assorted-colours",
-    "name": "Electrical Tape – Assorted Colours",
-    "category": "packing-supplies",
-    "code": "MQ-FZ4",
-    "codes": [
-      "MQ-FZ4"
-    ],
-    "shortDescription": "Electrical insulating tape in assorted colours.",
-    "description": [
-      "Electrical insulating tape in assorted colours."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-fz4-electrical-tape-assorted-colours-1.jpg",
-          "alt": "Electrical Tape – Assorted Colours",
-          "width": 510,
-          "height": 175
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-FZ4"
-      },
-      {
-        "label": "Packing",
-        "value": "200 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-fz5-duct-tape",
-    "name": "Duct Tape",
-    "category": "packing-supplies",
-    "code": "MQ-FZ5",
-    "codes": [
-      "MQ-FZ5"
-    ],
-    "shortDescription": "Grey duct tape.",
-    "description": [
-      "Grey duct tape."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-fz5-duct-tape-1.jpg",
-          "alt": "Duct Tape",
-          "width": 460,
-          "height": 452
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-FZ5"
-      },
-      {
-        "label": "Packing",
-        "value": "72 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-fz6-packing-tape-printed",
-    "name": "Packing Tape – Printed",
-    "category": "packing-supplies",
-    "code": "MQ-FZ6",
-    "codes": [
-      "MQ-FZ6"
-    ],
-    "shortDescription": "Packing tape rolls, as pictured.",
-    "description": [
-      "Packing tape rolls, as pictured."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-fz6-packing-tape-printed-1.jpg",
-          "alt": "Packing Tape – Printed",
-          "width": 510,
-          "height": 259
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-FZ6"
-      },
-      {
-        "label": "Packing",
-        "value": "72 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-y1-sealing-tape-yellow",
-    "name": "Sealing Tape – Yellow",
-    "category": "packing-supplies",
-    "code": "MQ-Y1",
-    "codes": [
-      "MQ-Y1"
-    ],
-    "shortDescription": "Wide yellow-tinted sealing tape.",
-    "description": [
-      "Wide yellow-tinted sealing tape."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-y1-sealing-tape-yellow-1.jpg",
-          "alt": "Sealing Tape – Yellow",
-          "width": 510,
-          "height": 383
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-Y1"
-      },
-      {
-        "label": "Packing",
-        "value": "20 pcs per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-y2-plastic-stretch-wrap",
-    "name": "Plastic Stretch Wrap",
-    "category": "packing-supplies",
-    "code": "MQ-Y2",
-    "codes": [
-      "MQ-Y2"
-    ],
-    "shortDescription": "Clear plastic stretch wrap roll.",
-    "description": [
-      "Clear plastic stretch wrap roll."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-y2-plastic-stretch-wrap-1.jpg",
-          "alt": "Plastic Stretch Wrap",
-          "width": 510,
-          "height": 231
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-Y2"
+        "label": "Original name",
+        "value": "Acoustic panel"
       },
       {
         "label": "Packing",
@@ -9342,37 +5586,39 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-y4-packing-strap",
-    "name": "Packing Strap",
-    "category": "packing-supplies",
-    "code": "MQ-Y4",
+    "slug": "mq-kx2-acoustic-panel",
+    "name": "Acoustic panel",
+    "category": "acoustic-panels",
+    "code": "MQ-KX2",
     "codes": [
-      "MQ-Y4"
+      "MQ-KX2"
     ],
-    "shortDescription": "Plastic packing strap roll.",
-    "description": [
-      "Plastic packing strap roll."
-    ],
+    "shortDescription": "Acoustic panel — item MQ-KX2.",
+    "description": [],
     "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-y4-packing-strap-1.jpg",
-          "alt": "Packing Strap",
-          "width": 499,
-          "height": 498
+          "src": "/images/products/mq-kx2-acoustic-panel-1.jpg",
+          "alt": "MQ-KX2 Acoustic panel — product photo",
+          "width": 510,
+          "height": 496
         }
       }
     ],
     "specifications": [
       {
         "label": "Item code",
-        "value": "MQ-Y4"
+        "value": "MQ-KX2"
+      },
+      {
+        "label": "Original name",
+        "value": "Acoustic panel"
       },
       {
         "label": "Packing",
-        "value": "1 roll per carton"
+        "value": "4 pcs per carton"
       }
     ],
     "sources": [
@@ -9380,104 +5626,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-y5-strapping-buckles",
-    "name": "Strapping Buckles",
-    "category": "packing-supplies",
-    "code": "MQ-Y5",
-    "codes": [
-      "MQ-Y5"
-    ],
-    "shortDescription": "Metal buckles for packing strap.",
-    "description": [
-      "Metal buckles for packing strap."
-    ],
-    "highlights": [],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-y5-strapping-buckles-1.jpg",
-          "alt": "Metal strapping buckles",
-          "width": 465,
-          "height": 510
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-Y5"
-      },
-      {
-        "label": "Packing",
-        "value": "15 kg of buckles per carton"
-      }
-    ],
-    "sources": [
-      "Container 2 packing summary"
-    ]
-  },
-  {
-    "slug": "mq-tf-1-panel-display-stand",
-    "name": "Panel Display Stand",
-    "category": "display-stands",
-    "code": "MQ-TF-1",
-    "codes": [
-      "MQ-TF-1"
-    ],
-    "shortDescription": "Metal display stand for presenting wall panels in showrooms.",
-    "description": [
-      "Metal display stand for presenting wall panels in showrooms."
-    ],
-    "highlights": [
-      "Showroom display"
-    ],
-    "gallery": [
-      {
-        "label": "Product photo",
-        "image": {
-          "src": "/images/products/mq-tf-1-panel-display-stand-1.jpg",
-          "alt": "Panel display stand drawing",
-          "width": 365,
-          "height": 375
-        }
-      }
-    ],
-    "specifications": [
-      {
-        "label": "Item code",
-        "value": "MQ-TF-1"
-      },
-      {
-        "label": "Packing",
-        "value": "1 pc per carton"
-      }
-    ],
-    "sources": [
-      "9-30 loading list"
-    ]
-  },
-  {
-    "slug": "mq-tf-2-panel-display-stand",
-    "name": "Panel Display Stand – Large",
+    "slug": "mq-tf-2-display-stand",
+    "name": "Display stand",
     "category": "display-stands",
     "code": "MQ-TF-2",
     "codes": [
       "MQ-TF-2"
     ],
-    "shortDescription": "Large metal display stand for presenting wall panels.",
-    "description": [
-      "Large metal display stand for presenting wall panels."
-    ],
-    "highlights": [
-      "Showroom display"
-    ],
+    "shortDescription": "Display stand — item MQ-TF-2.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-tf-2-panel-display-stand-1.jpg",
-          "alt": "Large panel display stand drawing",
+          "src": "/images/products/mq-tf-2-display-stand-1.jpg",
+          "alt": "MQ-TF-2 Display stand — product photo",
           "width": 332,
           "height": 510
         }
@@ -9489,12 +5653,16 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-TF-2"
       },
       {
-        "label": "Shipping size",
-        "value": "327 × 103 × 170 cm (packed)"
+        "label": "Original name",
+        "value": "Display stand"
       },
       {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "327 × 103 × 170 cm"
       }
     ],
     "sources": [
@@ -9503,25 +5671,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-ipg51-vertical-display-rack",
-    "name": "Vertical Tool Display Rack",
+    "name": "Vertical display rack",
     "category": "display-stands",
     "code": "MQ-IPG51",
     "codes": [
       "MQ-IPG51"
     ],
-    "shortDescription": "Free-standing vertical display rack for tools, as pictured.",
-    "description": [
-      "Free-standing vertical display rack for tools, as pictured."
-    ],
-    "highlights": [
-      "Free-standing"
-    ],
+    "shortDescription": "Vertical display rack — item MQ-IPG51.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-ipg51-vertical-display-rack-1.jpg",
-          "alt": "Vertical branded tool display rack",
+          "alt": "MQ-IPG51 Vertical display rack — product photo",
           "width": 340,
           "height": 510
         }
@@ -9533,8 +5697,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-IPG51"
       },
       {
+        "label": "Original name",
+        "value": "Vertical display rack"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -9542,27 +5710,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc5-aluminum-a-frame-ladder",
-    "name": "Aluminium A-Frame Ladder",
+    "slug": "mq-xc5-1-a-frame-ladder",
+    "name": "A-frame ladder",
     "category": "ladders-carts",
     "code": "MQ-XC5-1",
     "codes": [
-      "MQ-XC5-1",
-      "MQ-XC5-2"
+      "MQ-XC5-1"
     ],
-    "shortDescription": "Folding aluminium A-frame ladder, offered in two versions.",
-    "description": [
-      "Folding aluminium A-frame ladder, offered in two versions."
-    ],
-    "highlights": [
-      "Folding A-frame"
-    ],
+    "shortDescription": "A-frame ladder — item MQ-XC5-1.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc5-aluminum-a-frame-ladder-1.jpg",
-          "alt": "Aluminium A-frame ladder",
+          "src": "/images/products/mq-xc5-1-a-frame-ladder-1.jpg",
+          "alt": "MQ-XC5-1 A-frame ladder — product photo",
           "width": 124,
           "height": 227
         }
@@ -9570,8 +5733,12 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-XC5-1, MQ-XC5-2"
+        "label": "Item code",
+        "value": "MQ-XC5-1"
+      },
+      {
+        "label": "Original name",
+        "value": "A-frame ladder"
       },
       {
         "label": "Packing",
@@ -9580,39 +5747,65 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "sources": [
       "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xc5-2-a-frame-ladder",
+    "name": "A-frame ladder",
+    "category": "ladders-carts",
+    "code": "MQ-XC5-2",
+    "codes": [
+      "MQ-XC5-2"
     ],
-    "variants": [
+    "shortDescription": "A-frame ladder — item MQ-XC5-2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
       {
-        "code": "MQ-XC5-1",
-        "label": "A-frame ladder (carton 18 kg)"
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xc5-2-a-frame-ladder-1.jpg",
+          "alt": "MQ-XC5-2 A-frame ladder — product photo",
+          "width": 124,
+          "height": 227
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XC5-2"
       },
       {
-        "code": "MQ-XC5-2",
-        "label": "A-frame ladder (carton 15 kg)"
+        "label": "Original name",
+        "value": "A-frame ladder"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
       }
+    ],
+    "sources": [
+      "Container 2 packing summary"
     ]
   },
   {
     "slug": "mq-xc6-telescoping-ladder",
-    "name": "Telescoping Ladder",
+    "name": "Telescoping ladder",
     "category": "ladders-carts",
     "code": "MQ-XC6",
     "codes": [
       "MQ-XC6"
     ],
-    "shortDescription": "Aluminium telescoping multi-position ladder.",
-    "description": [
-      "Aluminium telescoping multi-position ladder."
-    ],
-    "highlights": [
-      "Telescoping"
-    ],
+    "shortDescription": "Telescoping ladder — item MQ-XC6.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-xc6-telescoping-ladder-1.jpg",
-          "alt": "Aluminium telescoping ladder",
+          "alt": "MQ-XC6 Telescoping ladder — product photo",
           "width": 114,
           "height": 195
         }
@@ -9624,8 +5817,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XC6"
       },
       {
+        "label": "Original name",
+        "value": "Telescoping ladder"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -9634,25 +5831,21 @@ export const importedProducts: ImportedProduct[] = [
   },
   {
     "slug": "mq-xc7-red-step-ladder",
-    "name": "Red Step Ladder",
+    "name": "Red step ladder",
     "category": "ladders-carts",
     "code": "MQ-XC7",
     "codes": [
       "MQ-XC7"
     ],
-    "shortDescription": "Step ladder with red frame, as pictured.",
-    "description": [
-      "Step ladder with red frame, as pictured."
-    ],
-    "highlights": [
-      "Red frame"
-    ],
+    "shortDescription": "Red step ladder — item MQ-XC7.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-xc7-red-step-ladder-1.jpg",
-          "alt": "Red step ladder",
+          "alt": "MQ-XC7 Red step ladder — product photo",
           "width": 92,
           "height": 225
         }
@@ -9664,8 +5857,12 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XC7"
       },
       {
+        "label": "Original name",
+        "value": "Red step ladder"
+      },
+      {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
@@ -9673,27 +5870,22 @@ export const importedProducts: ImportedProduct[] = [
     ]
   },
   {
-    "slug": "mq-xc8-aluminum-step-ladder",
-    "name": "Aluminium Step Ladder",
+    "slug": "mq-xc8-1-aluminum-step-ladder",
+    "name": "Aluminum step ladder",
     "category": "ladders-carts",
     "code": "MQ-XC8-1",
     "codes": [
-      "MQ-XC8-1",
-      "MQ-XC8-2"
+      "MQ-XC8-1"
     ],
-    "shortDescription": "Aluminium household step ladder with wide treads, offered in two versions.",
-    "description": [
-      "Aluminium household step ladder with wide treads, offered in two versions."
-    ],
-    "highlights": [
-      "Wide treads"
-    ],
+    "shortDescription": "Aluminum step ladder — item MQ-XC8-1.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
-          "src": "/images/products/mq-xc8-aluminum-step-ladder-1.jpg",
-          "alt": "Aluminium step ladder",
+          "src": "/images/products/mq-xc8-1-aluminum-step-ladder-1.jpg",
+          "alt": "MQ-XC8-1 Aluminum step ladder — product photo",
           "width": 123,
           "height": 234
         }
@@ -9701,49 +5893,79 @@ export const importedProducts: ImportedProduct[] = [
     ],
     "specifications": [
       {
-        "label": "Item codes",
-        "value": "MQ-XC8-1, MQ-XC8-2"
+        "label": "Item code",
+        "value": "MQ-XC8-1"
+      },
+      {
+        "label": "Original name",
+        "value": "Aluminum step ladder"
       },
       {
         "label": "Packing",
-        "value": "1 pc per carton"
+        "value": "1 pcs per carton"
       }
     ],
     "sources": [
       "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xc8-2-aluminum-step-ladder",
+    "name": "Aluminum step ladder",
+    "category": "ladders-carts",
+    "code": "MQ-XC8-2",
+    "codes": [
+      "MQ-XC8-2"
     ],
-    "variants": [
+    "shortDescription": "Aluminum step ladder — item MQ-XC8-2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
       {
-        "code": "MQ-XC8-1",
-        "label": "Step ladder (carton 5.4 kg)"
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xc8-2-aluminum-step-ladder-1.jpg",
+          "alt": "MQ-XC8-2 Aluminum step ladder — product photo",
+          "width": 123,
+          "height": 234
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XC8-2"
       },
       {
-        "code": "MQ-XC8-2",
-        "label": "Step ladder (carton 7 kg)"
+        "label": "Original name",
+        "value": "Aluminum step ladder"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
       }
+    ],
+    "sources": [
+      "Container 2 packing summary"
     ]
   },
   {
     "slug": "mq-xc9-pull-cart",
-    "name": "Folding Pull Cart",
+    "name": "Pull cart",
     "category": "ladders-carts",
     "code": "MQ-XC9",
     "codes": [
       "MQ-XC9"
     ],
-    "shortDescription": "Folding aluminium hand cart.",
-    "description": [
-      "Folding aluminium hand cart."
-    ],
-    "highlights": [
-      "Folding"
-    ],
+    "shortDescription": "Pull cart — item MQ-XC9.",
+    "description": [],
+    "highlights": [],
     "gallery": [
       {
         "label": "Product photo",
         "image": {
           "src": "/images/products/mq-xc9-pull-cart-1.jpg",
-          "alt": "Folding pull cart",
+          "alt": "MQ-XC9 Pull cart — product photo",
           "width": 347,
           "height": 510
         }
@@ -9755,8 +5977,4632 @@ export const importedProducts: ImportedProduct[] = [
         "value": "MQ-XC9"
       },
       {
+        "label": "Original name",
+        "value": "Pull cart"
+      },
+      {
         "label": "Packing",
         "value": "2 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-fz1-packing-tape",
+    "name": "Packing tape",
+    "category": "packing-supplies",
+    "code": "MQ-FZ1",
+    "codes": [
+      "MQ-FZ1"
+    ],
+    "shortDescription": "Packing tape — item MQ-FZ1.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-fz1-packing-tape-1.jpg",
+          "alt": "MQ-FZ1 Packing tape — product photo",
+          "width": 510,
+          "height": 412
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-FZ1"
+      },
+      {
+        "label": "Original name",
+        "value": "Packing tape"
+      },
+      {
+        "label": "Packing",
+        "value": "72 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "41 × 41 × 30 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-fz2-goldenpower-packing-tape",
+    "name": "GoldenPower packing tape",
+    "category": "packing-supplies",
+    "code": "MQ-FZ2",
+    "codes": [
+      "MQ-FZ2"
+    ],
+    "shortDescription": "GoldenPower packing tape — item MQ-FZ2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-fz2-goldenpower-packing-tape-1.jpg",
+          "alt": "MQ-FZ2 GoldenPower packing tape — product photo",
+          "width": 510,
+          "height": 406
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-FZ2"
+      },
+      {
+        "label": "Original name",
+        "value": "GoldenPower packing tape"
+      },
+      {
+        "label": "Packing",
+        "value": "72 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "44 × 34 × 29 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-fz3-electrical-tape",
+    "name": "Electrical tape",
+    "category": "packing-supplies",
+    "code": "MQ-FZ3",
+    "codes": [
+      "MQ-FZ3"
+    ],
+    "shortDescription": "Electrical tape — item MQ-FZ3.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-fz3-electrical-tape-1.jpg",
+          "alt": "MQ-FZ3 Electrical tape — product photo",
+          "width": 510,
+          "height": 187
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-FZ3"
+      },
+      {
+        "label": "Original name",
+        "value": "Electrical tape"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "37 × 29 × 18 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-fz4-colored-electrical-tape",
+    "name": "Colored electrical tape",
+    "category": "packing-supplies",
+    "code": "MQ-FZ4",
+    "codes": [
+      "MQ-FZ4"
+    ],
+    "shortDescription": "Colored electrical tape — item MQ-FZ4.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-fz4-colored-electrical-tape-1.jpg",
+          "alt": "MQ-FZ4 Colored electrical tape — product photo",
+          "width": 510,
+          "height": 175
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-FZ4"
+      },
+      {
+        "label": "Original name",
+        "value": "Colored electrical tape"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "37 × 29 × 18 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-fz5-duct-tape",
+    "name": "Duct tape",
+    "category": "packing-supplies",
+    "code": "MQ-FZ5",
+    "codes": [
+      "MQ-FZ5"
+    ],
+    "shortDescription": "Duct tape — item MQ-FZ5.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-fz5-duct-tape-1.jpg",
+          "alt": "MQ-FZ5 Duct tape — product photo",
+          "width": 460,
+          "height": 452
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-FZ5"
+      },
+      {
+        "label": "Original name",
+        "value": "Duct tape"
+      },
+      {
+        "label": "Packing",
+        "value": "72 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "50 × 38 × 29 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-fz6-packing-tape",
+    "name": "Packing tape",
+    "category": "packing-supplies",
+    "code": "MQ-FZ6",
+    "codes": [
+      "MQ-FZ6"
+    ],
+    "shortDescription": "Packing tape — item MQ-FZ6.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-fz6-packing-tape-1.jpg",
+          "alt": "MQ-FZ6 Packing tape — product photo",
+          "width": 510,
+          "height": 259
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-FZ6"
+      },
+      {
+        "label": "Original name",
+        "value": "Packing tape"
+      },
+      {
+        "label": "Packing",
+        "value": "72 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "42 × 32 × 29 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-y1-tape",
+    "name": "Tape",
+    "category": "packing-supplies",
+    "code": "MQ-Y1",
+    "codes": [
+      "MQ-Y1"
+    ],
+    "shortDescription": "Tape — item MQ-Y1.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-y1-tape-1.jpg",
+          "alt": "MQ-Y1 Tape — product photo",
+          "width": 510,
+          "height": 383
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-Y1"
+      },
+      {
+        "label": "Original name",
+        "value": "Tape"
+      },
+      {
+        "label": "Packing",
+        "value": "20 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "29 × 29 × 26 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-y2-plastic-stretch-wrap",
+    "name": "Plastic stretch wrap",
+    "category": "packing-supplies",
+    "code": "MQ-Y2",
+    "codes": [
+      "MQ-Y2"
+    ],
+    "shortDescription": "Plastic stretch wrap — item MQ-Y2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-y2-plastic-stretch-wrap-1.jpg",
+          "alt": "MQ-Y2 Plastic stretch wrap — product photo",
+          "width": 510,
+          "height": 231
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-Y2"
+      },
+      {
+        "label": "Original name",
+        "value": "Plastic stretch wrap"
+      },
+      {
+        "label": "Packing",
+        "value": "4 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "25 × 25 × 53 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-y4-packing-strap",
+    "name": "Packing strap",
+    "category": "packing-supplies",
+    "code": "MQ-Y4",
+    "codes": [
+      "MQ-Y4"
+    ],
+    "shortDescription": "Packing strap — item MQ-Y4.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-y4-packing-strap-1.jpg",
+          "alt": "MQ-Y4 Packing strap — product photo",
+          "width": 499,
+          "height": 498
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-Y4"
+      },
+      {
+        "label": "Original name",
+        "value": "Packing strap"
+      },
+      {
+        "label": "Packing",
+        "value": "1 roll per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "34 × 34 × 18 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-y5-strapping-buckles",
+    "name": "Strapping buckles",
+    "category": "packing-supplies",
+    "code": "MQ-Y5",
+    "codes": [
+      "MQ-Y5"
+    ],
+    "shortDescription": "Strapping buckles — item MQ-Y5.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-y5-strapping-buckles-1.jpg",
+          "alt": "MQ-Y5 Strapping buckles — product photo",
+          "width": 465,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-Y5"
+      },
+      {
+        "label": "Original name",
+        "value": "Strapping buckles"
+      },
+      {
+        "label": "Packing",
+        "value": "15 kg of contents per carton (as listed)"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "45 × 30 × 20 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg1-silicone-sealant",
+    "name": "Silicone sealant",
+    "category": "adhesives-sealants",
+    "code": "MQ-IPG1",
+    "codes": [
+      "MQ-IPG1"
+    ],
+    "shortDescription": "Silicone sealant — item MQ-IPG1.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg1-silicone-sealant-1.jpg",
+          "alt": "MQ-IPG1 Silicone sealant — product photo",
+          "width": 196,
+          "height": 199
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG1"
+      },
+      {
+        "label": "Original name",
+        "value": "Silicone sealant"
+      },
+      {
+        "label": "Packing",
+        "value": "24 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-ipg2-silicone-sealant",
+    "name": "Silicone sealant",
+    "category": "adhesives-sealants",
+    "code": "MQ-IPG2",
+    "codes": [
+      "MQ-IPG2"
+    ],
+    "shortDescription": "Silicone sealant — item MQ-IPG2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-ipg2-silicone-sealant-1.jpg",
+          "alt": "MQ-IPG2 Silicone sealant — product photo",
+          "width": 197,
+          "height": 199
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-IPG2"
+      },
+      {
+        "label": "Original name",
+        "value": "Silicone sealant"
+      },
+      {
+        "label": "Packing",
+        "value": "24 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-sx1-705-cp-glue",
+    "name": "705 CP glue",
+    "category": "adhesives-sealants",
+    "code": "MQ-SX1",
+    "codes": [
+      "MQ-SX1"
+    ],
+    "shortDescription": "705 CP glue — item MQ-SX1.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-sx1-705-cp-glue-1.jpg",
+          "alt": "MQ-SX1 705 CP glue — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-SX1"
+      },
+      {
+        "label": "Original name",
+        "value": "705 CP glue"
+      },
+      {
+        "label": "Packing",
+        "value": "50 sets per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "44 × 40 × 22 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-sx2-705-glue",
+    "name": "705 glue",
+    "category": "adhesives-sealants",
+    "code": "MQ-SX2",
+    "codes": [
+      "MQ-SX2"
+    ],
+    "shortDescription": "705 glue — item MQ-SX2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-sx2-705-glue-1.jpg",
+          "alt": "MQ-SX2 705 glue — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-SX2"
+      },
+      {
+        "label": "Original name",
+        "value": "705 glue"
+      },
+      {
+        "label": "Packing",
+        "value": "100 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "62 × 20 × 32 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-1-half-arch-led-mirror",
+    "name": "Half-arch LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-1",
+    "codes": [
+      "MQ-1"
+    ],
+    "shortDescription": "Half-arch LED mirror — item MQ-1.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-1-half-arch-led-mirror-1.jpg",
+          "alt": "MQ-1 Half-arch LED mirror — product photo",
+          "width": 510,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-1"
+      },
+      {
+        "label": "Original name",
+        "value": "Half-arch LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-2-organic-led-mirror",
+    "name": "Organic LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-2",
+    "codes": [
+      "MQ-2"
+    ],
+    "shortDescription": "Organic LED mirror — item MQ-2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-2-organic-led-mirror-1.jpg",
+          "alt": "MQ-2 Organic LED mirror — product photo",
+          "width": 510,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-2"
+      },
+      {
+        "label": "Original name",
+        "value": "Organic LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-3-frameless-led-mirror",
+    "name": "Frameless LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-3",
+    "codes": [
+      "MQ-3"
+    ],
+    "shortDescription": "Frameless LED mirror — item MQ-3.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-3-frameless-led-mirror-1.jpg",
+          "alt": "MQ-3 Frameless LED mirror — product photo",
+          "width": 510,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-3"
+      },
+      {
+        "label": "Original name",
+        "value": "Frameless LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-5-gold-frame-mirror",
+    "name": "Gold-frame mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-5",
+    "codes": [
+      "MQ-5"
+    ],
+    "shortDescription": "Gold-frame mirror — item MQ-5.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-5-gold-frame-mirror-1.jpg",
+          "alt": "MQ-5 Gold-frame mirror — product photo",
+          "width": 451,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-5"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold-frame mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-7-gold-led-mirror",
+    "name": "Gold LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-7",
+    "codes": [
+      "MQ-7"
+    ],
+    "shortDescription": "Gold LED mirror — item MQ-7.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-7-gold-led-mirror-1.jpg",
+          "alt": "MQ-7 Gold LED mirror — product photo",
+          "width": 366,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-7"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-9-gold-led-mirror",
+    "name": "Gold LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-9",
+    "codes": [
+      "MQ-9"
+    ],
+    "shortDescription": "Gold LED mirror — item MQ-9.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-9-gold-led-mirror-1.jpg",
+          "alt": "MQ-9 Gold LED mirror — product photo",
+          "width": 427,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-9"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ],
+    "isNewArrival": true
+  },
+  {
+    "slug": "mq-10-walnut-led-mirror",
+    "name": "Walnut LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-10",
+    "codes": [
+      "MQ-10"
+    ],
+    "shortDescription": "Walnut LED mirror — item MQ-10.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-10-walnut-led-mirror-1.jpg",
+          "alt": "MQ-10 Walnut LED mirror — product photo",
+          "width": 498,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-10"
+      },
+      {
+        "label": "Original name",
+        "value": "Walnut LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-11-led-mirror",
+    "name": "LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-11",
+    "codes": [
+      "MQ-11"
+    ],
+    "shortDescription": "LED mirror — item MQ-11.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-11-led-mirror-1.jpg",
+          "alt": "MQ-11 LED mirror — product photo",
+          "width": 272,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-11"
+      },
+      {
+        "label": "Original name",
+        "value": "LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-12-gold-led-mirror",
+    "name": "Gold LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-12",
+    "codes": [
+      "MQ-12"
+    ],
+    "shortDescription": "Gold LED mirror — item MQ-12.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-12-gold-led-mirror-1.jpg",
+          "alt": "MQ-12 Gold LED mirror — product photo",
+          "width": 406,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-12"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-14-coffee-color-wave-mirror",
+    "name": "Coffee-color wave mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-14",
+    "codes": [
+      "MQ-14"
+    ],
+    "shortDescription": "Coffee-color wave mirror — item MQ-14.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-14-coffee-color-wave-mirror-1.jpg",
+          "alt": "MQ-14 Coffee-color wave mirror — product photo",
+          "width": 304,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-14"
+      },
+      {
+        "label": "Original name",
+        "value": "Coffee-color wave mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-16-gold-led-mirror",
+    "name": "Gold LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-16",
+    "codes": [
+      "MQ-16"
+    ],
+    "shortDescription": "Gold LED mirror — item MQ-16.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-16-gold-led-mirror-1.jpg",
+          "alt": "MQ-16 Gold LED mirror — product photo",
+          "width": 406,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-16"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-17-horizontal-led-mirror",
+    "name": "Horizontal LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-17",
+    "codes": [
+      "MQ-17"
+    ],
+    "shortDescription": "Horizontal LED mirror — item MQ-17.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-17-horizontal-led-mirror-1.jpg",
+          "alt": "MQ-17 Horizontal LED mirror — product photo",
+          "width": 510,
+          "height": 375
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-17"
+      },
+      {
+        "label": "Original name",
+        "value": "Horizontal LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-18-frameless-led-mirror",
+    "name": "Frameless LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-18",
+    "codes": [
+      "MQ-18"
+    ],
+    "shortDescription": "Frameless LED mirror — item MQ-18.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-18-frameless-led-mirror-1.jpg",
+          "alt": "MQ-18 Frameless LED mirror — product photo",
+          "width": 372,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-18"
+      },
+      {
+        "label": "Original name",
+        "value": "Frameless LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-19-hello-kitty-led-mirror",
+    "name": "Hello Kitty LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-19",
+    "codes": [
+      "MQ-19"
+    ],
+    "shortDescription": "Hello Kitty LED mirror — item MQ-19.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-19-hello-kitty-led-mirror-1.jpg",
+          "alt": "MQ-19 Hello Kitty LED mirror — product photo",
+          "width": 468,
+          "height": 453
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-19"
+      },
+      {
+        "label": "Original name",
+        "value": "Hello Kitty LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-20-ivory-wave-mirror",
+    "name": "Ivory wave mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-20",
+    "codes": [
+      "MQ-20"
+    ],
+    "shortDescription": "Ivory wave mirror — item MQ-20.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-20-ivory-wave-mirror-1.jpg",
+          "alt": "MQ-20 Ivory wave mirror — product photo",
+          "width": 429,
+          "height": 453
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-20"
+      },
+      {
+        "label": "Original name",
+        "value": "Ivory wave mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-21-gold-led-mirror",
+    "name": "Gold LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-21",
+    "codes": [
+      "MQ-21"
+    ],
+    "shortDescription": "Gold LED mirror — item MQ-21.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-21-gold-led-mirror-1.jpg",
+          "alt": "MQ-21 Gold LED mirror — product photo",
+          "width": 510,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-21"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-22-heart-led-mirror",
+    "name": "Heart LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-22",
+    "codes": [
+      "MQ-22"
+    ],
+    "shortDescription": "Heart LED mirror — item MQ-22.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-22-heart-led-mirror-1.jpg",
+          "alt": "MQ-22 Heart LED mirror — product photo",
+          "width": 496,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-22"
+      },
+      {
+        "label": "Original name",
+        "value": "Heart LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-23-acrylic-led-mirror",
+    "name": "Acrylic LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-23",
+    "codes": [
+      "MQ-23"
+    ],
+    "shortDescription": "Acrylic LED mirror — item MQ-23.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-23-acrylic-led-mirror-1.jpg",
+          "alt": "MQ-23 Acrylic LED mirror — product photo",
+          "width": 510,
+          "height": 489
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-23"
+      },
+      {
+        "label": "Original name",
+        "value": "Acrylic LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-24-flower-led-mirror",
+    "name": "Flower LED mirror",
+    "category": "led-mirrors",
+    "code": "MQ-24",
+    "codes": [
+      "MQ-24"
+    ],
+    "shortDescription": "Flower LED mirror — item MQ-24.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-24-flower-led-mirror-1.jpg",
+          "alt": "MQ-24 Flower LED mirror — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-24"
+      },
+      {
+        "label": "Original name",
+        "value": "Flower LED mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-25-wood-frame-mirror",
+    "name": "Wood-frame mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-25",
+    "codes": [
+      "MQ-25"
+    ],
+    "shortDescription": "Wood-frame mirror — item MQ-25.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-25-wood-frame-mirror-1.jpg",
+          "alt": "MQ-25 Wood-frame mirror — product photo",
+          "width": 311,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-25"
+      },
+      {
+        "label": "Original name",
+        "value": "Wood-frame mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-26-walnut-swivel-mirror",
+    "name": "Walnut swivel mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-26",
+    "codes": [
+      "MQ-26"
+    ],
+    "shortDescription": "Walnut swivel mirror — item MQ-26.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-26-walnut-swivel-mirror-1.jpg",
+          "alt": "MQ-26 Walnut swivel mirror — product photo",
+          "width": 232,
+          "height": 241
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-26"
+      },
+      {
+        "label": "Original name",
+        "value": "Walnut swivel mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-27-round-edge-mirror",
+    "name": "Round edge mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-27",
+    "codes": [
+      "MQ-27"
+    ],
+    "shortDescription": "Round edge mirror — item MQ-27.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-27-round-edge-mirror-1.jpg",
+          "alt": "MQ-27 Round edge mirror — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-27"
+      },
+      {
+        "label": "Original name",
+        "value": "Round edge mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "10 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-28-heart-edge-mirror",
+    "name": "Heart edge mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-28",
+    "codes": [
+      "MQ-28"
+    ],
+    "shortDescription": "Heart edge mirror — item MQ-28.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-28-heart-edge-mirror-1.jpg",
+          "alt": "MQ-28 Heart edge mirror — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-28"
+      },
+      {
+        "label": "Original name",
+        "value": "Heart edge mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "12 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-29-apple-edge-mirror",
+    "name": "Apple edge mirror",
+    "category": "decorative-mirrors",
+    "code": "MQ-29",
+    "codes": [
+      "MQ-29"
+    ],
+    "shortDescription": "Apple edge mirror — item MQ-29.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-29-apple-edge-mirror-1.jpg",
+          "alt": "MQ-29 Apple edge mirror — product photo",
+          "width": 510,
+          "height": 492
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-29"
+      },
+      {
+        "label": "Original name",
+        "value": "Apple edge mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "12 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-37-acrylic-table-mirror",
+    "name": "Acrylic table mirror",
+    "category": "led-mirrors",
+    "code": "MQ-37",
+    "codes": [
+      "MQ-37"
+    ],
+    "shortDescription": "Acrylic table mirror — item MQ-37.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-37-acrylic-table-mirror-1.jpg",
+          "alt": "MQ-37 Acrylic table mirror — product photo",
+          "width": 510,
+          "height": 496
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-37"
+      },
+      {
+        "label": "Original name",
+        "value": "Acrylic table mirror"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-33-gold-pvc-frames",
+    "name": "Gold PVC frames",
+    "category": "framed-art",
+    "code": "MQ-33",
+    "codes": [
+      "MQ-33"
+    ],
+    "shortDescription": "Gold PVC frames — item MQ-33.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-33-gold-pvc-frames-1.jpg",
+          "alt": "MQ-33 Gold PVC frames — product photo",
+          "width": 510,
+          "height": 184
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-33"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold PVC frames"
+      },
+      {
+        "label": "Packing",
+        "value": "10 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "45 × 41.5 × 41.5 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-34-gold-aluminum-frames-with-clock",
+    "name": "Gold aluminum frames with clock",
+    "category": "framed-art",
+    "code": "MQ-34",
+    "codes": [
+      "MQ-34"
+    ],
+    "shortDescription": "Gold aluminum frames with clock — item MQ-34.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-34-gold-aluminum-frames-with-clock-1.jpg",
+          "alt": "MQ-34 Gold aluminum frames with clock — product photo",
+          "width": 510,
+          "height": 260
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-34"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold aluminum frames with clock"
+      },
+      {
+        "label": "Packing",
+        "value": "8 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "122 × 40 × 64 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-35-gold-aluminum-frames",
+    "name": "Gold aluminum frames",
+    "category": "framed-art",
+    "code": "MQ-35",
+    "codes": [
+      "MQ-35"
+    ],
+    "shortDescription": "Gold aluminum frames — item MQ-35.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-35-gold-aluminum-frames-1.jpg",
+          "alt": "MQ-35 Gold aluminum frames — product photo",
+          "width": 391,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-35"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold aluminum frames"
+      },
+      {
+        "label": "Packing",
+        "value": "6 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "124 × 33 × 84 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-36-gold-aluminum-led-frames",
+    "name": "Gold aluminum LED frames",
+    "category": "framed-art",
+    "code": "MQ-36",
+    "codes": [
+      "MQ-36"
+    ],
+    "shortDescription": "Gold aluminum LED frames — item MQ-36.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-36-gold-aluminum-led-frames-1.jpg",
+          "alt": "MQ-36 Gold aluminum LED frames — product photo",
+          "width": 435,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-36"
+      },
+      {
+        "label": "Original name",
+        "value": "Gold aluminum LED frames"
+      },
+      {
+        "label": "Packing",
+        "value": "10 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "95 × 50 × 64 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jwt3993-artificial-plant",
+    "name": "Artificial plant",
+    "category": "artificial-trees",
+    "code": "MQ3-JWT3993",
+    "codes": [
+      "MQ3-JWT3993"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT3993.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt3993-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT3993 Artificial plant — product photo",
+          "width": 340,
+          "height": 510
+        }
+      },
+      {
+        "label": "Photo 2",
+        "image": {
+          "src": "/images/products/mq3-jwt3993-artificial-plant-2.jpg",
+          "alt": "MQ3-JWT3993 Artificial plant — pot detail",
+          "width": 483,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT3993"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "203 × 23 × 23 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jws2282-artificial-plant",
+    "name": "Artificial plant",
+    "category": "artificial-trees",
+    "code": "MQ3-JWS2282",
+    "codes": [
+      "MQ3-JWS2282"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWS2282.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jws2282-artificial-plant-1.jpg",
+          "alt": "MQ3-JWS2282 Artificial plant — product photo",
+          "width": 371,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWS2282"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "255 × 25 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jws4222-artificial-plant",
+    "name": "Artificial plant",
+    "category": "potted-plants",
+    "code": "MQ3-JWS4222",
+    "codes": [
+      "MQ3-JWS4222"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWS4222.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jws4222-artificial-plant-1.jpg",
+          "alt": "MQ3-JWS4222 Artificial plant — product photo",
+          "width": 340,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWS4222"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "255 × 25 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jwt3700-artificial-plant",
+    "name": "Artificial plant",
+    "category": "artificial-trees",
+    "code": "MQ3-JWT3700",
+    "codes": [
+      "MQ3-JWT3700"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT3700.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt3700-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT3700 Artificial plant — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT3700"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "130 × 45 × 33 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jwt4138-artificial-plant",
+    "name": "Artificial plant",
+    "category": "artificial-trees",
+    "code": "MQ3-JWT4138",
+    "codes": [
+      "MQ3-JWT4138"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT4138.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt4138-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT4138 Artificial plant — product photo",
+          "width": 340,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT4138"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "120 × 38 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jws4076-artificial-plant",
+    "name": "Artificial plant",
+    "category": "potted-plants",
+    "code": "MQ3-JWS4076",
+    "codes": [
+      "MQ3-JWS4076"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWS4076.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jws4076-artificial-plant-1.jpg",
+          "alt": "MQ3-JWS4076 Artificial plant — product photo",
+          "width": 358,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWS4076"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "4 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "170 × 45 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jwt3844-artificial-plant",
+    "name": "Artificial plant",
+    "category": "artificial-trees",
+    "code": "MQ3-JWT3844",
+    "codes": [
+      "MQ3-JWT3844"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT3844.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt3844-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT3844 Artificial plant — product photo",
+          "width": 510,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT3844"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "120 × 38 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ],
+    "isNewArrival": true
+  },
+  {
+    "slug": "mq3-jwt4196-artificial-plant",
+    "name": "Artificial plant",
+    "category": "potted-plants",
+    "code": "MQ3-JWT4196",
+    "codes": [
+      "MQ3-JWT4196"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT4196.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt4196-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT4196 Artificial plant — product photo",
+          "width": 340,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT4196"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "4 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "150 × 45 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jwt3868-artificial-plant",
+    "name": "Artificial plant",
+    "category": "potted-plants",
+    "code": "MQ3-JWT3868",
+    "codes": [
+      "MQ3-JWT3868"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT3868.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt3868-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT3868 Artificial plant — product photo",
+          "width": 340,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT3868"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "4 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "170 × 45 × 26 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jwt3813-artificial-plant",
+    "name": "Artificial plant",
+    "category": "potted-plants",
+    "code": "MQ3-JWT3813",
+    "codes": [
+      "MQ3-JWT3813"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT3813.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt3813-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT3813 Artificial plant — product photo",
+          "width": 510,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT3813"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "4 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "52 × 36 × 28 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-jwt3819-artificial-plant",
+    "name": "Artificial plant",
+    "category": "potted-plants",
+    "code": "MQ3-JWT3819",
+    "codes": [
+      "MQ3-JWT3819"
+    ],
+    "shortDescription": "Artificial plant — item MQ3-JWT3819.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-jwt3819-artificial-plant-1.jpg",
+          "alt": "MQ3-JWT3819 Artificial plant — product photo",
+          "width": 510,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-JWT3819"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial plant"
+      },
+      {
+        "label": "Packing",
+        "value": "4 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "76 × 45 × 45 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s1-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S1",
+    "codes": [
+      "MQ-S1"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S1.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s1-artificial-flowers-1.jpg",
+          "alt": "MQ-S1 Artificial flowers — product photo",
+          "width": 510,
+          "height": 287
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S1"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "89 × 79 × 70 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s2-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S2",
+    "codes": [
+      "MQ-S2"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s2-artificial-flowers-1.jpg",
+          "alt": "MQ-S2 Artificial flowers — product photo",
+          "width": 510,
+          "height": 287
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S2"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "60 × 36 × 42 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s3-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S3",
+    "codes": [
+      "MQ-S3"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S3.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s3-artificial-flowers-1.jpg",
+          "alt": "MQ-S3 Artificial flowers — product photo",
+          "width": 510,
+          "height": 287
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S3"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "97 × 58 × 55 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s4-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S4",
+    "codes": [
+      "MQ-S4"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S4.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s4-artificial-flowers-1.jpg",
+          "alt": "MQ-S4 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S4"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "85 × 57 × 46 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s5-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S5",
+    "codes": [
+      "MQ-S5"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S5.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s5-artificial-flowers-1.jpg",
+          "alt": "MQ-S5 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S5"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "90 × 56 × 46 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s6-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S6",
+    "codes": [
+      "MQ-S6"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S6.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s6-artificial-flowers-1.jpg",
+          "alt": "MQ-S6 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S6"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "90 × 54 × 47 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s7-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S7",
+    "codes": [
+      "MQ-S7"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S7.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s7-artificial-flowers-1.jpg",
+          "alt": "MQ-S7 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S7"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "116 × 62 × 65 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s8-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S8",
+    "codes": [
+      "MQ-S8"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S8.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s8-artificial-flowers-1.jpg",
+          "alt": "MQ-S8 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S8"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "88 × 54 × 50 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s9-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S9",
+    "codes": [
+      "MQ-S9"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S9.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s9-artificial-flowers-1.jpg",
+          "alt": "MQ-S9 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S9"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "88 × 64 × 72 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s10-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S10",
+    "codes": [
+      "MQ-S10"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S10.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s10-artificial-flowers-1.jpg",
+          "alt": "MQ-S10 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S10"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "85 × 54 × 50 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s12-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S12",
+    "codes": [
+      "MQ-S12"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S12.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s12-artificial-flowers-1.jpg",
+          "alt": "MQ-S12 Artificial flowers — product photo",
+          "width": 510,
+          "height": 383
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S12"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "300 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "130 × 53 × 43 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s13-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S13",
+    "codes": [
+      "MQ-S13"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S13.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s13-artificial-flowers-1.jpg",
+          "alt": "MQ-S13 Artificial flowers — product photo",
+          "width": 510,
+          "height": 383
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S13"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "300 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "93 × 58 × 60 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s14-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S14",
+    "codes": [
+      "MQ-S14"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S14.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s14-artificial-flowers-1.jpg",
+          "alt": "MQ-S14 Artificial flowers — product photo",
+          "width": 510,
+          "height": 383
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S14"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "300 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "95 × 54 × 60 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s15-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S15",
+    "codes": [
+      "MQ-S15"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S15.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s15-artificial-flowers-1.jpg",
+          "alt": "MQ-S15 Artificial flowers — product photo",
+          "width": 510,
+          "height": 383
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S15"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "300 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "90 × 52 × 46 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s16-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S16",
+    "codes": [
+      "MQ-S16"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S16.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s16-artificial-flowers-1.jpg",
+          "alt": "MQ-S16 Artificial flowers — product photo",
+          "width": 510,
+          "height": 287
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S16"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "85 × 50 × 38 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s17-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S17",
+    "codes": [
+      "MQ-S17"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S17.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s17-artificial-flowers-1.jpg",
+          "alt": "MQ-S17 Artificial flowers — product photo",
+          "width": 510,
+          "height": 383
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S17"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "90 × 50 × 80 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s18-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S18",
+    "codes": [
+      "MQ-S18"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S18.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s18-artificial-flowers-1.jpg",
+          "alt": "MQ-S18 Artificial flowers — product photo",
+          "width": 510,
+          "height": 383
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S18"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "127 × 80 × 45 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s19-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S19",
+    "codes": [
+      "MQ-S19"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S19.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s19-artificial-flowers-1.jpg",
+          "alt": "MQ-S19 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S19"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "90 × 52 × 47 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s20-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S20",
+    "codes": [
+      "MQ-S20"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S20.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s20-artificial-flowers-1.jpg",
+          "alt": "MQ-S20 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S20"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "82 × 76 × 65 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s21-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S21",
+    "codes": [
+      "MQ-S21"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S21.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s21-artificial-flowers-1.jpg",
+          "alt": "MQ-S21 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S21"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "100 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "58 × 57 × 75 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s22-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S22",
+    "codes": [
+      "MQ-S22"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S22.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s22-artificial-flowers-1.jpg",
+          "alt": "MQ-S22 Artificial flowers — product photo",
+          "width": 510,
+          "height": 287
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S22"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "200 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "80 × 70 × 64 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s23-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S23",
+    "codes": [
+      "MQ-S23"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S23.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s23-artificial-flowers-1.jpg",
+          "alt": "MQ-S23 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S23"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "24 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "56 × 60 × 80 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-s24-artificial-flowers",
+    "name": "Artificial flowers",
+    "category": "flower-stems",
+    "code": "MQ-S24",
+    "codes": [
+      "MQ-S24"
+    ],
+    "shortDescription": "Artificial flowers — item MQ-S24.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-s24-artificial-flowers-1.jpg",
+          "alt": "MQ-S24 Artificial flowers — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-S24"
+      },
+      {
+        "label": "Original name",
+        "value": "Artificial flowers"
+      },
+      {
+        "label": "Packing",
+        "value": "36 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "45 × 51 × 75 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-ll-1-rgb-light-strip-5-m",
+    "name": "RGB light strip, 5 m",
+    "category": "led-strips",
+    "code": "MQ3-LL-1",
+    "codes": [
+      "MQ3-LL-1"
+    ],
+    "shortDescription": "RGB light strip, 5 m — item MQ3-LL-1.",
+    "description": [],
+    "highlights": [
+      "5 m"
+    ],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-ll-1-rgb-light-strip-5-m-1.jpg",
+          "alt": "MQ3-LL-1 RGB light strip, 5 m — product photo",
+          "width": 372,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-LL-1"
+      },
+      {
+        "label": "Original name",
+        "value": "RGB light strip, 5 m"
+      },
+      {
+        "label": "Packing",
+        "value": "60 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "92 × 24 × 46 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-ll-2-rgb-light-strip-5-m",
+    "name": "RGB light strip, 5 m",
+    "category": "led-strips",
+    "code": "MQ3-LL-2",
+    "codes": [
+      "MQ3-LL-2"
+    ],
+    "shortDescription": "RGB light strip, 5 m — item MQ3-LL-2.",
+    "description": [],
+    "highlights": [
+      "5 m"
+    ],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-ll-2-rgb-light-strip-5-m-1.jpg",
+          "alt": "MQ3-LL-2 RGB light strip, 5 m — product photo",
+          "width": 372,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-LL-2"
+      },
+      {
+        "label": "Original name",
+        "value": "RGB light strip, 5 m"
+      },
+      {
+        "label": "Packing",
+        "value": "60 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "92 × 22 × 38 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-ll-3-rgb-light-strip-10-m",
+    "name": "RGB light strip, 10 m",
+    "category": "led-strips",
+    "code": "MQ3-LL-3",
+    "codes": [
+      "MQ3-LL-3"
+    ],
+    "shortDescription": "RGB light strip, 10 m — item MQ3-LL-3.",
+    "description": [],
+    "highlights": [
+      "10 m"
+    ],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-ll-3-rgb-light-strip-10-m-1.jpg",
+          "alt": "MQ3-LL-3 RGB light strip, 10 m — product photo",
+          "width": 372,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-LL-3"
+      },
+      {
+        "label": "Original name",
+        "value": "RGB light strip, 10 m"
+      },
+      {
+        "label": "Packing",
+        "value": "60 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "93 × 24 × 46 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-ll-4-rgb-light-strip-15-m",
+    "name": "RGB light strip, 15 m",
+    "category": "led-strips",
+    "code": "MQ3-LL-4",
+    "codes": [
+      "MQ3-LL-4"
+    ],
+    "shortDescription": "RGB light strip, 15 m — item MQ3-LL-4.",
+    "description": [],
+    "highlights": [
+      "15 m"
+    ],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-ll-4-rgb-light-strip-15-m-1.jpg",
+          "alt": "MQ3-LL-4 RGB light strip, 15 m — product photo",
+          "width": 372,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-LL-4"
+      },
+      {
+        "label": "Original name",
+        "value": "RGB light strip, 15 m"
+      },
+      {
+        "label": "Packing",
+        "value": "60 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "62 × 37 × 53 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq3-ll-5-led-power-supply",
+    "name": "LED power supply",
+    "category": "led-strips",
+    "code": "MQ3-LL-5",
+    "codes": [
+      "MQ3-LL-5"
+    ],
+    "shortDescription": "LED power supply — item MQ3-LL-5.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq3-ll-5-led-power-supply-1.jpg",
+          "alt": "MQ3-LL-5 LED power supply — product photo",
+          "width": 372,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ3-LL-5"
+      },
+      {
+        "label": "Original name",
+        "value": "LED power supply"
+      },
+      {
+        "label": "Packing",
+        "value": "100 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "38 × 21.5 × 28.5 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx20-lamp",
+    "name": "Lamp",
+    "category": "table-lamps",
+    "code": "MQ-XX20",
+    "codes": [
+      "MQ-XX20"
+    ],
+    "shortDescription": "Lamp — item MQ-XX20.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx20-lamp-1.jpg",
+          "alt": "MQ-XX20 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX20"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "12 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "64 × 48 × 48 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx21-lamp",
+    "name": "Lamp",
+    "category": "table-lamps",
+    "code": "MQ-XX21",
+    "codes": [
+      "MQ-XX21"
+    ],
+    "shortDescription": "Lamp — item MQ-XX21.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx21-lamp-1.jpg",
+          "alt": "MQ-XX21 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX21"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "20 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "72.5 × 29.5 × 65 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx22-lamp",
+    "name": "Lamp",
+    "category": "table-lamps",
+    "code": "MQ-XX22",
+    "codes": [
+      "MQ-XX22"
+    ],
+    "shortDescription": "Lamp — item MQ-XX22.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx22-lamp-1.jpg",
+          "alt": "MQ-XX22 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX22"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "12 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "70 × 47 × 72 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx2-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX2",
+    "codes": [
+      "MQ-XX2"
+    ],
+    "shortDescription": "Lamp — item MQ-XX2.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx2-lamp-1.jpg",
+          "alt": "MQ-XX2 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX2"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "150 × 31 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx2a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX2A",
+    "codes": [
+      "MQ-XX2A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX2A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx2a-lamp-stand-1.jpg",
+          "alt": "MQ-XX2A Lamp stand — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX2A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "28 × 28 × 17 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx3-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX3",
+    "codes": [
+      "MQ-XX3"
+    ],
+    "shortDescription": "Lamp — item MQ-XX3.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx3-lamp-1.jpg",
+          "alt": "MQ-XX3 Lamp — product photo",
+          "width": 325,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX3"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "150 × 31 × 30 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx3a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX3A",
+    "codes": [
+      "MQ-XX3A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX3A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx3a-lamp-stand-1.jpg",
+          "alt": "MQ-XX3A Lamp stand — product photo",
+          "width": 325,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX3A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "28 × 28 × 17 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx4-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX4",
+    "codes": [
+      "MQ-XX4"
+    ],
+    "shortDescription": "Lamp — item MQ-XX4.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx4-lamp-1.jpg",
+          "alt": "MQ-XX4 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX4"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "152 × 28 × 22 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx4a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX4A",
+    "codes": [
+      "MQ-XX4A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX4A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx4a-lamp-stand-1.jpg",
+          "alt": "MQ-XX4A Lamp stand — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX4A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "28 × 28 × 17 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx5-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX5",
+    "codes": [
+      "MQ-XX5"
+    ],
+    "shortDescription": "Lamp — item MQ-XX5.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx5-lamp-1.jpg",
+          "alt": "MQ-XX5 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX5"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "150 × 31 × 30 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx5a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX5A",
+    "codes": [
+      "MQ-XX5A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX5A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx5a-lamp-stand-1.jpg",
+          "alt": "MQ-XX5A Lamp stand — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX5A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "28 × 28 × 17 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx6-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX6",
+    "codes": [
+      "MQ-XX6"
+    ],
+    "shortDescription": "Lamp — item MQ-XX6.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx6-lamp-1.jpg",
+          "alt": "MQ-XX6 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX6"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "81 × 56 × 26 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx6a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX6A",
+    "codes": [
+      "MQ-XX6A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX6A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx6a-lamp-stand-1.jpg",
+          "alt": "MQ-XX6A Lamp stand — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX6A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "28 × 28 × 16 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx7-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX7",
+    "codes": [
+      "MQ-XX7"
+    ],
+    "shortDescription": "Lamp — item MQ-XX7.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx7-lamp-1.jpg",
+          "alt": "MQ-XX7 Lamp — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX7"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "6 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "48 × 38 × 33 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ],
+    "isNewArrival": true
+  },
+  {
+    "slug": "mq-xx7a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX7A",
+    "codes": [
+      "MQ-XX7A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX7A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx7a-lamp-stand-1.jpg",
+          "alt": "MQ-XX7A Lamp stand — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX7A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "6 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "65 × 33 × 42 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx7b-lamp-head-cover",
+    "name": "Lamp head cover",
+    "category": "lamp-components",
+    "code": "MQ-XX7B",
+    "codes": [
+      "MQ-XX7B"
+    ],
+    "shortDescription": "Lamp head cover — item MQ-XX7B.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx7b-lamp-head-cover-1.jpg",
+          "alt": "MQ-XX7B Lamp head cover — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX7B"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp head cover"
+      },
+      {
+        "label": "Packing",
+        "value": "6 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "27 × 27 × 30 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx8-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX8",
+    "codes": [
+      "MQ-XX8"
+    ],
+    "shortDescription": "Lamp — item MQ-XX8.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx8-lamp-1.jpg",
+          "alt": "MQ-XX8 Lamp — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX8"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "150 × 31 × 30 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx8a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX8A",
+    "codes": [
+      "MQ-XX8A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX8A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx8a-lamp-stand-1.jpg",
+          "alt": "MQ-XX8A Lamp stand — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX8A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "28 × 28 × 17 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx11-lamp",
+    "name": "Lamp",
+    "category": "ceiling-lights",
+    "code": "MQ-XX11",
+    "codes": [
+      "MQ-XX11"
+    ],
+    "shortDescription": "Lamp — item MQ-XX11.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx11-lamp-1.jpg",
+          "alt": "MQ-XX11 Lamp — product photo",
+          "width": 382,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX11"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "1 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "51 × 51 × 24 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx9-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX9",
+    "codes": [
+      "MQ-XX9"
+    ],
+    "shortDescription": "Lamp — item MQ-XX9.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx9-lamp-1.jpg",
+          "alt": "MQ-XX9 Lamp — product photo",
+          "width": 300,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX9"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "81 × 56 × 26 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx9a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX9A",
+    "codes": [
+      "MQ-XX9A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX9A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx9a-lamp-stand-1.jpg",
+          "alt": "MQ-XX9A Lamp stand — product photo",
+          "width": 300,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX9A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "28 × 28 × 16 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx13-lamp",
+    "name": "Lamp",
+    "category": "ceiling-lights",
+    "code": "MQ-XX13",
+    "codes": [
+      "MQ-XX13"
+    ],
+    "shortDescription": "Lamp — item MQ-XX13.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx13-lamp-1.jpg",
+          "alt": "MQ-XX13 Lamp — product photo",
+          "width": 328,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX13"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "5 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "133 × 57 × 57 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx14-lamp",
+    "name": "Lamp",
+    "category": "floor-lamps",
+    "code": "MQ-XX14",
+    "codes": [
+      "MQ-XX14"
+    ],
+    "shortDescription": "Lamp — item MQ-XX14.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx14-lamp-1.jpg",
+          "alt": "MQ-XX14 Lamp — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX14"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "61 × 33 × 25 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx14a-lamp-stand",
+    "name": "Lamp stand",
+    "category": "lamp-components",
+    "code": "MQ-XX14A",
+    "codes": [
+      "MQ-XX14A"
+    ],
+    "shortDescription": "Lamp stand — item MQ-XX14A.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx14a-lamp-stand-1.jpg",
+          "alt": "MQ-XX14A Lamp stand — product photo",
+          "width": 287,
+          "height": 510
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX14A"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp stand"
+      },
+      {
+        "label": "Packing",
+        "value": "4 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "41 × 41 × 37 cm"
+      }
+    ],
+    "sources": [
+      "Container 2 packing summary"
+    ]
+  },
+  {
+    "slug": "mq-xx15-lamp",
+    "name": "Lamp",
+    "category": "ceiling-lights",
+    "code": "MQ-XX15",
+    "codes": [
+      "MQ-XX15"
+    ],
+    "shortDescription": "Lamp — item MQ-XX15.",
+    "description": [],
+    "highlights": [],
+    "gallery": [
+      {
+        "label": "Product photo",
+        "image": {
+          "src": "/images/products/mq-xx15-lamp-1.jpg",
+          "alt": "MQ-XX15 Lamp — product photo",
+          "width": 510,
+          "height": 436
+        }
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Item code",
+        "value": "MQ-XX15"
+      },
+      {
+        "label": "Original name",
+        "value": "Lamp"
+      },
+      {
+        "label": "Packing",
+        "value": "2 pcs per carton"
+      },
+      {
+        "label": "Outer carton (L × W × H)",
+        "value": "53 × 53 × 30 cm"
       }
     ],
     "sources": [

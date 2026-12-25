@@ -26,6 +26,7 @@ import {
   type SocialPlatform,
 } from "@/lib/site-data";
 import { getWhatsAppUrl } from "@/lib/support-config";
+import MarbleBackdrop from "@/components/ui/MarbleBackdrop";
 import Logo from "./Logo";
 
 const socialIcons: Record<SocialPlatform, ComponentType<SVGProps<SVGSVGElement>>> = {
@@ -54,7 +55,9 @@ export default function Footer() {
   const showNewsletter = isNewsletterConnected();
 
   return (
-    <footer className="bg-charcoal text-white">
+    <footer className="relative isolate overflow-hidden bg-umber text-white">
+      <MarbleBackdrop id="footer-marble" seed={41} className="-z-10 opacity-45" />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold/70 to-transparent" />
       <Container>
         <StaggerGroup
           stagger={0.07}

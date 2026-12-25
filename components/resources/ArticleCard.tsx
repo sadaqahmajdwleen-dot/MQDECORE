@@ -5,7 +5,7 @@ import ArticleCover from "./ArticleCover";
 
 export default function ArticleCard({ article }: { article: Article }) {
   return (
-    <article className="group hover-lift relative flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_10px_30px_-18px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04]">
+    <article className="group hover-lift relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-[0_10px_30px_-18px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04]">
       <div className="relative aspect-[16/10] overflow-hidden">
         <div className="zoom-media absolute inset-0">
           <ArticleCover article={article} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
@@ -22,7 +22,7 @@ export default function ArticleCard({ article }: { article: Article }) {
           {/* The stretched link makes the whole card clickable while keeping one tab stop. */}
           <Link
             href={`/resources/${article.slug}`}
-            className="after:absolute after:inset-0 focus-visible:outline-none after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-gold"
+            className="after:absolute after:inset-0 focus-visible:outline-none after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-gold"
           >
             {article.title}
           </Link>

@@ -42,7 +42,7 @@ export default function SolutionsPage() {
                 <StaggerItem as="li" key={solution.slug} className="last:col-span-2 sm:last:col-span-1">
                   <Link
                     href={`/solutions/${solution.slug}`}
-                    className="group hover-lift flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_14px_36px_-20px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                    className="group hover-lift flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-[0_14px_36px_-20px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <div className="zoom-media absolute inset-0">
@@ -68,7 +68,7 @@ export default function SolutionsPage() {
       <section aria-labelledby="featured-title" className="py-16 lg:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <ImageReveal className="relative aspect-[4/3] rounded-2xl shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)]">
+            <ImageReveal className="relative aspect-[4/3] rounded-lg shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)]">
               <ProjectPlaceholder kind="residential" />
             </ImageReveal>
             <FadeIn delay={0.1}>

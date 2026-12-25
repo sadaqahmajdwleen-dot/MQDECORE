@@ -29,7 +29,7 @@ export default function NationwideCoverage() {
           Tablet (md): 2 columns — text and features on the left, map on the right.
           Desktop (lg): 3 columns — text | map | features.
         */}
-        <FadeIn className="grid items-center gap-8 rounded-xl bg-[#f2ede5] px-6 py-8 ring-1 ring-black/[0.03] sm:px-10 md:grid-cols-2 md:gap-x-10 md:gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-10 lg:px-12 lg:py-7">
+        <FadeIn className="grid items-center gap-8 rounded-lg bg-[#f2ede5] px-6 py-8 ring-1 ring-black/[0.03] sm:px-10 md:grid-cols-2 md:gap-x-10 md:gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-10 lg:px-12 lg:py-7">
           {/* LEFT — heading, description, CTA */}
           <div className="md:col-start-1 md:row-start-1">
             <SectionHeading

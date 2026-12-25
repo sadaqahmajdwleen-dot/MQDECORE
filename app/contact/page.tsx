@@ -118,7 +118,7 @@ export default function ContactPage() {
               <StaggerItem
                 as="li"
                 key={card.title}
-                className="hover-lift flex gap-4 rounded-xl bg-white p-5 shadow-[0_16px_40px_-22px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04]"
+                className="hover-lift flex gap-4 rounded-lg bg-white p-5 shadow-[0_16px_40px_-22px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04]"
               >
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold">
                   {card.icon}
@@ -151,7 +151,7 @@ export default function ContactPage() {
                   </>
                 );
                 const className =
-                  "group hover-lift flex h-full gap-4 rounded-xl bg-white p-5 shadow-[0_16px_40px_-22px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
+                  "group hover-lift flex h-full gap-4 rounded-lg bg-white p-5 shadow-[0_16px_40px_-22px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
                 return (
                   <StaggerItem as="li" key={card.title}>
                     {card.external ? (
@@ -175,7 +175,7 @@ export default function ContactPage() {
       <section aria-labelledby="form-title" className="py-16 lg:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
-            <FadeIn id="contact-form" className="scroll-mt-28 rounded-2xl bg-white p-6 shadow-[0_20px_50px_-30px_rgba(33,23,17,0.5)] ring-1 ring-black/[0.04] sm:p-9">
+            <FadeIn id="contact-form" className="scroll-mt-28 rounded-lg bg-white p-6 shadow-[0_20px_50px_-30px_rgba(33,23,17,0.5)] ring-1 ring-black/[0.04] sm:p-9">
               <h2 id="form-title" className="font-display text-[1.75rem] font-semibold text-espresso">
                 Send Us a Message
               </h2>
@@ -188,7 +188,7 @@ export default function ContactPage() {
             </FadeIn>
 
             <div className="flex flex-col gap-4">
-              <ImageReveal delay={0.1} className="relative min-h-[320px] flex-1 rounded-2xl ring-1 ring-black/5 lg:min-h-[420px]">
+              <ImageReveal delay={0.1} className="relative min-h-[320px] flex-1 rounded-lg ring-1 ring-black/5 lg:min-h-[420px]">
                 {contact.verified ? (
                   <iframe
                     title={`Map showing ${address}`}

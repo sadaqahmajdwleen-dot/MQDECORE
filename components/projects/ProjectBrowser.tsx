@@ -94,7 +94,7 @@ export function ProjectBrowserView({ projects, urlCategory, isSample }: ViewProp
               exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
               transition={{ duration: 0.65, delay: Math.min(index, 6) * 0.1, ease: EASE_OUT }}
             >
-              <article className="group hover-lift h-full overflow-hidden rounded-xl bg-white shadow-[0_10px_30px_-18px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04]">
+              <article className="group hover-lift h-full overflow-hidden rounded-lg bg-white shadow-[0_10px_30px_-18px_rgba(33,23,17,0.45)] ring-1 ring-black/[0.04]">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <div className="zoom-media absolute inset-0">
                     {project.image ? (
@@ -134,7 +134,7 @@ export function ProjectBrowserView({ projects, urlCategory, isSample }: ViewProp
       </motion.ul>
 
       {visible.length === 0 && (
-        <p className="mt-6 rounded-xl border border-dashed border-neutral-300 px-6 py-12 text-center text-sm text-neutral-600">
+        <p className="mt-6 rounded-lg border border-dashed border-neutral-300 px-6 py-12 text-center text-sm text-neutral-600">
           No {labelFor(category).toLowerCase()} projects to show yet.{" "}
           <button type="button" onClick={() => select(ALL)} className="font-semibold text-gold-dark hover:text-gold">
             View all projects
