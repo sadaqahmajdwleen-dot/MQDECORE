@@ -1,68 +1,126 @@
 /**
- * Product catalog.
+ * Product catalog — one list for the whole site.
+ *
+ * Two sources are merged here:
+ * 1. `legacyProducts` — the original wall-panel lines (CSS placeholders, no
+ *    photos yet). Their slugs/URLs are unchanged.
+ * 2. `importedProducts` (lib/catalog-imported.ts) — products imported from the
+ *    supplier documents, with their original photos.
  *
  * ⚠️ CONTENT NOTICE
- * - No prices, ratings, reviews, dimensions, fire/moisture ratings or warranties
- *   are listed, because none have been supplied by MQ Modern Decor. Add them to
- *   `price` / `specifications` only once confirmed; the UI shows them automatically.
- * - Finish names describe appearance and are indicative. Confirm the real range,
- *   then update `finishes`.
- * - Images are CSS placeholders. Add real photos via `image` on each gallery view.
+ * - No prices, ratings, reviews or warranties are listed. Add them to `price` /
+ *   `specifications` only once confirmed; the UI shows them automatically.
+ * - Finish names on the legacy lines describe appearance and are indicative.
  */
-import type { MaterialPlaceholderKind } from "./site-data";
+import { importedProducts } from "./catalog-imported";
+import type {
+  CatalogCategory,
+  CollectionSlug,
+  Finish,
+  Product,
+  ProductCollection,
+  ProductImage,
+} from "./catalog-types";
 
-export type CatalogCategory = {
-  slug: string;
-  name: string;
-  placeholder: MaterialPlaceholderKind;
-};
+export type {
+  CatalogCategory,
+  CollectionSlug,
+  Finish,
+  GalleryView,
+  Product,
+  ProductCollection,
+  ProductImage,
+  ProductSpecification,
+  ProductVariant,
+} from "./catalog-types";
 
-export const catalogCategories: CatalogCategory[] = [
-  { slug: "acoustic-panels", name: "Acoustic Panels", placeholder: "slat" },
-  { slug: "marble-panels", name: "Marble Panels", placeholder: "marble" },
-  { slug: "fluted-panels", name: "Fluted Panels", placeholder: "fluted" },
-  { slug: "stone-panels", name: "Stone Panels", placeholder: "stone" },
-  { slug: "pvc-marble-sheets", name: "PVC Marble Sheets", placeholder: "pvcMarble" },
-  { slug: "exterior-panels", name: "Exterior Panels", placeholder: "exterior" },
-  { slug: "ceiling-panels", name: "Ceiling Panels", placeholder: "ceiling" },
+export const productCollections: ProductCollection[] = [
+  {
+    slug: "wall-panels",
+    name: "Wall & Acoustic Panels",
+    tier: "decorative",
+    description: "Acoustic wood-grain panels and feature-wall surfaces that set the tone of a room.",
+    coverProduct: "mq-kx1-acoustic-panel-ebony-grain",
+  },
+  {
+    slug: "mirrors-frames",
+    name: "Mirrors & Frames",
+    tier: "decorative",
+    description: "LED, wave, beaded and sculptural mirrors, plus gold-framed art.",
+    coverProduct: "mq-9-gold-led-arched-floor-mirror",
+  },
+  {
+    slug: "plants-flowers",
+    name: "Artificial Plants & Flowers",
+    tier: "decorative",
+    description: "Olive and blossom trees, potted greenery, green walls and floral stems.",
+    coverProduct: "mq-yx4-artificial-olive-tree-2-1m",
+  },
+  {
+    slug: "lighting",
+    name: "Lighting & Lamps",
+    tier: "decorative",
+    description: "Crystal chandeliers, sculptural floor lamps, table lamps and LED strips.",
+    coverProduct: "mq-xx12-gold-crystal-chandelier",
+  },
+  {
+    slug: "decor-accents",
+    name: "Wall Art & Accents",
+    tier: "decorative",
+    description: "Metal wall art, decorative clocks, LED wall art and gold accent furniture.",
+    coverProduct: "mq-xc6-led-wall-art-peacock",
+  },
+  {
+    slug: "tools-supplies",
+    name: "Tools & Installation Supplies",
+    tier: "professional",
+    description: "Hand and power tools, adhesives, sealants and packing supplies for installers.",
+    coverProduct: "mq-ipg45-4-piece-cordless-power-tool-kit",
+  },
+  {
+    slug: "professional-equipment",
+    name: "Professional Equipment",
+    tier: "professional",
+    description: "Ladders, carts and showroom display stands.",
+    coverProduct: "mq-xc8-aluminum-step-ladder",
+  },
 ];
 
-export type Finish = {
-  name: string;
-  /** CSS filter applied to the placeholder/photo to preview the finish. */
-  filter?: string;
-  /** Swatch colour for the selector. */
-  swatch: string;
-};
-
-export type GalleryView = {
-  label: string;
-  placeholder: MaterialPlaceholderKind;
-  /** Placeholder zoom, to suggest a close-up vs. full-panel view. */
-  zoom?: number;
-  /** Real photo — replaces the placeholder when provided. */
-  image?: { src: string; alt: string };
-};
-
-export type ProductSpecification = { label: string; value: string };
-
-export type Product = {
-  slug: string;
-  name: string;
-  category: string;
-  shortDescription: string;
-  description: string[];
-  /** Appearance/design highlights — not performance claims. */
-  highlights: string[];
-  finishes: Finish[];
-  gallery: GalleryView[];
-  /** Solution slugs (lib/site-data.ts `solutions`) this line is commonly considered for. */
-  applications: string[];
-  /** Confirmed price only, e.g. "$59.99 / panel". */
-  price?: string;
-  /** Confirmed technical data only. */
-  specifications?: ProductSpecification[];
-};
+/**
+ * Sub-categories. The first seven are the original wall-panel lines; their
+ * slugs are kept so existing `/products?category=…` links keep working.
+ */
+export const catalogCategories: CatalogCategory[] = [
+  { slug: "acoustic-panels", name: "Acoustic Panels", collection: "wall-panels", placeholder: "slat" },
+  { slug: "marble-panels", name: "Marble Panels", collection: "wall-panels", placeholder: "marble" },
+  { slug: "fluted-panels", name: "Fluted Panels", collection: "wall-panels", placeholder: "fluted" },
+  { slug: "stone-panels", name: "Stone Panels", collection: "wall-panels", placeholder: "stone" },
+  { slug: "pvc-marble-sheets", name: "PVC Marble Sheets", collection: "wall-panels", placeholder: "pvcMarble" },
+  { slug: "exterior-panels", name: "Exterior Panels", collection: "wall-panels", placeholder: "exterior" },
+  { slug: "ceiling-panels", name: "Ceiling Panels", collection: "wall-panels", placeholder: "ceiling" },
+  { slug: "led-mirrors", name: "LED Mirrors", collection: "mirrors-frames" },
+  { slug: "decorative-mirrors", name: "Decorative Mirrors", collection: "mirrors-frames" },
+  { slug: "framed-art", name: "Framed Art", collection: "mirrors-frames" },
+  { slug: "artificial-trees", name: "Artificial Trees", collection: "plants-flowers" },
+  { slug: "potted-plants", name: "Potted Plants", collection: "plants-flowers" },
+  { slug: "green-walls", name: "Green Wall Panels", collection: "plants-flowers" },
+  { slug: "flower-stems", name: "Flowers & Stems", collection: "plants-flowers" },
+  { slug: "ceiling-lights", name: "Chandeliers & Ceiling Lights", collection: "lighting" },
+  { slug: "floor-lamps", name: "Floor Lamps", collection: "lighting" },
+  { slug: "table-lamps", name: "Table Lamps", collection: "lighting" },
+  { slug: "led-strips", name: "LED Strips", collection: "lighting" },
+  { slug: "metal-wall-art", name: "Metal Wall Art", collection: "decor-accents" },
+  { slug: "wall-clocks", name: "Decorative Clocks", collection: "decor-accents" },
+  { slug: "led-wall-art", name: "LED Wall Art", collection: "decor-accents" },
+  { slug: "accent-furniture", name: "Consoles & Side Tables", collection: "decor-accents" },
+  { slug: "tool-sets", name: "Tool Sets & Bits", collection: "tools-supplies" },
+  { slug: "power-tools", name: "Power & Measuring Tools", collection: "tools-supplies" },
+  { slug: "hand-tools", name: "Hand Tools", collection: "tools-supplies" },
+  { slug: "adhesives-sealants", name: "Adhesives & Sealants", collection: "tools-supplies" },
+  { slug: "packing-supplies", name: "Packing Supplies", collection: "tools-supplies" },
+  { slug: "ladders-carts", name: "Ladders & Carts", collection: "professional-equipment" },
+  { slug: "display-stands", name: "Display Stands", collection: "professional-equipment" },
+];
 
 const walnutFinishes: Finish[] = [
   { name: "Warm Walnut", swatch: "#7a4d2a" },
@@ -77,7 +135,7 @@ const marbleFinishes: Finish[] = [
   { name: "Nero Black", swatch: "#2a2624", filter: "invert(0.9) sepia(0.2)" },
 ];
 
-export const products: Product[] = [
+const legacyProducts: Product[] = [
   {
     slug: "acoustic-slat-panels",
     name: "Acoustic Slat Panels",
@@ -251,17 +309,74 @@ export type CatalogDownload = {
  */
 export const catalogDownloads: CatalogDownload[] = [];
 
+/** Every product on the site: original wall-panel lines first, then imported products. */
+export const products: Product[] = [
+  ...legacyProducts,
+  ...importedProducts.map((product) => ({ finishes: [], applications: [], ...product })),
+];
+
+const productIndex = new Map(products.map((product) => [product.slug, product]));
+const categoryIndex = new Map(catalogCategories.map((category) => [category.slug, category]));
+
 export function getProduct(slug: string) {
-  return products.find((p) => p.slug === slug);
+  return productIndex.get(slug);
 }
 
 export function getCategory(slug: string) {
-  return catalogCategories.find((c) => c.slug === slug);
+  return categoryIndex.get(slug);
 }
 
-/** Same-category products first, then others, excluding the current one. */
+export function getCollection(slug: string) {
+  return productCollections.find((collection) => collection.slug === slug);
+}
+
+export function getProductCollection(product: Product) {
+  const category = getCategory(product.category);
+  return category ? getCollection(category.collection) : undefined;
+}
+
+export function getCollectionProducts(slug: CollectionSlug) {
+  return products.filter((product) => getCategory(product.category)?.collection === slug);
+}
+
+/** First real photo of a product, if it has one. */
+export function getProductPhoto(product: Product): ProductImage | undefined {
+  return product.gallery.find((view) => view.image)?.image;
+}
+
+/** Cover photo for a collection card. */
+export function getCollectionCover(collection: ProductCollection) {
+  const cover = getProduct(collection.coverProduct);
+  return cover ? getProductPhoto(cover) : undefined;
+}
+
+export const newArrivals = products.filter((product) => product.isNewArrival);
+
+/** Text matched by the catalog search: name, every item code, category and collection. */
+export function getSearchText(product: Product) {
+  const category = getCategory(product.category);
+  const collection = category ? getCollection(category.collection) : undefined;
+  return [
+    product.name,
+    product.code,
+    ...(product.codes ?? []),
+    ...(product.variants?.map((variant) => variant.label) ?? []),
+    category?.name,
+    collection?.name,
+    product.shortDescription,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+/** Same category first, then the same collection, excluding the current product. */
 export function getRelatedProducts(product: Product, count = 4) {
-  const same = products.filter((p) => p.category === product.category && p.slug !== product.slug);
-  const others = products.filter((p) => p.category !== product.category);
-  return [...same, ...others].slice(0, count);
+  const collection = getCategory(product.category)?.collection;
+  const others = products.filter((p) => p.slug !== product.slug);
+  const same = others.filter((p) => p.category === product.category);
+  const sameCollection = others.filter(
+    (p) => p.category !== product.category && getCategory(p.category)?.collection === collection,
+  );
+  return [...same, ...sameCollection].slice(0, count);
 }

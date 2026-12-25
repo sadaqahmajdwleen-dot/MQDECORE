@@ -4,16 +4,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FAQ from "@/components/home/FAQ";
-import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
-import CatalogProductCard from "@/components/products/CatalogProductCard";
+import { FadeIn } from "@/components/motion/Reveal";
+import ProductSpecifications from "@/components/products/detail/ProductSpecifications";
+import RelatedProducts from "@/components/products/detail/RelatedProducts";
 import ProductShowcase from "@/components/products/ProductShowcase";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import ButtonLink from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import CtaBanner from "@/components/ui/CtaBanner";
-import { ArrowRightIcon, CheckIcon, FileTextIcon, WrenchIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, CheckIcon, WrenchIcon } from "@/components/ui/Icons";
 import Tabs from "@/components/ui/Tabs";
-import { getCategory, getProduct, getRelatedProducts, products, type Product } from "@/lib/catalog";
+import {
+  getCategory,
+  getProduct,
+  getProductCollection,
+  getProductPhoto,
+  products,
+  type Product,
+} from "@/lib/catalog";
 import { getSolution } from "@/lib/solutions-data";
 import { quoteLink, type FaqItem } from "@/lib/site-data";
 
@@ -25,11 +32,17 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Product not found" };
+  const photo = getProductPhoto(product);
+  const title = product.code ? `${product.name} (${product.code})` : product.name;
   return {
-    title: product.name,
+    title,
     description: product.shortDescription,
     alternates: { canonical: `/products/${product.slug}` },
-    openGraph: { title: product.name, description: product.shortDescription },
+    openGraph: {
+      title,
+      description: product.shortDescription,
+      ...(photo ? { images: [{ url: photo.src, alt: photo.alt }] } : {}),
+    },
   };
 }
 
@@ -38,12 +51,12 @@ const productFaq = (product: Product): FaqItem[] => [
   {
     question: `How do I get pricing for ${product.name}?`,
     answer:
-      "Use “Request a Quote” with your preferred finish and approximate quantity. Our team will reply with pricing and availability for your project.",
+      "Use “Request a Quote” or WhatsApp with the item code and approximate quantity. Our team will reply with pricing and availability for your project.",
     isPlaceholder: false,
   },
   {
-    question: "Can I see the finish before ordering?",
-    answer: "Please contact our team to ask about sample availability for the finish you are considering.",
+    question: "Can I see the product before ordering?",
+    answer: "Please contact our team to ask about samples or showroom availability for this product.",
     isPlaceholder: true,
   },
   {
@@ -73,8 +86,9 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
   if (!product) notFound();
 
   const category = getCategory(product.category);
-  const related = getRelatedProducts(product);
+  const collection = getProductCollection(product);
   const applications = product.applications.map(getSolution).filter((s) => s !== undefined);
+  const isPanel = collection?.slug === "wall-panels";
 
   const tabs = [
     {
@@ -83,7 +97,7 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
       content: (
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-espresso">Product Description</h2>
+            <h2 className="font-display text-2xl font-semibold text-onyx">Product Description</h2>
             {product.description.map((paragraph) => (
               <p key={paragraph} className="mt-3 text-[15px] leading-7 text-neutral-700">
                 {paragraph}
@@ -122,32 +136,9 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
     {
       id: "specifications",
       label: "Specifications",
-      content: product.specifications?.length ? (
-        <dl className="grid max-w-3xl divide-y divide-neutral-200 rounded-xl bg-white ring-1 ring-black/5">
-          {product.specifications.map((spec) => (
-            <div key={spec.label} className="grid grid-cols-2 gap-4 px-6 py-3.5 text-sm">
-              <dt className="font-medium text-espresso">{spec.label}</dt>
-              <dd className="text-neutral-700">{spec.value}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        <div className="flex max-w-3xl flex-col gap-5 rounded-xl bg-white p-6 ring-1 ring-black/5 sm:flex-row sm:items-center sm:p-8">
-          <FileTextIcon className="size-10 shrink-0 text-gold" />
-          <div className="flex-1">
-            <h2 className="font-display text-xl font-semibold text-espresso">Specifications on request</h2>
-            <p className="mt-1.5 text-sm leading-6 text-neutral-700">
-              Dimensions, thickness, fixing system and test documentation for {product.name} are provided
-              with your quote, so you always receive the current data for the exact product supplied.
-            </p>
-          </div>
-          <ButtonLink href={`/contact?product=${product.slug}#contact-form`} variant="outlineDark" className="shrink-0">
-            Request specifications
-          </ButtonLink>
-        </div>
-      ),
+      content: <ProductSpecifications product={product} />,
     },
-    {
+    isPanel && {
       id: "installation",
       label: "Installation",
       content: (
@@ -171,7 +162,7 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
         </div>
       ),
     },
-    {
+    applications.length > 0 && {
       id: "applications",
       label: "Applications",
       content: (
@@ -202,14 +193,14 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
         </div>
       ),
     },
-  ];
+  ].filter((tab) => tab !== false);
 
   return (
-    <main id="main-content" className="flex-1">
+    <main id="main-content" className="flex-1 bg-linen">
       {/* Dark band behind the fixed navbar */}
-      <div className="h-16 bg-espresso lg:h-[76px]" />
+      <div className="h-16 bg-onyx lg:h-[76px]" />
 
-      <section aria-labelledby="product-title" className="pt-8 pb-16 lg:pt-10 lg:pb-20">
+      <section aria-labelledby="product-title" className="bg-linen pt-8 pb-16 lg:pt-10 lg:pb-20">
         <Container>
           <Breadcrumbs
             tone="dark"
@@ -217,15 +208,15 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
             items={[
               { label: "Home", href: "/" },
               { label: "Products", href: "/products" },
-              ...(category ? [{ label: category.name, href: `/products?category=${category.slug}` }] : []),
+              ...(collection ? [{ label: collection.name, href: `/products?category=${collection.slug}#catalog` }] : []),
               { label: product.name },
             ]}
           />
-          <ProductShowcase product={product} categoryName={category?.name} />
+          <ProductShowcase product={product} categoryName={category?.name} collectionName={collection?.name} />
         </Container>
       </section>
 
-      <section aria-label="Product details" className="bg-[#f2ede5] py-14 lg:py-16">
+      <section aria-label="Product details" className="border-y border-[#e2d9c8] bg-[#efe9de] py-14 lg:py-16">
         <Container>
           <FadeIn>
             <Tabs label="Product information" tabs={tabs} />
@@ -233,28 +224,11 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
         </Container>
       </section>
 
-      {related.length > 0 && (
-        <section aria-labelledby="related-title" className="pt-16 lg:pt-20">
-          <Container>
-            <FadeIn>
-              <h2 id="related-title" className="font-display text-[1.9rem] leading-tight font-semibold text-espresso">
-                You May Also Like
-              </h2>
-            </FadeIn>
-            <StaggerGroup as="ul" className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((item) => (
-                <StaggerItem as="li" key={item.slug}>
-                  <CatalogProductCard product={item} />
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
-          </Container>
-        </section>
-      )}
+      <RelatedProducts product={product} collectionSlug={collection?.slug} />
 
       <CtaBanner
         title="Need a Custom Solution?"
-        text="Share your drawings or photos and we'll recommend the right panels for your space."
+        text="Share your drawings or photos and we'll recommend the right products for your space."
         cta={{ label: quoteLink.label, href: `/contact?product=${product.slug}#contact-form` }}
       />
     </main>

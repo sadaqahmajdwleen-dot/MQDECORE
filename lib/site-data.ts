@@ -5,7 +5,7 @@
  * temporary placeholders until confirmed by MQ Modern Decor.
  */
 
-import { catalogCategories } from "./catalog";
+import { productCollections } from "./catalog";
 
 /**
  * Canonical site origin for metadata, Open Graph and the sitemap.
@@ -35,9 +35,9 @@ export const navLinks: NavLink[] = [
   {
     label: "Products",
     href: "/products",
-    children: catalogCategories.map((c) => ({
+    children: productCollections.map((c) => ({
       label: c.name,
-      href: `/products?category=${c.slug}`,
+      href: `/products?category=${c.slug}#catalog`,
     })),
   },
   {

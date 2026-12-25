@@ -27,9 +27,9 @@ export function ContactFormFromUrl() {
 
   const prefill = product
     ? [
-        `I'd like a quote for ${product.name}.`,
+        `I'd like a quote for ${product.name}${product.code ? ` (item code ${product.code})` : ""}.`,
         finish ? `Finish: ${finish}.` : "",
-        Number.isFinite(qty) && qty > 0 ? `Quantity: ${Math.round(qty)} panel(s).` : "",
+        Number.isFinite(qty) && qty > 0 ? `Quantity: ${Math.round(qty)}.` : "",
       ]
         .filter(Boolean)
         .join(" ")

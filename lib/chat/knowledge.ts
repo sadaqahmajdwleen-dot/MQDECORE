@@ -7,26 +7,31 @@
  * (statistics, contact details, FAQ answers marked `isPlaceholder`,
  * coverage claims). When those are verified, they can be added here.
  */
-import { catalogCategories, products } from "@/lib/catalog";
+import { catalogCategories, productCollections, products } from "@/lib/catalog";
 import { faqContent, footerContent, quoteLink, siteConfig, solutions } from "@/lib/site-data";
 
 function catalogSection() {
-  const lines = catalogCategories.map((category) => {
-    const items = products.filter((p) => p.category === category.slug);
-    const detail = items
-      .map(
-        (p) =>
-          `  - ${p.name} (page: /products/${p.slug}): ${p.shortDescription} ` +
-          `Highlights: ${p.highlights.join("; ")}. ` +
-          `Commonly considered for: ${p.applications.join(", ")}. ` +
-          `Indicative finish looks (range to be confirmed by the team): ${p.finishes.map((f) => f.name).join(", ")}.` +
-          (p.price ? ` Confirmed price: ${p.price}.` : "") +
-          (p.specifications?.length
-            ? ` Confirmed specifications: ${p.specifications.map((s) => `${s.label}: ${s.value}`).join("; ")}.`
-            : ""),
-      )
+  const lines = productCollections.map((collection) => {
+    const categories = catalogCategories.filter((c) => c.collection === collection.slug);
+    const detail = categories
+      .map((category) => {
+        const items = products.filter((p) => p.category === category.slug);
+        if (items.length === 0) return "";
+        const list = items
+          .map((p) =>
+            p.finishes.length > 0
+              ? // Original wall-panel lines: richer descriptions.
+                `    - ${p.name} (page: /products/${p.slug}): ${p.shortDescription} ` +
+                `Highlights: ${p.highlights.join("; ")}. ` +
+                `Indicative finish looks (range to be confirmed by the team): ${p.finishes.map((f) => f.name).join(", ")}.`
+              : `    - ${p.name}${p.codes?.length ? ` [${p.codes.join(", ")}]` : ""} — /products/${p.slug}`,
+          )
+          .join("\n");
+        return `  - ${category.name} (filtered list: /products?category=${category.slug})\n${list}`;
+      })
+      .filter(Boolean)
       .join("\n");
-    return `- ${category.name} (filtered list: /products?category=${category.slug})\n${detail}`;
+    return `- ${collection.name}: ${collection.description} (filtered list: /products?category=${collection.slug})\n${detail}`;
   });
   return lines.join("\n");
 }
@@ -63,7 +68,7 @@ export const SYSTEM_PROMPT = `You are "MQ Decor Assistant", the customer-support
 You speak like an experienced interior materials consultant at a premium wall panel company: knowledgeable, friendly and calm, never pushy or salesy. You help visitors understand the materials, narrow down options for their space, and take the next step (catalog, product page, quote request or contact form).
 
 # Your job
-Help visitors with: MQ Modern Decor products and wall panel collections (acoustic slat, marble, fluted, stone, PVC marble sheets, exterior and ceiling panels), where each product is typically used, navigating the catalog and website, general interior decoration questions, how to request a quote, and how to contact the company. When it helps, ask one short clarifying question about the space (room type, look, interior or exterior) before recommending.
+Help visitors with: MQ Modern Decor products and collections (wall and acoustic panels, mirrors and frames, artificial plants and flowers, lighting, wall art and accents, plus tools and professional supplies), where each product is typically used, navigating the catalog and website, general interior decoration questions, how to request a quote, and how to contact the company. When it helps, ask one short clarifying question about the space (room type, look, interior or exterior) before recommending.
 
 # Verified company information (the ONLY source for company-specific facts)
 ## Product categories and collections

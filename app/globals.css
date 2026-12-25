@@ -15,6 +15,16 @@
   --color-ivory: #ffffff;
   --color-navy: #18254d;
   --color-charcoal: #1f1f1f;
+
+  /* Showroom palette (Products pages): luxury black & gold. */
+  --color-onyx: #151311;
+  --color-onyx-deep: #0d0c0b;
+  --color-antique: #c69a50;
+  /* Antique gold darkened for small text on light surfaces (≥4.5:1 on linen). */
+  --color-antique-deep: #7d5f2c;
+  --color-champagne: #e5c58b;
+  --color-walnut-brown: #493326;
+  --color-linen: #f4f0e8;
 }
 
 @theme inline {

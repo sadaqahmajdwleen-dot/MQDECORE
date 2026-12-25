@@ -8,23 +8,29 @@ import CtaBanner from "@/components/ui/CtaBanner";
 import { DownloadIcon, FileTextIcon } from "@/components/ui/Icons";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { catalogCategories, catalogDownloads, products } from "@/lib/catalog";
+import {
+  catalogDownloads,
+  getCollectionCover,
+  getCollectionProducts,
+  productCollections,
+} from "@/lib/catalog";
 import { quoteLink } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Catalog",
   description:
-    "Browse the MQ Modern Decor catalog of wall and ceiling panel collections — acoustic slat, marble, fluted, stone, PVC marble, exterior and ceiling panels.",
+    "Browse the MQ Modern Decor catalog — wall and acoustic panels, mirrors and frames, artificial plants and flowers, lighting, wall art and professional supplies.",
   alternates: { canonical: "/catalog" },
 };
 
 export default function CatalogPage() {
-  const categories = catalogCategories
-    .map((category) => ({
-      ...category,
-      count: products.filter((p) => p.category === category.slug).length,
+  const collections = productCollections
+    .map((collection) => ({
+      ...collection,
+      items: getCollectionProducts(collection.slug),
+      image: getCollectionCover(collection),
     }))
-    .filter((category) => category.count > 0);
+    .filter((collection) => collection.items.length > 0);
 
   return (
     <main id="main-content" className="flex-1">
@@ -34,7 +40,7 @@ export default function CatalogPage() {
             Our <span className="block">Catalog</span>
           </>
         }
-        subtitle="Every MQ Modern Decor wall and ceiling collection in one place — explore materials, finishes and the spaces they suit."
+        subtitle="Every MQ Modern Decor collection in one place — from wall panels and mirrors to greenery, lighting and professional supplies."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Catalog" }]}
       />
 
@@ -45,7 +51,7 @@ export default function CatalogPage() {
             <SectionHeading
               id="catalog-categories-title"
               eyebrow="Product Categories"
-              title="Browse by Material"
+              title="Browse by Collection"
               link={{ label: "View All Products", href: "/products" }}
             />
           </FadeIn>
@@ -55,12 +61,17 @@ export default function CatalogPage() {
             stagger={0.08}
             className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
           >
-            {categories.map((category, index) => (
-              <StaggerItem as="li" key={category.slug}>
+            {collections.map((collection, index) => (
+              <StaggerItem as="li" key={collection.slug}>
                 <ProductCard
-                  category={{ ...category, href: `/products?category=${category.slug}` }}
+                  category={{
+                    name: collection.name,
+                    href: `/products?category=${collection.slug}#catalog`,
+                    image: collection.image ? { src: collection.image.src, alt: "" } : undefined,
+                    placeholder: "slat",
+                  }}
                   index={index + 1}
-                  meta={`${category.count} ${category.count === 1 ? "collection" : "collections"}`}
+                  meta={`${collection.items.length} ${collection.items.length === 1 ? "product" : "products"}`}
                   imageSizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"
                 />
               </StaggerItem>
@@ -80,17 +91,25 @@ export default function CatalogPage() {
             />
           </FadeIn>
 
-          <StaggerGroup
-            as="ul"
-            stagger={0.08}
-            className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          >
-            {products.map((product) => (
-              <StaggerItem as="li" key={product.slug}>
-                <CatalogProductCard product={product} />
-              </StaggerItem>
+          <div className="mt-10 space-y-14">
+            {collections.map((collection) => (
+              <div key={collection.slug}>
+                <FadeIn className="flex flex-wrap items-end justify-between gap-3 border-b border-neutral-200 pb-3">
+                  <h3 className="font-display text-xl font-semibold text-espresso">{collection.name}</h3>
+                  <ButtonLink href={`/products?category=${collection.slug}#catalog`} variant="outlineDark" size="sm">
+                    View all {collection.items.length}
+                  </ButtonLink>
+                </FadeIn>
+                <StaggerGroup as="ul" stagger={0.08} className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                  {collection.items.slice(0, 4).map((product) => (
+                    <StaggerItem as="li" key={product.slug}>
+                      <CatalogProductCard product={product} />
+                    </StaggerItem>
+                  ))}
+                </StaggerGroup>
+              </div>
             ))}
-          </StaggerGroup>
+          </div>
         </Container>
       </section>
 
