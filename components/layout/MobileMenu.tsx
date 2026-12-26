@@ -7,6 +7,7 @@ import ButtonLink from "@/components/ui/Button";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import type { NavLink } from "@/lib/site-data";
 import { isActive } from "./NavLinkList";
+import SocialLinks from "./SocialLinks";
 
 type MobileNavListProps = {
   links: NavLink[];
@@ -26,7 +27,7 @@ function MobileNavList({ links, pathname, onNavigate }: MobileNavListProps) {
               href={link.href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`flex items-center gap-3 py-3.5 font-display text-lg transition-colors hover:text-gold ${
+              className={`flex items-center gap-3 py-3.5 font-display text-[1.35rem] transition-colors hover:text-gold ${
                 active ? "text-gold-light" : "text-white"
               }`}
             >
@@ -40,7 +41,7 @@ function MobileNavList({ links, pathname, onNavigate }: MobileNavListProps) {
                     <Link
                       href={child.href}
                       onClick={onNavigate}
-                      className="block py-1.5 text-[13px] text-white/65 transition-colors hover:text-gold"
+                      className="block py-2 text-sm text-white/75 transition-colors hover:text-gold"
                     >
                       {child.label}
                     </Link>
@@ -78,8 +79,12 @@ export default function MobileMenu({ links, quoteLink }: MobileMenuProps) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
+    // The panel covers the page, so keep keyboard focus out of what is behind it.
+    const covered = document.querySelectorAll<HTMLElement>("main, footer");
+    covered.forEach((element) => (element.inert = true));
 
     return () => {
+      covered.forEach((element) => (element.inert = false));
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -95,7 +100,7 @@ export default function MobileMenu({ links, quoteLink }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="ml-0.5 flex size-9 items-center justify-center rounded-full text-white transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-gold"
+        className="-mr-2 flex size-11 items-center justify-center rounded-full text-white transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-gold"
       >
         {open ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
       </button>
@@ -103,7 +108,7 @@ export default function MobileMenu({ links, quoteLink }: MobileMenuProps) {
       <div
         id={panelId}
         hidden={!open}
-        className="fixed inset-x-0 top-16 bottom-0 z-40 animate-[mq-fade_300ms_ease-out] overflow-y-auto border-t border-white/10 bg-espresso motion-reduce:animate-none"
+        className="fixed inset-x-0 top-[69px] bottom-0 z-40 animate-[mq-fade_300ms_ease-out] overflow-y-auto overscroll-contain border-t border-white/10 bg-espresso motion-reduce:animate-none"
       >
         <nav aria-label="Mobile navigation" className="px-6 py-8">
           {/* Suspense keeps the header prerendered if a route can't resolve the pathname at build time. */}
@@ -118,6 +123,7 @@ export default function MobileMenu({ links, quoteLink }: MobileMenuProps) {
           >
             {quoteLink.label}
           </ButtonLink>
+          <SocialLinks platforms={["whatsapp", "instagram", "facebook", "linkedin"]} className="mt-8 justify-center" />
         </nav>
       </div>
     </div>

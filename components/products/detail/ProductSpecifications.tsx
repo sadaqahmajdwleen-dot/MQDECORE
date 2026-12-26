@@ -28,7 +28,7 @@ export default function ProductSpecifications({ product }: { product: Product })
             <caption className="border-b border-[#efe8da] px-5 py-3 text-left font-semibold text-onyx sm:px-6">
               Available variants
             </caption>
-            <thead className="bg-[#f8f5ef] text-[11px] tracking-[0.14em] text-neutral-500 uppercase">
+            <thead className="bg-[#f8f5ef] text-[11px] tracking-[0.14em] text-ink-soft uppercase">
               <tr>
                 <th scope="col" className="px-5 py-2.5 font-semibold sm:px-6">Item code</th>
                 <th scope="col" className="px-5 py-2.5 font-semibold sm:px-6">Variant</th>

@@ -138,7 +138,7 @@ export default function ProductShowcase({ product, categoryName, collectionName 
         className="lg:pt-2"
       >
         <Link
-          href="/products#catalog"
+          href="/products/all"
           className="group inline-flex items-center gap-2 text-[12.5px] font-semibold text-neutral-600 transition-colors hover:text-antique-deep"
         >
           <ArrowLeftIcon className="size-4 transition-transform group-hover:-translate-x-0.5" strokeWidth={2} />
@@ -208,7 +208,7 @@ export default function ProductShowcase({ product, categoryName, collectionName 
                 </label>
               ))}
             </div>
-            <p className="mt-2 text-[11.5px] text-neutral-500">
+            <p className="mt-2 text-[11.5px] text-ink-soft">
               Finish previews are indicative. Please confirm availability with our team.
             </p>
           </fieldset>
@@ -263,7 +263,7 @@ export default function ProductShowcase({ product, categoryName, collectionName 
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] border border-[#25D366]/60 bg-white px-6 text-sm font-semibold text-[#128C7E] transition-colors duration-300 hover:bg-[#25D366] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] sm:w-auto"
+            className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] border border-[#25D366]/60 bg-white px-6 text-sm font-semibold text-[#0b6b5f] transition-colors duration-300 hover:bg-[#25D366] hover:text-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] sm:w-auto"
           >
             <WhatsAppIcon className="size-5" />
             Ask about this product on WhatsApp
@@ -271,7 +271,7 @@ export default function ProductShowcase({ product, categoryName, collectionName 
           </a>
         )}
 
-        <p className="mt-4 text-xs text-neutral-500">
+        <p className="mt-4 text-xs text-ink-soft">
           Your product, item code and quantity are added to the inquiry.{" "}
           <Link href="/contact" className="font-medium text-antique-deep underline-offset-4 hover:underline">
             Questions? Contact our team

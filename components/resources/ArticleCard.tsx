@@ -15,7 +15,7 @@ export default function ArticleCard({ article }: { article: Article }) {
         </span>
       </div>
       <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
-        <time dateTime={article.published} className="text-[11.5px] text-neutral-500">
+        <time dateTime={article.published} className="text-[11.5px] text-ink-soft">
           {formatArticleDate(article.published)}
         </time>
         <h2 className="mt-1.5 font-display text-[1.15rem] leading-snug font-semibold text-espresso transition-colors group-hover:text-gold-dark">

@@ -9,10 +9,10 @@ export default function PageSkeleton({ variant = "hero" }: { variant?: "hero" | 
     <main id="main-content" aria-busy="true" className="flex-1">
       <span className="sr-only">Loading…</span>
       {variant === "hero" ? (
-        <div className="h-[380px] bg-espresso lg:h-[440px]" />
+        <div className="h-[440px] bg-espresso lg:h-[500px]" />
       ) : (
         <>
-          <div className="h-16 bg-espresso lg:h-[76px]" />
+          <div className="h-6 bg-espresso lg:h-8" />
           <Container className="grid gap-10 pt-16 lg:grid-cols-2">
             <div className="aspect-square animate-pulse rounded-lg bg-neutral-200 motion-reduce:animate-none" />
             <div className="space-y-4 pt-4">

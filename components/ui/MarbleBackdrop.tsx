@@ -1,61 +1,88 @@
-/** Alpha lookup tables: everything transparent except one narrow band. */
-const band = (steps: number, at: number, peak: number) =>
-  Array.from({ length: steps }, (_, i) => (i === at ? peak : Math.abs(i - at) === 1 ? peak * 0.25 : 0)).join(" ");
-const VEIN_BAND = band(64, 31, 1);
-const HAIRLINE_BAND = band(96, 52, 1);
+const WIDTH = 1440;
+const HEIGHT = 720;
+
+/** Small deterministic generator, so server and client always draw the same stone. */
+function createRandom(seed: number) {
+  let state = seed * 2654435761;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+type Point = [x: number, y: number];
+
+/** Main veins cross the slab diagonally; thinner cracks split off them. */
+function drawVeins(seed: number) {
+  const random = createRandom(seed);
+  const veins: string[] = [];
+  const cracks: string[] = [];
+
+  const walk = ([startX, startY]: Point, heading: number, length: number, step: number, wander: number) => {
+    const points: Point[] = [[startX, startY]];
+    let angle = heading;
+    let [x, y] = points[0];
+    for (let travelled = 0; travelled < length; ) {
+      const stride = step * (0.5 + random());
+      // Pulled back towards its heading, so the line is jagged but keeps its direction.
+      angle += (random() - 0.5) * wander + (heading - angle) * 0.3;
+      x += Math.cos(angle) * stride;
+      y += Math.sin(angle) * stride;
+      travelled += stride;
+      points.push([x, y]);
+    }
+    return points;
+  };
+  const toPath = (points: Point[]) => `M${points.map(([x, y]) => `${Math.round(x)} ${Math.round(y)}`).join("L")}`;
+
+  for (let i = 0; i < 4; i++) {
+    const down = random() > 0.4;
+    const start: Point = [WIDTH * (i * 0.3 - 0.12 + random() * 0.12), down ? -20 : HEIGHT + 20];
+    const heading = (down ? 1 : -1) * (0.45 + random() * 0.5);
+    const main = walk(start, heading, 1300, 14, 1.5);
+    veins.push(toPath(main));
+
+    for (const point of main) {
+      if (random() < 0.06) {
+        const side = random() > 0.5 ? 1 : -1;
+        cracks.push(toPath(walk(point, heading + side * (0.5 + random() * 0.6), 90 + random() * 260, 10, 1.7)));
+      }
+    }
+  }
+  return { veins: veins.join(""), cracks: cracks.join("") };
+}
 
 type MarbleBackdropProps = {
-  /** Unique per page — used for the SVG filter ids. */
+  /** Kept unique per page so each slab can be told apart in the DOM. */
   id: string;
-  /** Noise seed: changes the vein pattern. */
+  /** Changes the vein pattern. */
   seed?: number;
   className?: string;
 };
 
-/**
- * Dark marble surface drawn in SVG: fractal noise is thresholded into thin
- * contour lines (the “veins”), tinted antique gold over an onyx gradient.
- * Decorative only — no image request, scales to any size.
- */
+/** Black marble with fine gold veins, drawn as plain SVG lines. Decorative only. */
 export default function MarbleBackdrop({ id, seed = 7, className = "" }: MarbleBackdropProps) {
+  const { veins, cracks } = drawVeins(seed);
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_20%_10%,#24201c_0%,#151311_45%,#0d0c0b_100%)]" />
-      <svg className="absolute inset-0 size-full" preserveAspectRatio="none">
-        <defs>
-          {/* A single narrow alpha band of the noise field = thin contour “veins”. */}
-          <filter id={`${id}-veins`} x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.0055" numOctaves="6" seed={seed} />
-            <feColorMatrix type="luminanceToAlpha" />
-            <feComponentTransfer>
-              <feFuncA type="table" tableValues={VEIN_BAND} />
-            </feComponentTransfer>
-            <feGaussianBlur stdDeviation="0.7" result="veins" />
-            <feFlood floodColor="#c69a50" result="gold" />
-            <feComposite in="gold" in2="veins" operator="in" />
-          </filter>
-          <filter id={`${id}-hairline`} x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="5" seed={seed + 5} />
-            <feColorMatrix type="luminanceToAlpha" />
-            <feComponentTransfer>
-              <feFuncA type="table" tableValues={HAIRLINE_BAND} />
-            </feComponentTransfer>
-            <feGaussianBlur stdDeviation="0.25" result="hair" />
-            <feFlood floodColor="#e5c58b" result="champagne" />
-            <feComposite in="champagne" in2="hair" operator="in" />
-          </filter>
-          <filter id={`${id}-cloud`} x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.004" numOctaves="3" seed={seed + 11} />
-            <feColorMatrix type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.85  0 0 0 0 0.78  0 0 0 0.08 0" />
-          </filter>
-        </defs>
-        <rect width="100%" height="100%" filter={`url(#${id}-cloud)`} />
-        <rect width="100%" height="100%" filter={`url(#${id}-veins)`} opacity="0.4" />
-        <rect width="100%" height="100%" filter={`url(#${id}-hairline)`} opacity="0.18" />
+    <div
+      id={id}
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 overflow-hidden bg-espresso bg-[radial-gradient(90%_120%_at_30%_0%,#1a1512_0%,#0b0908_70%)] ${className}`}
+    >
+      <svg
+        className="absolute inset-0 size-full text-gold"
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+      >
+        <path d={veins} strokeWidth="7" opacity="0.05" />
+        <path d={cracks} strokeWidth="0.7" opacity="0.26" />
+        <path d={veins} strokeWidth="1.1" opacity="0.5" />
       </svg>
-      {/* Warm architectural light falling from the top right */}
-      <div className="absolute -top-1/3 right-[-10%] size-[70vmax] rounded-full bg-[radial-gradient(closest-side,rgba(229,197,139,0.16),transparent)]" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-onyx-deep/80 to-transparent" />
     </div>
   );
 }

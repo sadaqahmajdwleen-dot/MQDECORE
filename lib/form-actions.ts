@@ -51,7 +51,6 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   const values: ContactFields = {
     name: text(formData, "name"),
     email: text(formData, "email"),
-    projectType: text(formData, "projectType"),
     message: text(formData, "message"),
   };
 

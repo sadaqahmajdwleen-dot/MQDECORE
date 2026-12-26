@@ -10,7 +10,8 @@ import RelatedProducts from "@/components/products/detail/RelatedProducts";
 import ProductShowcase from "@/components/products/ProductShowcase";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Container from "@/components/ui/Container";
-import CtaBanner from "@/components/ui/CtaBanner";
+import ArrowButton from "@/components/ui/ArrowButton";
+import { SplitCtaBand } from "@/components/ui/CtaBand";
 import { ArrowRightIcon, CheckIcon, WrenchIcon } from "@/components/ui/Icons";
 import Tabs from "@/components/ui/Tabs";
 import {
@@ -147,7 +148,7 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-[11.5px] text-neutral-500">Indicative range — confirm availability when requesting a quote.</p>
+              <p className="mt-4 text-[11.5px] text-ink-soft">Indicative range — confirm availability when requesting a quote.</p>
             </div>
           )}
         </div>
@@ -217,8 +218,8 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
 
   return (
     <main id="main-content" className="flex-1 bg-linen">
-      {/* Dark band behind the fixed navbar */}
-      <div className="h-16 bg-onyx lg:h-[76px]" />
+      {/* Dark strip behind the overhanging header logo */}
+      <div className="h-6 bg-onyx lg:h-8" />
 
       <section aria-labelledby="product-title" className="bg-linen pt-8 pb-16 lg:pt-10 lg:pb-20">
         <Container>
@@ -228,7 +229,7 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
             items={[
               { label: "Home", href: "/" },
               { label: "Products", href: "/products" },
-              ...(collection ? [{ label: collection.name, href: `/products?category=${collection.slug}#catalog` }] : []),
+              ...(collection ? [{ label: collection.name, href: `/products/all?category=${collection.slug}` }] : []),
               { label: product.name },
             ]}
           />
@@ -246,11 +247,14 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
 
       <RelatedProducts product={product} collectionSlug={collection?.slug} />
 
-      <CtaBanner
+      <SplitCtaBand
+        id="cta-title"
+        image="aboutCta"
         title="Need a Custom Solution?"
         text="Share your drawings or photos and we'll recommend the right products for your space."
-        cta={{ label: quoteLink.label, href: `/contact?product=${product.slug}#contact-form` }}
-      />
+      >
+        <ArrowButton href={`/contact?product=${product.slug}#contact-form`}>{quoteLink.label}</ArrowButton>
+      </SplitCtaBand>
     </main>
   );
 }

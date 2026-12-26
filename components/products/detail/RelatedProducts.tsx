@@ -10,21 +10,17 @@ export default function RelatedProducts({ product, collectionSlug }: { product: 
   if (related.length === 0) return null;
 
   return (
-    <section aria-labelledby="related-title" className="pt-16 lg:pt-20">
+    <section aria-labelledby="related-title" className="py-16 lg:py-20">
       <Container>
         <FadeIn className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.26em] text-antique-deep uppercase">
-              <span aria-hidden="true" className="h-px w-8 bg-antique" />
-              Related Products
-            </p>
-            <h2 id="related-title" className="mt-3 font-display text-[1.9rem] leading-tight font-semibold text-onyx">
+            <h2 id="related-title" className="font-display text-[1.9rem] leading-tight font-semibold text-onyx">
               You May Also Like
             </h2>
           </div>
           {collectionSlug && (
             <Link
-              href={`/products?category=${collectionSlug}#catalog`}
+              href={`/products/all?category=${collectionSlug}`}
               className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-antique-deep hover:text-onyx"
             >
               View the collection

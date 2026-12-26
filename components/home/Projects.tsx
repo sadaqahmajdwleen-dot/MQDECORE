@@ -48,7 +48,7 @@ export default function Projects() {
         </StaggerGroup>
 
         {!verified && (
-          <p className="mt-5 text-xs text-neutral-500">{illustrationNote}</p>
+          <p className="mt-5 text-xs text-neutral-600">{illustrationNote}</p>
         )}
       </Container>
     </section>

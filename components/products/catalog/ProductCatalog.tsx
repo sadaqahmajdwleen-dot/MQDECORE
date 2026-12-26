@@ -83,7 +83,7 @@ export function ProductCatalogView({ urlFilter }: ProductCatalogViewProps) {
     const value = nextCategory !== ALL ? nextCategory : nextCollection;
     const key = `${nextCollection}/${nextCategory}`;
     setSyncedUrl(key);
-    window.history.replaceState(null, "", value === ALL ? "/products" : `/products?category=${value}`);
+    window.history.replaceState(null, "", value === ALL ? "/products/all" : `/products/all?category=${value}`);
   };
 
   const selectCollection = (slug: string) => {
@@ -205,7 +205,7 @@ export function ProductCatalogView({ urlFilter }: ProductCatalogViewProps) {
             className="group inline-flex h-12 items-center gap-2 rounded-[3px] border border-onyx px-7 text-[13px] font-semibold text-onyx transition-colors duration-300 hover:bg-onyx hover:text-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique"
           >
             Load more products
-            <span className="text-neutral-500 tabular-nums group-hover:text-champagne/70">({remaining} more)</span>
+            <span className="text-ink-soft tabular-nums group-hover:text-champagne/70">({remaining} more)</span>
             <ChevronDownIcon className="size-4" strokeWidth={2} />
           </button>
         </div>

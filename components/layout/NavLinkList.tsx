@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronDownIcon } from "@/components/ui/Icons";
 import type { NavLink } from "@/lib/site-data";
 
 type NavLinkListProps = {
@@ -21,7 +20,7 @@ export function isActive(pathname: string | null, href: string) {
 export default function NavLinkList({ links, pathname }: NavLinkListProps) {
   return (
     <nav aria-label="Main navigation" className="hidden lg:block">
-      <ul className="flex items-center gap-4 xl:gap-7">
+      <ul className="flex items-center gap-5 min-[1400px]:gap-6">
         {links.map((link) => {
           const active = isActive(pathname, link.href);
           return (
@@ -33,17 +32,11 @@ export default function NavLinkList({ links, pathname }: NavLinkListProps) {
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex items-center gap-1 rounded-sm py-2 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0.5 after:h-[1.5px] after:origin-left after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:text-gold-light hover:after:scale-x-100 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:after:transition-none ${
-                  active ? "text-gold-light after:scale-x-100" : "text-white/90 after:scale-x-0"
+                className={`relative flex items-center gap-1 rounded-sm py-2 text-[15px] whitespace-nowrap transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0.5 after:h-[1.5px] after:origin-left after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:text-gold-light hover:after:scale-x-100 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:after:transition-none ${
+                  active ? "text-gold-light after:scale-x-100" : "text-white after:scale-x-0"
                 }`}
               >
                 {link.label}
-                {link.children && (
-                  <ChevronDownIcon
-                    className="size-3.5 opacity-80 transition-transform duration-300 group-hover/item:rotate-180 group-focus-within/item:rotate-180"
-                    strokeWidth={2}
-                  />
-                )}
               </Link>
 
               {link.children && (
@@ -56,7 +49,7 @@ export default function NavLinkList({ links, pathname }: NavLinkListProps) {
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className="flex items-center justify-between px-5 py-2.5 text-[13px] text-white/80 transition-[background-color,color,padding] duration-200 hover:bg-white/[0.04] hover:pl-6 hover:text-gold-light focus-visible:bg-white/[0.04] focus-visible:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset motion-reduce:hover:pl-5"
+                          className="flex items-center justify-between px-5 py-2.5 text-sm text-white/80 transition-[background-color,color,padding] duration-200 hover:bg-white/[0.04] hover:pl-6 hover:text-gold-light focus-visible:bg-white/[0.04] focus-visible:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset motion-reduce:hover:pl-5"
                         >
                           {child.label}
                         </Link>

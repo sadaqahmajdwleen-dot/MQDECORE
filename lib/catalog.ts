@@ -88,7 +88,7 @@ export const productCollections: ProductCollection[] = [
 
 /**
  * Sub-categories. The first seven are the original wall-panel lines; their
- * slugs are kept so existing `/products?category=…` links keep working.
+ * slugs are kept so existing `?category=…` links keep working.
  */
 export const catalogCategories: CatalogCategory[] = [
   { slug: "acoustic-panels", name: "Acoustic Panels", collection: "wall-panels", placeholder: "slat" },

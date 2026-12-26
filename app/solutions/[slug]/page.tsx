@@ -5,9 +5,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import CatalogProductCard from "@/components/products/CatalogProductCard";
-import ProjectPlaceholder from "@/components/projects/ProjectPlaceholder";
 import Container from "@/components/ui/Container";
-import CtaBanner from "@/components/ui/CtaBanner";
+import ArrowButton from "@/components/ui/ArrowButton";
+import { SplitCtaBand } from "@/components/ui/CtaBand";
+import ImageSlot from "@/components/ui/ImageSlot";
 import { CheckCircleIcon } from "@/components/ui/Icons";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -64,17 +65,17 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
           { label: "Solutions", href: "/solutions" },
           { label: solution.name },
         ]}
-        backdrop={<ProjectPlaceholder kind={solution.scene} />}
+        image="solutionsHero"
       />
 
       <section aria-labelledby="overview-title" className="py-16 lg:py-24">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <ImageReveal className="relative aspect-[4/3] rounded-lg shadow-[0_24px_50px_-28px_rgba(33,23,17,0.6)]">
-              <ProjectPlaceholder kind={solution.scene} />
+              <ImageSlot name={solution.image} layout="fill" sizes="(min-width: 1024px) 50vw, 100vw" />
             </ImageReveal>
             <FadeIn delay={0.1}>
-              <SectionHeading id="overview-title" eyebrow={solution.name} title={solution.summary} size="md" />
+              <SectionHeading id="overview-title" title={solution.summary} size="md" />
               {solution.intro.map((paragraph) => (
                 <p key={paragraph} className="mt-4 text-[15px] leading-7 text-neutral-700">
                   {paragraph}
@@ -94,14 +95,13 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
         </Container>
       </section>
 
-      <section aria-labelledby="suggested-title" className="bg-[#f2ede5] py-16 lg:py-20">
+      <section aria-labelledby="suggested-title" className="bg-[#ede5d8] py-16 lg:py-20">
         <Container>
           <FadeIn>
             <SectionHeading
               id="suggested-title"
-              eyebrow="Recommended"
-              title="Panels to Explore"
-              link={{ label: "View All Products", href: "/products" }}
+              title="Products to Explore"
+              link={{ label: "View All Products", href: "/products/all" }}
             />
           </FadeIn>
           <StaggerGroup as="ul" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -114,7 +114,7 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
         </Container>
       </section>
 
-      <section aria-labelledby="other-title" className="pt-16 lg:pt-20">
+      <section aria-labelledby="other-title" className="py-16 lg:py-20">
         <Container>
           <FadeIn>
             <h2 id="other-title" className="font-display text-2xl font-semibold text-espresso">
@@ -139,11 +139,14 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
         </Container>
       </section>
 
-      <CtaBanner
+      <SplitCtaBand
+        id="cta-title"
+        image="aboutCta"
         title="Let's Create Your Dream Space"
         text={`Tell us about your ${solution.name.toLowerCase()} project and we'll recommend the right finishes.`}
-        cta={{ label: "Request a Quote", href: "/contact#contact-form" }}
-      />
+      >
+        <ArrowButton href="/contact#contact-form">Request a Quote</ArrowButton>
+      </SplitCtaBand>
     </main>
   );
 }

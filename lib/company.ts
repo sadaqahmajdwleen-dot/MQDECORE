@@ -79,3 +79,18 @@ export const projectTypes = [
   "Institutional",
   "Other",
 ] as const;
+
+/** Figures supplied with the approved page designs. */
+export const homeStatistics = [
+  { value: "30+", label: "Projects" },
+  { value: "10", label: "Countries" },
+  { value: "40+", label: "Products" },
+  { value: "4,000+", label: "Happy Clients" },
+  { value: "10,000+", label: "Square Meters" },
+];
+
+export const projectStatistics = [
+  { value: "100+", label: "Projects Completed" },
+  { value: "50+", label: "Happy Clients" },
+  { value: "10+", label: "Countries" },
+];

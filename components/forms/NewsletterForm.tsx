@@ -32,14 +32,14 @@ export default function NewsletterForm({ variant = "footer", className = "" }: N
     ? "text-red-300"
     : state.status === "success"
       ? "text-emerald-300"
-      : "text-white/60";
+      : "text-white/80";
 
   const banner = variant === "banner";
 
   return (
     <form action={formAction} onSubmit={onSubmit} noValidate className={className}>
       <div
-        className={`flex overflow-hidden rounded-md ring-1 transition-shadow focus-within:ring-2 focus-within:ring-gold ${
+        className={`flex overflow-hidden rounded-[6px] ring-1 transition-shadow focus-within:ring-2 focus-within:ring-gold ${
           isError ? "ring-red-400" : "ring-transparent"
         } ${banner ? "max-w-[460px]" : "max-w-[300px]"}`}
       >
@@ -51,20 +51,21 @@ export default function NewsletterForm({ variant = "footer", className = "" }: N
           type="email"
           name="email"
           autoComplete="email"
-          placeholder="Your email address"
+          placeholder="Your email address…"
+          spellCheck={false}
           aria-invalid={isError || undefined}
           aria-describedby={message ? messageId : undefined}
           onChange={() => clientError && setClientError(undefined)}
-          className={`min-w-0 flex-1 bg-white px-4 text-espresso placeholder:text-neutral-400 focus:outline-none ${
-            banner ? "h-12 text-sm" : "h-10 text-[13px]"
+          className={`min-w-0 flex-1 bg-white px-4 text-espresso placeholder:text-ink-soft focus:outline-none ${
+            banner ? "h-[50px] text-base" : "h-10 text-[13px]"
           }`}
         />
         <button
           type="submit"
           disabled={pending}
           aria-label={banner ? undefined : "Subscribe"}
-          className={`flex shrink-0 items-center justify-center gap-2 bg-gold font-semibold text-white transition-colors hover:bg-gold-dark disabled:cursor-wait disabled:opacity-80 ${
-            banner ? "h-12 px-5 text-sm" : "h-10 w-11"
+          className={`flex shrink-0 items-center justify-center gap-2 bg-gold font-semibold text-on-gold transition-colors hover:bg-gold-light disabled:cursor-wait disabled:opacity-80 ${
+            banner ? "h-[50px] px-5 text-[15px]" : "h-10 w-11"
           }`}
         >
           {banner && (pending ? "Subscribing…" : "Subscribe")}
@@ -75,7 +76,7 @@ export default function NewsletterForm({ variant = "footer", className = "" }: N
           )}
         </button>
       </div>
-      <p id={messageId} role="status" aria-live="polite" className={`mt-1.5 min-h-4 text-[11.5px] ${tone}`}>
+      <p id={messageId} role="status" aria-live="polite" className={`mt-1.5 min-h-6 text-sm leading-6 ${tone}`}>
         {message}
       </p>
     </form>

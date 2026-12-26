@@ -67,7 +67,7 @@ export default function Tabs({ tabs, label }: TabsProps) {
               onClick={() => setActive(index)}
               onKeyDown={onKeyDown}
               className={`relative shrink-0 px-4 py-3 text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
-                selected ? "text-espresso" : "text-neutral-500 hover:text-espresso"
+                selected ? "text-espresso" : "text-ink-soft hover:text-espresso"
               }`}
             >
               {tab.label}

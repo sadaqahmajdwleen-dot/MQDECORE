@@ -5,9 +5,8 @@ import emblemGold from "@/public/logo/mq-decor-emblem-gold.png";
 
 type LogoProps = {
   /**
-   * `horizontal`: compact emblem for the header.
-   * `stacked`: larger emblem for the footer.
-   * (Variant names kept for existing call sites.)
+   * `horizontal`: header emblem, which hangs below the bar until the page scrolls.
+   * `stacked`: footer emblem.
    */
   variant?: "horizontal" | "stacked";
   className?: string;
@@ -25,17 +24,19 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
     <Link
       href="/"
       aria-label={`${siteConfig.name} — Home`}
-      className={`block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${className}`}
+      className={`block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+        stacked ? "" : "self-start pt-1.5"
+      } ${className}`}
     >
       <Image
         src={emblemGold}
         alt=""
         preload={!stacked}
-        sizes={stacked ? "180px" : "90px"}
+        sizes={stacked ? "150px" : "120px"}
         className={
           stacked
-            ? "h-auto w-[150px] drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
-            : "h-[50px] w-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] lg:h-[60px]"
+            ? "h-auto w-[120px]"
+            : "h-[72px] w-auto origin-top-left transition-transform duration-300 ease-out group-data-scrolled/header:scale-[0.76] motion-reduce:transition-none lg:h-[94px] lg:group-data-scrolled/header:scale-[0.72]"
         }
       />
     </Link>

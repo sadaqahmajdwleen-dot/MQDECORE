@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { GalleryView } from "@/lib/catalog";
-import MaterialPlaceholder from "./MaterialPlaceholder";
 
 type ProductMediaProps = {
   view: GalleryView;
@@ -13,11 +12,11 @@ type ProductMediaProps = {
 };
 
 /**
- * One gallery view: the original product photo when there is one, otherwise
- * the CSS material placeholder used by the original wall-panel lines.
+ * One gallery view: the original product photo when there is one, otherwise an
+ * empty frame. To add a photo, set `image` on the gallery view in lib/catalog.ts.
  */
 export default function ProductMedia({ view, sizes, priority, fit = "contain", alt }: ProductMediaProps) {
-  if (!view.image) return <MaterialPlaceholder kind={view.placeholder ?? "slat"} />;
+  if (!view.image) return <div data-image-key={`product: ${view.label}`} className="absolute inset-0 bg-slot-light" />;
   return (
     <Image
       src={view.image.src}

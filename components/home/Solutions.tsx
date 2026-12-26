@@ -72,7 +72,7 @@ export default function Solutions() {
                     className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 py-5 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:gap-x-6 sm:py-6"
                   >
                     <span className="flex items-center gap-4 sm:gap-5">
-                      <span aria-hidden="true" className="hidden w-6 text-xs font-medium tracking-wider text-white/40 tabular-nums sm:inline-block">
+                      <span aria-hidden="true" className="hidden w-6 text-xs font-medium tracking-wider text-white/50 tabular-nums sm:inline-block">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <Icon

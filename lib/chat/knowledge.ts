@@ -8,7 +8,8 @@
  * coverage claims). When those are verified, they can be added here.
  */
 import { catalogCategories, productCollections, products } from "@/lib/catalog";
-import { faqContent, footerContent, quoteLink, siteConfig, solutions } from "@/lib/site-data";
+import { contactDetails } from "@/lib/contact";
+import { faqContent, quoteLink, siteConfig, solutions } from "@/lib/site-data";
 
 function catalogSection() {
   const lines = productCollections.map((collection) => {
@@ -27,11 +28,11 @@ function catalogSection() {
               : `    - ${p.name}${p.codes?.length ? ` [${p.codes.join(", ")}]` : ""} — /products/${p.slug}`,
           )
           .join("\n");
-        return `  - ${category.name} (filtered list: /products?category=${category.slug})\n${list}`;
+        return `  - ${category.name} (filtered list: /products/all?category=${category.slug})\n${list}`;
       })
       .filter(Boolean)
       .join("\n");
-    return `- ${collection.name}: ${collection.description} (filtered list: /products?category=${collection.slug})\n${detail}`;
+    return `- ${collection.name}: ${collection.description} (filtered list: /products/all?category=${collection.slug})\n${detail}`;
   });
   return lines.join("\n");
 }
@@ -43,19 +44,24 @@ function verifiedFaq() {
 }
 
 function contactSection() {
-  const { contact } = footerContent;
-  if (contact.verified) {
-    return `Phone: ${contact.phone}. Email: ${contact.email}. Address: ${contact.addressLines.join(", ")}.`;
-  }
-  return "Phone, email, address and business hours have NOT been published yet. Do not provide or guess any. Direct customers to the contact form.";
+  const { location, phone, email } = contactDetails;
+  return [
+    `Location: ${location}.`,
+    phone ? `Phone: ${phone}.` : "",
+    email ? `Email: ${email}.` : "",
+    "Any other contact detail (street address, business hours, or a phone or email not listed here) has NOT been published. Do not provide or guess it. Direct customers to the contact form.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 const pages = [
   ["/", "Home"],
-  ["/catalog", "Catalog — every category and collection, plus PDF catalog downloads when available"],
-  ["/products", "Products — full product browser with category filters"],
+  ["/catalog", "Catalog — product catalog, brochures, technical specifications and installation guides"],
+  ["/products", "Products — featured collections and new arrivals"],
+  ["/products/all", "All products — full product browser with search and category filters"],
   ["/solutions", "Solutions by sector"],
-  ["/projects", "Projects / inspiration"],
+  ["/projects", "Projects gallery"],
   ["/about", "About MQ Modern Decor"],
   ["/resources", "Resources and articles, including /resources/wall-panel-installation-guide"],
   ["/contact", "Contact page"],

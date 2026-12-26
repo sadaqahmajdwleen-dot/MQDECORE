@@ -45,7 +45,7 @@ export default function ProfessionalSupplies() {
               ladders, carts and display stands.
             </p>
             <Link
-              href="/products?category=tools-supplies#catalog"
+              href="/products/all?category=tools-supplies"
               className="group mt-6 inline-flex h-11 items-center gap-2 rounded-md bg-gold px-6 text-[13px] font-semibold text-on-gold transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-light"
             >
               Explore Tools
@@ -55,7 +55,7 @@ export default function ProfessionalSupplies() {
               {categories.map(({ category, count }) => (
                 <li key={category.slug}>
                   <Link
-                    href={`/products?category=${category.slug}#catalog`}
+                    href={`/products/all?category=${category.slug}`}
                     className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/15 px-3 text-[12px] text-white/80 transition-colors hover:border-gold hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                   >
                     {category.name}

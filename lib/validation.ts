@@ -5,7 +5,6 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export type ContactFields = {
   name: string;
   email: string;
-  projectType: string;
   message: string;
 };
 
@@ -27,8 +26,6 @@ export function validateContact(fields: ContactFields): ContactErrors {
 
   const emailError = validateEmail(fields.email);
   if (emailError) errors.email = emailError;
-
-  if (!fields.projectType) errors.projectType = "Please choose a project type.";
 
   const message = fields.message.trim();
   if (!message) errors.message = "Please tell us a little about your project.";

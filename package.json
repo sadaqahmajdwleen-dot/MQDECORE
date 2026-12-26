@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:visual": "playwright test tests/visual.spec.ts",
+    "test:visual:baseline": "playwright test tests/visual.spec.ts --update-snapshots",
+    "test:quality": "playwright test tests/quality.spec.ts",
+    "test:site": "playwright test tests/site.spec.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",
@@ -16,6 +20,8 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

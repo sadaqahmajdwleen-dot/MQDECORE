@@ -13,7 +13,7 @@ type BreadcrumbsProps = {
 
 /** Accessible breadcrumb trail + BreadcrumbList structured data. */
 export default function Breadcrumbs({ items, tone = "light", className = "" }: BreadcrumbsProps) {
-  const muted = tone === "light" ? "text-white/70" : "text-neutral-500";
+  const muted = tone === "light" ? "text-white/70" : "text-ink-soft";
   const current = tone === "light" ? "text-white" : "text-espresso";
 
   const jsonLd = {

@@ -77,7 +77,7 @@ async function ArticlePageContent({ params }: { params: PageProps<"/resources/[s
     <main id="main-content" className="flex-1">
       <article aria-labelledby="article-title">
         {/* Dark header band (the fixed navbar sits on top of it) */}
-        <header className="relative isolate overflow-hidden bg-espresso pt-28 pb-24 lg:pt-36 lg:pb-32">
+        <header className="relative isolate overflow-hidden bg-espresso pt-16 pb-24 lg:pt-20 lg:pb-32">
           <div className="absolute top-0 right-[15%] -z-10 size-[26rem] rounded-full bg-gold/15 blur-3xl" />
           <Container className="max-w-[860px]">
             <div className="hero-enter">
@@ -89,12 +89,9 @@ async function ArticlePageContent({ params }: { params: PageProps<"/resources/[s
                 ]}
               />
             </div>
-            <p className="hero-enter mt-6 text-[11px] font-semibold tracking-[0.16em] text-gold uppercase" style={{ "--d": "80ms" } as React.CSSProperties}>
-              {article.topic}
-            </p>
             <h1
               id="article-title"
-              className="hero-enter mt-3 font-display text-[2.1rem] leading-[1.12] font-semibold text-white sm:text-[2.8rem]"
+              className="hero-title-enter mt-6 font-display text-[2.1rem] leading-[1.12] font-medium text-gold-light sm:text-[3rem]"
               style={{ "--d": "140ms" } as React.CSSProperties}
             >
               {article.title}
@@ -153,7 +150,7 @@ async function ArticlePageContent({ params }: { params: PageProps<"/resources/[s
         />
       </article>
 
-      <section aria-labelledby="more-title" className="pt-12">
+      <section aria-labelledby="more-title" className="pt-12 pb-16 lg:pb-20">
         <Container>
           <FadeIn>
             <h2 id="more-title" className="font-display text-[1.8rem] font-semibold text-espresso">

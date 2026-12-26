@@ -3,7 +3,7 @@
  * Copy describes typical design goals per sector — it makes no claims about
  * completed projects, certifications or performance.
  */
-import type { MaterialPlaceholderKind, ProjectPlaceholderKind } from "./site-data";
+import type { ImageKey } from "./images";
 
 export type SolutionDetail = {
   slug: string;
@@ -15,15 +15,14 @@ export type SolutionDetail = {
   spaces: string[];
   /** Catalog category slugs (lib/catalog.ts) worth exploring for this sector. */
   categories: string[];
-  scene: ProjectPlaceholderKind;
-  material: MaterialPlaceholderKind;
-  /** Real photo — replaces the placeholder when provided. */
-  image?: { src: string; alt: string };
+  /** Overview photo (key in lib/images.ts). */
+  image: ImageKey;
 };
 
 export const solutionDetails: SolutionDetail[] = [
   {
     slug: "residential",
+    image: "solutionResidential",
     name: "Residential",
     tagline: "Warm, personal interiors",
     summary: "Feature walls, living rooms, bedrooms and entrances that feel considered and calm.",
@@ -33,11 +32,10 @@ export const solutionDetails: SolutionDetail[] = [
     ],
     spaces: ["Living rooms & TV walls", "Bedrooms & headboard walls", "Entrances & hallways", "Bathrooms & powder rooms"],
     categories: ["acoustic-panels", "marble-panels", "fluted-panels", "pvc-marble-sheets"],
-    scene: "residential",
-    material: "slat",
   },
   {
     slug: "commercial",
+    image: "solutionCommercial",
     name: "Commercial",
     tagline: "Spaces that represent your brand",
     summary: "Offices, retail and reception areas with a polished, durable first impression.",
@@ -47,11 +45,10 @@ export const solutionDetails: SolutionDetail[] = [
     ],
     spaces: ["Reception & lobby walls", "Offices & meeting rooms", "Retail stores & showrooms", "Corridors & common areas"],
     categories: ["acoustic-panels", "marble-panels", "fluted-panels", "ceiling-panels"],
-    scene: "office",
-    material: "fluted",
   },
   {
     slug: "industrial",
+    image: "solutionIndustrial",
     name: "Industrial",
     tagline: "Practical finishes for working spaces",
     summary: "Clean, robust wall finishes for offices, break rooms and customer areas within industrial sites.",
@@ -61,11 +58,10 @@ export const solutionDetails: SolutionDetail[] = [
     ],
     spaces: ["Visitor reception", "Site offices", "Training rooms", "Staff break areas"],
     categories: ["pvc-marble-sheets", "stone-panels", "exterior-panels"],
-    scene: "retail",
-    material: "stone",
   },
   {
     slug: "hospitality",
+    image: "solutionHospitality",
     name: "Hospitality",
     tagline: "Memorable guest experiences",
     summary: "Hotels, restaurants and lounges with atmosphere, warmth and a sense of luxury.",
@@ -75,11 +71,10 @@ export const solutionDetails: SolutionDetail[] = [
     ],
     spaces: ["Hotel lobbies & lounges", "Guest rooms & suites", "Restaurants & bars", "Spas & wellness areas"],
     categories: ["marble-panels", "acoustic-panels", "fluted-panels", "ceiling-panels"],
-    scene: "hospitality",
-    material: "marble",
   },
   {
     slug: "institutional",
+    image: "solutionInstitutional",
     name: "Institutional",
     tagline: "Dignified, lasting public spaces",
     summary: "Schools, healthcare, civic and religious buildings with calm, timeless interiors.",
@@ -89,8 +84,6 @@ export const solutionDetails: SolutionDetail[] = [
     ],
     spaces: ["Entrance halls", "Auditoriums & halls", "Libraries & study areas", "Corridors & waiting areas"],
     categories: ["acoustic-panels", "ceiling-panels", "pvc-marble-sheets"],
-    scene: "office",
-    material: "ceiling",
   },
 ];
 

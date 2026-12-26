@@ -16,7 +16,7 @@ type CategoryCardProps = {
 export default function CategoryCard({ collection, photo, count, sizes, focus = "center" }: CategoryCardProps) {
   return (
     <Link
-      href={`/products?category=${collection.slug}#catalog`}
+      href={`/products/all?category=${collection.slug}`}
       className="group relative isolate flex aspect-[3/4] overflow-hidden rounded-lg border border-gold/45 bg-espresso shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)] transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:border-gold-light hover:shadow-[0_30px_60px_-28px_rgba(198,154,80,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:hover:translate-y-0"
     >
       {photo && (

@@ -1,53 +1,121 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { FadeIn } from "@/components/motion/Reveal";
-import { ProductCatalog, ProductCatalogView } from "@/components/products/catalog/ProductCatalog";
-import FeaturedCollections from "@/components/products/landing/FeaturedCollections";
-import NewArrivals from "@/components/products/landing/NewArrivals";
-import ProductsHero from "@/components/products/landing/ProductsHero";
-import ProfessionalSupplies from "@/components/products/landing/ProfessionalSupplies";
-import RequestQuoteCTA from "@/components/products/landing/RequestQuoteCTA";
-import SectionIntro from "@/components/products/landing/SectionIntro";
+import Link from "next/link";
+import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
+import ArrowButton from "@/components/ui/ArrowButton";
+import ButtonLink from "@/components/ui/Button";
+import CollectionCard from "@/components/ui/CollectionCard";
 import Container from "@/components/ui/Container";
+import { SplitCtaBand } from "@/components/ui/CtaBand";
+import { ArrowRightIcon } from "@/components/ui/Icons";
+import ImageSlot from "@/components/ui/ImageSlot";
+import PageHero from "@/components/ui/PageHero";
+import SectionTitle from "@/components/ui/SectionTitle";
+import { getProduct } from "@/lib/catalog";
+import { featuredCollections, newArrivalCards } from "@/lib/collections";
+import { quoteLink } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Products — Decorative Collections",
+  title: "Our Collection",
   description:
-    "Explore the MQ Modern Decor collection: acoustic wall panels, LED and decorative mirrors, artificial plants and flowers, crystal lighting, wall art, and professional installation supplies.",
+    "Discover the MQ Modern Decor collection: wall panels, mirrors and frames, artificial plants and flowers, lighting, and installation supplies.",
   alternates: { canonical: "/products" },
 };
 
 export default function ProductsPage() {
-  return (
-    <main id="main-content" className="flex-1 bg-cream">
-      <ProductsHero />
-      <FeaturedCollections />
-      <NewArrivals />
+  const arrivals = newArrivalCards.flatMap(({ slug, image }) => {
+    const product = getProduct(slug);
+    return product ? [{ product, image }] : [];
+  });
 
-      <section id="catalog" aria-labelledby="catalog-title" className="scroll-mt-20 border-t border-[#e2d9c8] bg-[#fbf9f5] py-20 lg:py-24">
+  return (
+    <main id="main-content" className="flex-1">
+      <PageHero
+        image="collectionHero"
+        title="Discover Our Collection"
+        subtitle="Discover thoughtfully selected decorative products and elegant solutions designed to transform every space."
+      >
+        <ArrowButton href="#collections">Explore Collection</ArrowButton>
+        <ButtonLink href={quoteLink.href} variant="outline">
+          {quoteLink.label}
+        </ButtonLink>
+      </PageHero>
+
+      <section id="collections" aria-labelledby="collections-title" className="border-t border-gold/30 bg-espresso py-14 lg:py-16">
         <Container>
           <FadeIn>
-            <SectionIntro
-              id="catalog-title"
-              eyebrow="The Complete Catalog"
-              title="Browse Every Piece"
-              description="Search by product name or item code, filter by collection, and request a quote for anything that suits your project."
-            />
+            <SectionTitle id="collections-title" tone="dark">
+              Our Featured Collections
+            </SectionTitle>
           </FadeIn>
-          <div className="mt-10">
-            {/*
-              The prerendered HTML shows the full catalog (fallback); once the URL
-              is known, ProductCatalog applies any ?category= filter.
-            */}
-            <Suspense fallback={<ProductCatalogView urlFilter={null} />}>
-              <ProductCatalog />
-            </Suspense>
-          </div>
+          <StaggerGroup as="ul" className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {featuredCollections.map((collection) => (
+              <StaggerItem as="li" key={collection.title}>
+                <CollectionCard {...collection} tone="dark" />
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </Container>
       </section>
 
-      <ProfessionalSupplies />
-      <RequestQuoteCTA />
+      <section aria-labelledby="arrivals-title" className="py-14 lg:py-20">
+        <Container>
+          <FadeIn>
+            <SectionTitle
+              id="arrivals-title"
+              aside={
+                <Link
+                  href="/products/all"
+                  className="group inline-flex items-center gap-2 rounded-sm text-[15px] font-bold text-ink transition-colors hover:text-gold-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  View All Products
+                  <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
+                </Link>
+              }
+            >
+              New Arrivals
+            </SectionTitle>
+          </FadeIn>
+          <StaggerGroup as="ul" className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {arrivals.map(({ product, image }) => (
+              <StaggerItem
+                as="li"
+                key={product.slug}
+                className="group flex flex-col overflow-hidden rounded-[10px] bg-[#fdfbf7] p-2.5 shadow-[0_16px_34px_-24px_rgba(33,25,20,0.5)] ring-1 ring-gold/25 sm:p-3"
+              >
+                <ImageSlot name={image} sizes="(min-width: 1024px) 300px, 50vw" className="rounded-[6px]" />
+                <div className="flex flex-1 flex-col px-1 pt-4 pb-1 text-center">
+                  <h3 className="font-display text-[1.15rem] leading-snug font-semibold text-balance text-ink sm:text-[1.25rem]">
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="rounded-sm transition-colors hover:text-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      {product.name}
+                    </Link>
+                  </h3>
+                  <div className="mt-auto pt-4">
+                    <Link
+                      href={`/contact?product=${product.slug}#contact-form`}
+                      aria-label={`Request a Quote: ${product.name}`}
+                      className="flex min-h-11 items-center justify-center rounded-[6px] bg-bronze px-2 text-sm font-bold text-white transition-colors duration-300 hover:bg-espresso hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-[15px]"
+                    >
+                      Request a Quote
+                    </Link>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </Container>
+      </section>
+
+      <SplitCtaBand
+        id="tools-title"
+        title="Tools & Installation Supplies"
+        text="Professional tools and materials for perfect installation."
+        image="toolsSupplies"
+      >
+        <ArrowButton href="/products/all?category=tools-supplies">Learn More</ArrowButton>
+      </SplitCtaBand>
     </main>
   );
 }

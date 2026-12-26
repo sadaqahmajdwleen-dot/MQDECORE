@@ -5,7 +5,7 @@
  * avoid specific figures (ratings, lifespans, test results). Before adding any
  * technical claim, cite the manufacturer data sheet or another source.
  */
-import type { MaterialPlaceholderKind, ProjectPlaceholderKind } from "./site-data";
+import type { ImageKey } from "./images";
 
 export type ArticleSection = {
   heading: string;
@@ -20,22 +20,20 @@ export type Article = {
   topic: string;
   /** ISO date. */
   published: string;
-  cover:
-    | { type: "material"; kind: MaterialPlaceholderKind }
-    | { type: "scene"; kind: ProjectPlaceholderKind };
-  image?: { src: string; alt: string };
+  /** Cover photo (key in lib/images.ts). */
+  image: ImageKey;
   sections: ArticleSection[];
 };
 
 export const articles: Article[] = [
   {
     slug: "what-are-acoustic-slat-wall-panels",
+    image: "articleAcousticSlat",
     title: "What Are Acoustic Slat Wall Panels?",
     excerpt:
       "How slatted wood-look panels with a felt backing work, where they look best and what to consider before choosing them.",
     topic: "Product Guide",
     published: "2026-10-06",
-    cover: { type: "material", kind: "slat" },
     sections: [
       {
         heading: "A closer look at the design",
@@ -71,12 +69,12 @@ export const articles: Article[] = [
   },
   {
     slug: "pvc-marble-vs-natural-marble",
+    image: "articlePvcMarble",
     title: "PVC Marble vs Natural Marble: What's the Difference?",
     excerpt:
       "Natural stone or a marble-look sheet? A plain-language comparison of appearance, handling, installation and budget considerations.",
     topic: "Materials",
     published: "2026-09-22",
-    cover: { type: "material", kind: "marble" },
     sections: [
       {
         heading: "Two different materials",
@@ -117,12 +115,12 @@ export const articles: Article[] = [
   },
   {
     slug: "best-wall-panels-for-modern-living-rooms",
+    image: "articleLivingRooms",
     title: "Best Wall Panels for Modern Living Rooms",
     excerpt:
       "Slats, marble, fluted or stone? Ideas for creating a living-room feature wall that feels modern, warm and balanced.",
     topic: "Design Ideas",
     published: "2026-09-08",
-    cover: { type: "scene", kind: "residential" },
     sections: [
       {
         heading: "Start with the focal point",
@@ -156,12 +154,12 @@ export const articles: Article[] = [
   },
   {
     slug: "how-to-choose-wall-panels-for-commercial-spaces",
+    image: "articleCommercial",
     title: "How to Choose Wall Panels for Commercial Spaces",
     excerpt:
       "A practical checklist for offices, retail, hospitality and public spaces — from brand fit to compliance questions.",
     topic: "Commercial",
     published: "2026-08-25",
-    cover: { type: "scene", kind: "office" },
     sections: [
       {
         heading: "Begin with the brief",
@@ -196,12 +194,12 @@ export const articles: Article[] = [
   },
   {
     slug: "wall-panel-installation-guide",
+    image: "articleInstallation",
     title: "Wall Panel Installation: A Complete Guide",
     excerpt:
       "What to prepare before installation day, the typical steps involved and when to call in a professional installer.",
     topic: "Installation",
     published: "2026-08-11",
-    cover: { type: "material", kind: "fluted" },
     sections: [
       {
         heading: "Always follow the product instructions",
@@ -240,12 +238,12 @@ export const articles: Article[] = [
   },
   {
     slug: "how-to-maintain-pvc-marble-panels",
+    image: "articleMaintenance",
     title: "How to Maintain PVC Marble Panels",
     excerpt:
       "Simple everyday care to keep marble-look panels looking glossy and fresh — and what to avoid.",
     topic: "Care",
     published: "2026-07-28",
-    cover: { type: "material", kind: "pvcMarble" },
     sections: [
       {
         heading: "Everyday cleaning",

@@ -1,40 +1,45 @@
 @import "tailwindcss";
 
 /*
- * MQ Modern Decor — brand design tokens (matched to design/homepage-reference.png).
+ * MQ Decor design tokens, taken from the approved page designs.
  * Exposed to Tailwind as utilities, e.g. `bg-espresso`, `text-gold`, `font-display`.
  */
 @theme {
-  /*
-   * Approved brand palette (luxury black & gold). The original token names are
-   * kept so every component picks up the palette without per-page rewrites.
-   * Deep Black #151311 · Rich Black #0D0C0B · Antique Gold #C69A50 ·
-   * Champagne Gold #E5C58B · Walnut Brown #493326 · Warm Ivory #F4F0E8
-   */
-  --color-espresso: #151311;
-  --color-umber: #0d0c0b;
-  --color-walnut: #493326;
-  --color-gold: #c69a50;
-  --color-gold-light: #e5c58b;
-  /* Antique gold darkened for text and hover states on light surfaces (≥4.5:1 on ivory). */
-  --color-gold-dark: #7d5f2c;
-  /* Text and hover colours for gold buttons. */
-  --color-on-gold: #151311;
-  --color-gold-hover: #e5c58b;
-  --color-cream: #f4f0e8;
+  /* Surfaces */
+  --color-espresso: #0b0908; /* primary: header, heroes, dark bands */
+  --color-umber: #0b0908;
+  --color-walnut: #211914; /* secondary dark */
+  --color-cream: #f5efe5; /* page background */
   --color-ivory: #ffffff;
-  --color-navy: #18254d;
-  --color-charcoal: #1f1f1f;
 
-  /* Showroom palette (Products pages): luxury black & gold. */
-  --color-onyx: #151311;
-  --color-onyx-deep: #0d0c0b;
-  --color-antique: #c69a50;
-  /* Antique gold darkened for small text on light surfaces (≥4.5:1 on linen). */
-  --color-antique-deep: #7d5f2c;
-  --color-champagne: #e5c58b;
-  --color-walnut-brown: #493326;
-  --color-linen: #f4f0e8;
+  /* Text on light surfaces */
+  --color-ink: #28211b;
+  --color-ink-soft: #5b5047;
+
+  /* Gold */
+  --color-gold: #c5a064;
+  --color-gold-light: #e2c18b;
+  --color-gold-dark: #7a5c2a; /* gold for text on cream (at least 4.5:1) */
+  --color-on-gold: #0b0908;
+  --color-gold-hover: #e2c18b;
+
+  /* Brown buttons on product cards */
+  --color-bronze: #4a3524;
+
+  /* Empty image frames (components/ui/ImageSlot.tsx) */
+  --color-slot-light: #ddd4c6;
+  --color-slot-dark: #2c251f;
+
+  /* Aliases used by the product browser and product pages */
+  --color-onyx: var(--color-espresso);
+  --color-onyx-deep: var(--color-espresso);
+  --color-antique: var(--color-gold);
+  --color-antique-deep: var(--color-gold-dark);
+  --color-champagne: var(--color-gold-light);
+  --color-walnut-brown: var(--color-walnut);
+  --color-linen: var(--color-cream);
+  --color-navy: #18254d;
+  --color-charcoal: #28211b;
 }
 
 @theme inline {
@@ -44,7 +49,21 @@
 
 :root {
   --background: var(--color-cream);
-  --foreground: var(--color-espresso);
+  --foreground: var(--color-ink);
+}
+
+/* Smooth in-page scrolling. Next.js turns it off during route changes (data-scroll-behavior). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+html {
+  scroll-padding-top: 6.5rem;
+}
+
+:where(a, button, input, textarea, summary) {
+  touch-action: manipulation;
 }
 
 body {
@@ -158,6 +177,19 @@ body {
   animation-delay: var(--d, 0ms);
 }
 
+/* Hero headline: moves without fading, so it is readable from the first paint. */
+@keyframes mq-title {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-title-enter {
+  animation: mq-title 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Hero backdrops slowly settle from a slight zoom. */
 .hero-bg-enter {
   animation: mq-settle 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -206,6 +238,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-enter,
+  .hero-title-enter,
   .hero-bg-enter,
   .page-enter {
     animation: none;

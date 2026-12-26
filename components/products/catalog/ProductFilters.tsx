@@ -73,7 +73,7 @@ export default function ProductFilters({
           }`}
         >
           {label}
-          <span className={`text-[11px] tabular-nums ${active ? "text-champagne/70" : "text-neutral-400"}`}>{count}</span>
+          <span className={`text-[11px] tabular-nums ${active ? "text-champagne/70" : "text-ink-soft"}`}>{count}</span>
         </button>
       </li>
     );
@@ -96,7 +96,7 @@ export default function ProductFilters({
           <label htmlFor={searchId} className="sr-only">
             Search by product name or item code
           </label>
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-400" />
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-soft" />
           <input
             id={searchId}
             type="search"
@@ -104,7 +104,7 @@ export default function ProductFilters({
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Search by name or code, e.g. olive tree or MQ-KX3"
             autoComplete="off"
-            className="h-11 w-full rounded-[3px] border border-[#ddd3c2] bg-white pr-4 pl-10 text-[13px] text-onyx transition-colors placeholder:text-neutral-400 hover:border-antique/70 focus:border-antique focus:ring-2 focus:ring-antique/30 focus:outline-none"
+            className="h-11 w-full rounded-[3px] border border-[#ddd3c2] bg-white pr-4 pl-10 text-[13px] text-onyx transition-colors placeholder:text-ink-soft hover:border-antique/70 focus:border-antique focus:ring-2 focus:ring-antique/30 focus:outline-none"
           />
         </div>
 
@@ -126,7 +126,7 @@ export default function ProductFilters({
               </option>
             ))}
           </select>
-          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-neutral-500" />
+          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ink-soft" />
         </div>
 
         <div className="relative">
@@ -140,7 +140,7 @@ export default function ProductFilters({
               </option>
             ))}
           </select>
-          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-neutral-500" />
+          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ink-soft" />
         </div>
 
         <button

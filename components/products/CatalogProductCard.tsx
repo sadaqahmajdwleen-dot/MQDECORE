@@ -44,7 +44,7 @@ export default function CatalogProductCard({
             {product.name}
           </Link>
         </Heading>
-        {category && <p className="mt-0.5 truncate text-[11.5px] text-neutral-500">{category.name}</p>}
+        {category && <p className="mt-0.5 truncate text-[11.5px] text-ink-soft">{category.name}</p>}
 
         <div className="mt-auto grid gap-1.5 pt-3">
           <Link

@@ -15,9 +15,9 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:300
 
 export const siteConfig = {
   name: "MQ Modern Decor",
-  tagline: "Premium Wall & Ceiling Solutions",
+  tagline: "Elegant Spaces. Timeless Style.",
   description:
-    "Premium wall panels, ceiling solutions, marble, acoustic, fluted, and stone panels for modern interiors and exteriors.",
+    "Wall panels, mirrors, artificial plants, lighting and decorative pieces for elegant homes, offices and commercial interiors.",
 } as const;
 
 export type NavLink = {
@@ -37,7 +37,7 @@ export const navLinks: NavLink[] = [
     href: "/products",
     children: productCollections.map((c) => ({
       label: c.name,
-      href: `/products?category=${c.slug}#catalog`,
+      href: `/products/all?category=${c.slug}`,
     })),
   },
   {
@@ -327,89 +327,4 @@ export const faqContent = {
       isPlaceholder: true,
     },
   ] satisfies FaqItem[],
-};
-
-/** A footer/link entry. Without `href` it renders as plain text (no broken links). */
-export type FooterLink = {
-  label: string;
-  /** Add only once the destination page exists. */
-  href?: string;
-};
-
-export type SocialPlatform = "linkedin" | "instagram" | "facebook" | "youtube" | "pinterest";
-
-export type SocialLink = {
-  platform: SocialPlatform;
-  label: string;
-  /** Verified profile URL. Until set, the icon is a non-interactive placeholder. */
-  href?: string;
-};
-
-export const footerContent = {
-  description:
-    "Premium wall panels and ceiling solutions for residential, commercial and hospitality interiors.",
-  // ⚠️ No verified social profiles yet — icons without `href` are not rendered.
-  social: [
-    { platform: "linkedin", label: "LinkedIn" },
-    { platform: "instagram", label: "Instagram" },
-    { platform: "facebook", label: "Facebook" },
-    { platform: "youtube", label: "YouTube" },
-    { platform: "pinterest", label: "Pinterest" },
-  ] satisfies SocialLink[],
-  // Links without `href` render as plain text until their page exists.
-  columns: [
-    {
-      title: "Products",
-      links: [
-        { label: "Wall Panels", href: "/products" },
-        { label: "Marble Panels", href: "/products?category=marble-panels" },
-        { label: "Slat Panels", href: "/products?category=acoustic-panels" },
-        { label: "Stone Panels", href: "/products?category=stone-panels" },
-        { label: "PVC Panels", href: "/products?category=pvc-marble-sheets" },
-        { label: "Ceiling Panels", href: "/products?category=ceiling-panels" },
-      ],
-    },
-    {
-      title: "Solutions",
-      links: [
-        { label: "Residential", href: "/solutions/residential" },
-        { label: "Commercial", href: "/solutions/commercial" },
-        { label: "Industrial", href: "/solutions/industrial" },
-        { label: "Hospitality", href: "/solutions/hospitality" },
-        { label: "Institutional", href: "/solutions/institutional" },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        { label: "Blog", href: "/resources" },
-        { label: "Installation Guide", href: "/resources/wall-panel-installation-guide" },
-        { label: "FAQs", href: "/contact#faq-title" },
-        { label: "Projects", href: "/projects" },
-        { label: "Product Catalog", href: "/catalog" },
-      ],
-    },
-  ] satisfies { title: string; links: FooterLink[] }[],
-  /**
-   * ⚠️ PLACEHOLDER CONTACT DETAILS — not real company information.
-   * Replace with verified details, then set `verified: true`
-   * (phone/email then become tel:/mailto: links automatically).
-   */
-  contact: {
-    verified: false,
-    title: "Contact Us",
-    addressLines: ["Business address to be confirmed"],
-    phone: "Phone number to be confirmed",
-    email: "Email address to be confirmed",
-  },
-  newsletter: {
-    title: "Stay Updated",
-    description: "Join our mailing list for design projects and product news.",
-  },
-  // Privacy Policy and Terms need approved legal copy before they get pages.
-  legalLinks: [
-    { label: "Privacy Policy" },
-    { label: "Terms of Service" },
-    { label: "Sitemap", href: "/sitemap.xml" },
-  ] satisfies FooterLink[],
 };

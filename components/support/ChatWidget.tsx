@@ -45,12 +45,12 @@ const QUICK_REPLIES: QuickReply[] = [
   {
     label: "Explore Our Products",
     href: "/products",
-    reply: "Here are our wall and ceiling panel collections: /products",
+    reply: "Here are our collections: /products",
   },
   {
     label: "View Catalog",
     href: "/catalog",
-    reply: "Opening our catalog — every category and collection in one place: /catalog",
+    reply: "Opening our catalog and resources: /catalog",
   },
   {
     label: "Request a Quote",
@@ -428,7 +428,7 @@ export default function ChatWidget() {
                   autoGrow(event.target);
                 }}
                 onKeyDown={onInputKeyDown}
-                className="scroll-slim max-h-[104px] min-h-10 flex-1 resize-none rounded-xl border border-black/10 bg-cream px-3.5 py-2 text-base leading-6 text-espresso placeholder:text-neutral-400 focus:border-[#8a6446] focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 sm:text-sm"
+                className="scroll-slim max-h-[104px] min-h-10 flex-1 resize-none rounded-xl border border-black/10 bg-cream px-3.5 py-2 text-base leading-6 text-espresso placeholder:text-ink-soft focus:border-[#8a6446] focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 sm:text-sm"
               />
               <button
                 type="submit"
@@ -466,7 +466,7 @@ function MessageBubble({ message, onLinkClick }: { message: Message; onLinkClick
       >
         <span className="sr-only">{mine ? "You said: " : "MQ Decor Assistant said: "}</span>
         {mine ? message.text : <LinkifiedText text={message.text} onLinkClick={onLinkClick} />}
-        <span className={`mt-1 block text-right text-[10.5px] ${mine ? "text-white/65" : "text-neutral-500"}`}>
+        <span className={`mt-1 block text-right text-[10.5px] ${mine ? "text-white/65" : "text-ink-soft"}`}>
           {message.time}
         </span>
       </div>

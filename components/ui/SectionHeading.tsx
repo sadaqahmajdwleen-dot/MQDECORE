@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
 type SectionHeadingProps = {
-  /** Small gold-lined label above the title, e.g. "Our Products". */
-  eyebrow: string;
+  /** Optional label above the title. The current page designs do not use one. */
+  eyebrow?: string;
   /** Plain text, or JSX when a specific line break is needed. */
   title: ReactNode;
   /** Used for `aria-labelledby` on the parent section. */
@@ -41,17 +41,17 @@ export default function SectionHeading({
   return (
     <div className={`flex flex-wrap items-end justify-between gap-x-10 gap-y-4 ${className}`}>
       <div className="max-w-[640px]">
-        <p
+        {eyebrow && <p
           className={`flex items-center gap-4 text-[11px] font-semibold tracking-[0.24em] uppercase ${
             dark ? "text-gold-light" : "text-gold-dark"
           }`}
         >
           <span aria-hidden="true" className="h-px w-10 bg-gold" />
           {eyebrow}
-        </p>
+        </p>}
         <h2
           id={id}
-          className={`mt-3 font-display leading-[1.12] font-semibold tracking-[-0.01em] text-balance ${
+          className={`font-display leading-[1.12] font-semibold tracking-[-0.01em] text-balance ${
             dark ? "text-white" : "text-espresso"
           } ${titleSizes[size]}`}
         >

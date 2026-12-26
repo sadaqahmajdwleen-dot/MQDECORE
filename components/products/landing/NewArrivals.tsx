@@ -17,7 +17,7 @@ export default function NewArrivals() {
           <OrnamentHeading
             id="new-arrivals-title"
             aside={
-              <Link href="#catalog" className="group inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-gold-dark hover:text-espresso">
+              <Link href="/products/all" className="group inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-gold-dark hover:text-espresso">
                 View All Products
                 <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2} />
               </Link>
