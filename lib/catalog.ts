@@ -1,11 +1,13 @@
 /**
  * Product catalog — one list for the whole site.
  *
- * Two sources are merged here:
+ * Three sources are merged here:
  * 1. `legacyProducts` — the original wall-panel lines (CSS placeholders, no
  *    photos yet). Their slugs/URLs are unchanged.
  * 2. `importedProducts` (lib/catalog-imported.ts) — products imported from the
  *    supplier documents, with their original photos.
+ * 3. `sheetProducts` (lib/catalog-sheets.ts) — decorative sheets, acrylic
+ *    mirror sheets and ceiling tiles.
  *
  * ⚠️ CONTENT NOTICE
  * - No prices, ratings, reviews or warranties are listed. Add them to `price` /
@@ -13,6 +15,7 @@
  * - Finish names on the legacy lines describe appearance and are indicative.
  */
 import { importedProducts } from "./catalog-imported";
+import { sheetProducts } from "./catalog-sheets";
 import type {
   CatalogCategory,
   CollectionSlug,
@@ -37,9 +40,9 @@ export type {
 export const productCollections: ProductCollection[] = [
   {
     slug: "wall-panels",
-    name: "Wall & Acoustic Panels",
+    name: "Wall & Ceiling Panels",
     tier: "decorative",
-    description: "Acoustic panels and feature-wall surfaces that set the tone of a room.",
+    description: "Decorative sheets, acoustic panels and ceiling tiles that set the tone of a room.",
     coverProduct: "mq-kx1-acoustic-panel",
   },
   {
@@ -91,6 +94,7 @@ export const productCollections: ProductCollection[] = [
  * slugs are kept so existing `?category=…` links keep working.
  */
 export const catalogCategories: CatalogCategory[] = [
+  { slug: "decorative-sheets", name: "Decorative Sheets", collection: "wall-panels" },
   { slug: "acoustic-panels", name: "Acoustic Panels", collection: "wall-panels", placeholder: "slat" },
   { slug: "marble-panels", name: "Marble Panels", collection: "wall-panels", placeholder: "marble" },
   { slug: "fluted-panels", name: "Fluted Panels", collection: "wall-panels", placeholder: "fluted" },
@@ -98,8 +102,10 @@ export const catalogCategories: CatalogCategory[] = [
   { slug: "pvc-marble-sheets", name: "PVC Marble Sheets", collection: "wall-panels", placeholder: "pvcMarble" },
   { slug: "exterior-panels", name: "Exterior Panels", collection: "wall-panels", placeholder: "exterior" },
   { slug: "ceiling-panels", name: "Ceiling Panels", collection: "wall-panels", placeholder: "ceiling" },
+  { slug: "ceiling-tiles", name: "Ceiling Tiles", collection: "wall-panels" },
   { slug: "led-mirrors", name: "LED Mirrors", collection: "mirrors-frames" },
   { slug: "decorative-mirrors", name: "Decorative Mirrors", collection: "mirrors-frames" },
+  { slug: "acrylic-mirror-sheets", name: "Acrylic Mirror Sheets", collection: "mirrors-frames" },
   { slug: "framed-art", name: "Framed Art", collection: "mirrors-frames" },
   { slug: "artificial-trees", name: "Artificial Trees", collection: "plants-flowers" },
   { slug: "potted-plants", name: "Potted Plants", collection: "plants-flowers" },
@@ -313,7 +319,7 @@ export const catalogDownloads: CatalogDownload[] = [];
 /** Every product on the site: original wall-panel lines first, then imported products. */
 export const products: Product[] = [
   ...legacyProducts,
-  ...importedProducts.map((product) => ({ finishes: [], applications: [], ...product })),
+  ...[...sheetProducts, ...importedProducts].map((product) => ({ finishes: [], applications: [], ...product })),
 ];
 
 const productIndex = new Map(products.map((product) => [product.slug, product]));

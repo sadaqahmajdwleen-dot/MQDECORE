@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import ImageSlot from "@/components/ui/ImageSlot";
@@ -13,14 +14,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
 };
 
-/** Add more keys here (and in lib/images.ts) to extend the gallery. */
-const gallery: ImageKey[] = [
-  "projectsGallery1",
-  "projectsGallery2",
-  "projectsGallery3",
-  "projectsGallery4",
-  "projectsGallery5",
-  "projectsGallery6",
+/** Each tile links to the surface it shows. Add more here (and in lib/images.ts) to extend the gallery. */
+const gallery: { image: ImageKey; surface: string; space: string; slug: string }[] = [
+  { image: "projectsGallery1", surface: "Gold Ribbon", space: "TV wall", slug: "sm-17-gold-ribbon" },
+  { image: "projectsGallery2", surface: "Copper Night", space: "Office", slug: "sm-33-copper-night" },
+  { image: "projectsGallery3", surface: "Botanical Blue", space: "Hallway", slug: "sm-38-botanical-blue" },
+  { image: "projectsGallery4", surface: "Alpine Noir", space: "Entrance", slug: "sm-11-alpine-noir" },
+  { image: "projectsGallery5", surface: "Gold Mirror", space: "TV wall", slug: "as-02-gold-mirror" },
+  { image: "projectsGallery6", surface: "Calacatta Smoke", space: "Reception", slug: "sm-12-calacatta-smoke" },
 ];
 
 export default function ProjectsPage() {
@@ -34,21 +35,27 @@ export default function ProjectsPage() {
             Projects gallery
           </h2>
           <StaggerGroup as="ul" amount={0.05} stagger={0.07} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
-            {gallery.map((name) => (
-              <StaggerItem as="li" key={name} className="group relative overflow-hidden rounded-[10px]">
-                <ImageSlot name={name} sizes="(min-width: 1024px) 420px, 50vw" />
-                {/* Hover: the image darkens slightly and a gold frame draws inward. */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/20"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-4 scale-105 rounded-[4px] border border-gold-light opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:transform-none"
-                />
+            {gallery.map(({ image, surface, space, slug }) => (
+              <StaggerItem as="li" key={image}>
+                <Link
+                  href={`/products/${slug}`}
+                  className="group relative block overflow-hidden rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  <ImageSlot name={image} sizes="(min-width: 1024px) 420px, 50vw" />
+                  <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-espresso/90 via-espresso/60 to-transparent px-4 pt-12 pb-3 sm:px-5 sm:pb-4">
+                    <span className="block font-display text-[1.15rem] leading-tight font-medium text-white sm:text-[1.4rem]">{surface}</span>
+                    <span className="mt-0.5 block text-sm text-gold-light">{space}</span>
+                  </span>
+                  {/* Hover: a gold frame draws inward. */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-3 scale-105 rounded-[4px] border border-gold-light opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:transform-none"
+                  />
+                </Link>
               </StaggerItem>
             ))}
           </StaggerGroup>
+          <p className="mt-4 text-[15px] text-ink-soft">Design previews of MQ Decor surfaces. Select one to see the product.</p>
 
           <FadeIn className="mt-10 lg:mt-12">
             <DarkStatBar label="Project statistics" stats={projectStatistics} />

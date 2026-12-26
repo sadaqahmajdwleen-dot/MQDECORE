@@ -7,6 +7,7 @@ export const PAGES = [
   { name: "products", path: "/products" },
   { name: "all-products", path: "/products/all" },
   { name: "product-detail", path: "/products/marble-panels" },
+  { name: "sheet-detail", path: "/products/sm-17-gold-ribbon" },
   { name: "article", path: "/resources/wall-panel-installation-guide" },
   { name: "solutions", path: "/solutions" },
   { name: "solution-detail", path: "/solutions/residential" },

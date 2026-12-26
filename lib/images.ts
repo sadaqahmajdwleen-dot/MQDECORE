@@ -30,75 +30,75 @@ export const siteImages = {
     src: "/images/home-hero-mq-decor-living-room.jpg",
     position: "20% 10%", // keeps the wall logo in view and clear of the headline
   },
-  homeWallPanels: { width: 720, height: 1040, alt: "" }, // decorative: the card title names it
-  homeMirrors: { width: 720, height: 1040, alt: "" },
-  homePlants: { width: 720, height: 1040, alt: "" },
-  homeLighting: { width: 720, height: 1040, alt: "" },
-  homeCtaLeft: { width: 700, height: 640, alt: "" }, // decorative
-  homeCtaRight: { width: 700, height: 640, alt: "" }, // decorative
+  homeWallPanels: { width: 720, height: 1040, alt: "", src: "/images/site/home-wall-panels.webp" }, // decorative: the card title names it
+  homeMirrors: { width: 720, height: 1040, alt: "", src: "/images/site/home-mirrors.webp" },
+  homePlants: { width: 720, height: 1040, alt: "", src: "/images/site/home-plants.webp" },
+  homeLighting: { width: 720, height: 1040, alt: "", src: "/images/site/home-lighting.webp" },
+  homeCtaLeft: { width: 700, height: 640, alt: "", src: "/images/site/cta-left.webp" }, // decorative
+  homeCtaRight: { width: 700, height: 640, alt: "", src: "/images/site/cta-right.webp" }, // decorative
 
   // About
-  aboutHero: { width: 1600, height: 900, alt: "" }, // decorative
-  aboutStory: { width: 1130, height: 1000, alt: "An interior by MQ Decor" },
-  aboutCta: { width: 1200, height: 640, alt: "" }, // decorative (also used on detail pages)
+  aboutHero: { width: 1600, height: 900, alt: "", src: "/images/brand/mq-decor-logo-wall.jpg" }, // decorative
+  aboutStory: { width: 1130, height: 1000, alt: "Living room with a gold-veined marble wall between dark slatted panels", src: "/images/site/about-story.webp" },
+  aboutCta: { width: 1200, height: 640, alt: "", src: "/images/site/about-cta.webp" }, // decorative (also used on detail pages)
 
   // Catalog
-  catalogHero: { width: 1600, height: 900, alt: "" }, // decorative
-  catalogProducts: { width: 1284, height: 1200, alt: "" }, // decorative: the card title names it
-  catalogBrochures: { width: 1284, height: 1200, alt: "" },
-  catalogSpecifications: { width: 1320, height: 800, alt: "" },
-  catalogInstallation: { width: 1320, height: 800, alt: "" },
-  catalogCta: { width: 1200, height: 640, alt: "" }, // decorative
+  catalogHero: { width: 1600, height: 900, alt: "", src: "/images/site/catalog-hero.webp" }, // decorative
+  catalogProducts: { width: 1284, height: 1200, alt: "", src: "/images/site/catalog-products.webp" }, // decorative: the card title names it
+  catalogBrochures: { width: 1284, height: 1200, alt: "", src: "/images/site/catalog-brochures.webp" },
+  catalogSpecifications: { width: 1320, height: 800, alt: "", src: "/images/site/catalog-specifications.webp" },
+  catalogInstallation: { width: 1320, height: 800, alt: "", src: "/images/site/catalog-installation.webp" },
+  catalogCta: { width: 1200, height: 640, alt: "", src: "/images/site/catalog-cta.webp" }, // decorative
 
   // Collection (/products)
-  collectionHero: { width: 1600, height: 1000, alt: "" }, // decorative
-  collectionWallAccessories: { width: 720, height: 1030, alt: "" }, // decorative: the card title names it
-  collectionMirrors: { width: 720, height: 1030, alt: "" },
-  collectionPlants: { width: 720, height: 1030, alt: "" },
-  collectionLighting: { width: 720, height: 1030, alt: "" },
-  newArrival1: { width: 900, height: 1000, alt: "" }, // decorative: the product name follows it
-  newArrival2: { width: 900, height: 1000, alt: "" },
-  newArrival3: { width: 900, height: 1000, alt: "" },
-  newArrival4: { width: 900, height: 1000, alt: "" },
-  toolsSupplies: { width: 1200, height: 640, alt: "" }, // decorative
-  allProductsHero: { width: 1600, height: 700, alt: "" }, // decorative
+  collectionHero: { width: 1600, height: 1000, alt: "", src: "/images/site/collection-hero.webp" }, // decorative
+  collectionWallAccessories: { width: 720, height: 1030, alt: "", src: "/images/site/collection-wall.webp" }, // decorative: the card title names it
+  collectionMirrors: { width: 720, height: 1030, alt: "", src: "/images/site/collection-mirrors.webp" },
+  collectionPlants: { width: 720, height: 1030, alt: "", src: "/images/site/collection-plants.webp" },
+  collectionLighting: { width: 720, height: 1030, alt: "", src: "/images/site/collection-lighting.webp" },
+  newArrival1: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-1.webp" }, // decorative: the product name follows it
+  newArrival2: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-2.webp" },
+  newArrival3: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-3.webp" },
+  newArrival4: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-4.webp" },
+  toolsSupplies: { width: 1200, height: 640, alt: "", src: "/images/site/tools.webp" }, // decorative
+  allProductsHero: { width: 1600, height: 700, alt: "", src: "/images/site/all-products-hero.webp" }, // decorative
 
   // Solutions
-  solutionsHero: { width: 1600, height: 900, alt: "" }, // decorative (also used on sector pages)
-  solutionsInterior: { width: 1400, height: 800, alt: "A living space designed by MQ Decor" },
-  solutionsCtaLeft: { width: 700, height: 640, alt: "" }, // decorative
-  solutionsCtaRight: { width: 700, height: 640, alt: "" }, // decorative
-  solutionResidential: { width: 1200, height: 900, alt: "Residential interior" },
-  solutionCommercial: { width: 1200, height: 900, alt: "Commercial interior" },
-  solutionIndustrial: { width: 1200, height: 900, alt: "Industrial interior" },
-  solutionHospitality: { width: 1200, height: 900, alt: "Hospitality interior" },
-  solutionInstitutional: { width: 1200, height: 900, alt: "Institutional interior" },
+  solutionsHero: { width: 1600, height: 900, alt: "", src: "/images/brand/interior-living-room.jpg" }, // decorative (also used on sector pages)
+  solutionsInterior: { width: 1400, height: 800, alt: "TV wall finished in black marble with copper veins", src: "/images/site/solutions-interior.webp" },
+  solutionsCtaLeft: { width: 700, height: 640, alt: "", src: "/images/site/solutions-marble-left.webp" }, // decorative
+  solutionsCtaRight: { width: 700, height: 640, alt: "", src: "/images/site/solutions-marble-right.webp" }, // decorative
+  solutionResidential: { width: 1200, height: 900, alt: "Living room with a marble feature wall and slatted panels", src: "/images/site/solution-residential.webp" },
+  solutionCommercial: { width: 1200, height: 900, alt: "Reception desk in front of a grey-veined marble wall", src: "/images/site/solution-commercial.webp" },
+  solutionIndustrial: { width: 1200, height: 900, alt: "Office reception with a plain graphite wall", src: "/images/site/solution-industrial.webp" },
+  solutionHospitality: { width: 1200, height: 900, alt: "Reception counter clad in black and bronze marble", src: "/images/site/solution-hospitality.webp" },
+  solutionInstitutional: { width: 1200, height: 900, alt: "Reception area with a warm walnut wall", src: "/images/site/solution-institutional.webp" },
 
-  // Projects
-  projectsHero: { width: 1600, height: 900, alt: "" }, // decorative
-  projectsGallery1: { width: 1080, height: 1000, alt: "MQ Decor project 1" },
-  projectsGallery2: { width: 1080, height: 1000, alt: "MQ Decor project 2" },
-  projectsGallery3: { width: 1080, height: 1000, alt: "MQ Decor project 3" },
-  projectsGallery4: { width: 1080, height: 1000, alt: "MQ Decor project 4" },
-  projectsGallery5: { width: 1080, height: 1000, alt: "MQ Decor project 5" },
-  projectsGallery6: { width: 1080, height: 1000, alt: "MQ Decor project 6" },
+  // Projects (gallery images are decorative: each has a visible caption)
+  projectsHero: { width: 1600, height: 900, alt: "", src: "/images/site/projects-hero.webp" }, // decorative
+  projectsGallery1: { width: 1080, height: 1000, alt: "", src: "/images/site/project-1.webp" },
+  projectsGallery2: { width: 1080, height: 1000, alt: "", src: "/images/site/project-2.webp" },
+  projectsGallery3: { width: 1080, height: 1000, alt: "", src: "/images/site/project-3.webp" },
+  projectsGallery4: { width: 1080, height: 1000, alt: "", src: "/images/site/project-4.webp" },
+  projectsGallery5: { width: 1080, height: 1000, alt: "", src: "/images/site/project-5.webp" },
+  projectsGallery6: { width: 1080, height: 1000, alt: "", src: "/images/site/project-6.webp" },
 
   // Resources
-  resourcesHero: { width: 1600, height: 900, alt: "" }, // decorative
-  resourcesCatalog: { width: 1056, height: 800, alt: "" }, // decorative: the card title names it
-  resourcesInstallation: { width: 1056, height: 800, alt: "" },
-  resourcesSpecifications: { width: 1056, height: 800, alt: "" },
-  resourcesBrochure: { width: 1056, height: 800, alt: "" },
-  resourcesNewsletter: { width: 1200, height: 640, alt: "" }, // decorative
-  articleAcousticSlat: { width: 1600, height: 800, alt: "" }, // decorative: the article title names it
-  articlePvcMarble: { width: 1600, height: 800, alt: "" },
-  articleLivingRooms: { width: 1600, height: 800, alt: "" },
-  articleCommercial: { width: 1600, height: 800, alt: "" },
-  articleInstallation: { width: 1600, height: 800, alt: "" },
-  articleMaintenance: { width: 1600, height: 800, alt: "" },
+  resourcesHero: { width: 1600, height: 900, alt: "", src: "/images/site/resources-hero.webp" }, // decorative
+  resourcesCatalog: { width: 1056, height: 800, alt: "", src: "/images/site/resource-catalog.webp" }, // decorative: the card title names it
+  resourcesInstallation: { width: 1056, height: 800, alt: "", src: "/images/site/resource-installation.webp" },
+  resourcesSpecifications: { width: 1056, height: 800, alt: "", src: "/images/site/resource-specifications.webp" },
+  resourcesBrochure: { width: 1056, height: 800, alt: "", src: "/images/site/resource-brochure.webp" },
+  resourcesNewsletter: { width: 1200, height: 640, alt: "", src: "/images/site/newsletter.webp" }, // decorative
+  articleAcousticSlat: { width: 1600, height: 800, alt: "", src: "/images/site/article-acoustic.webp" }, // decorative: the article title names it
+  articlePvcMarble: { width: 1600, height: 800, alt: "", src: "/images/site/article-pvc-marble.webp" },
+  articleLivingRooms: { width: 1600, height: 800, alt: "", src: "/images/site/article-living-rooms.webp" },
+  articleCommercial: { width: 1600, height: 800, alt: "", src: "/images/site/article-commercial.webp" },
+  articleInstallation: { width: 1600, height: 800, alt: "", src: "/images/site/article-installation.webp" },
+  articleMaintenance: { width: 1600, height: 800, alt: "", src: "/images/site/article-maintenance.webp" },
 
   // Contact
-  contactHero: { width: 1600, height: 900, alt: "" }, // decorative
+  contactHero: { width: 1600, height: 900, alt: "", src: "/images/site/contact-lounge.webp" }, // decorative
   contactMap: { width: 1240, height: 600, alt: "Map showing the MQ Decor location" },
 } satisfies Record<string, SiteImage>;
 
