@@ -7,13 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "orders": "node scripts/admin.mjs",
     "test:visual": "playwright test tests/visual.spec.ts",
     "test:visual:baseline": "playwright test tests/visual.spec.ts --update-snapshots",
     "test:quality": "playwright test tests/quality.spec.ts",
+    "test:shop": "playwright test tests/shop.spec.ts",
     "test:site": "playwright test tests/site.spec.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",
+    "@libsql/client": "^0.18.0",
     "motion": "^12.43.0",
     "next": "16.4.6",
     "react": "19.3.0",

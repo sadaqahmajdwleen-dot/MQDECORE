@@ -3,6 +3,7 @@ import { Crimson_Pro, Lato } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import MotionProvider from "@/components/motion/MotionProvider";
+import ShopRuntime from "@/components/shop/ShopRuntime";
 import ChatWidget from "@/components/support/ChatWidget";
 import WhatsAppButton from "@/components/support/WhatsAppButton";
 import { siteConfig, siteUrl } from "@/lib/site-data";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <Navbar />
+          <ShopRuntime />
           {children}
           <Footer />
           {/* Floating support: WhatsApp bottom-left, AI chat bottom-right (every page). */}

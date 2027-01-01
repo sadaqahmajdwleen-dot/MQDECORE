@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
+import AddToCartButton from "@/components/shop/AddToCartButton";
+import FavoriteButton from "@/components/shop/FavoriteButton";
 import ArrowButton from "@/components/ui/ArrowButton";
 import ButtonLink from "@/components/ui/Button";
 import CollectionCard from "@/components/ui/CollectionCard";
@@ -12,6 +14,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { getProduct } from "@/lib/catalog";
 import { featuredCollections, newArrivalCards } from "@/lib/collections";
+import { resolveFinish } from "@/lib/shop/pricing";
 import { quoteLink } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -80,9 +83,14 @@ export default function ProductsPage() {
               <StaggerItem
                 as="li"
                 key={product.slug}
-                className="group flex flex-col overflow-hidden rounded-[10px] bg-[#fdfbf7] p-2.5 shadow-[0_16px_34px_-24px_rgba(33,25,20,0.5)] ring-1 ring-gold/25 sm:p-3"
+                className="group relative flex flex-col overflow-hidden rounded-[10px] bg-[#fdfbf7] p-2.5 shadow-[0_16px_34px_-24px_rgba(33,25,20,0.5)] ring-1 ring-gold/25 sm:p-3"
               >
                 <ImageSlot name={image} sizes="(min-width: 1024px) 300px, 50vw" className="rounded-[6px]" />
+                <FavoriteButton
+                  slug={product.slug}
+                  name={product.code ? `${product.name} (${product.code})` : product.name}
+                  className="absolute top-4 right-4"
+                />
                 <div className="flex flex-1 flex-col px-1 pt-4 pb-1 text-center">
                   <h3 className="font-display text-[1.15rem] leading-snug font-semibold text-balance text-ink sm:text-[1.25rem]">
                     <Link
@@ -92,7 +100,15 @@ export default function ProductsPage() {
                       {product.name}
                     </Link>
                   </h3>
-                  <div className="mt-auto pt-4">
+                  <p className="mt-1.5 text-sm text-ink-soft tabular-nums">{product.price ?? "Price on request"}</p>
+                  <div className="mt-auto grid gap-2 pt-4">
+                    <AddToCartButton
+                      slug={product.slug}
+                      name={product.name}
+                      code={product.code}
+                      finish={resolveFinish(product)}
+                      className="min-h-11 rounded-[6px] px-2 text-sm sm:text-[15px]"
+                    />
                     <Link
                       href={`/contact?product=${product.slug}#contact-form`}
                       aria-label={`Request a Quote: ${product.name}`}

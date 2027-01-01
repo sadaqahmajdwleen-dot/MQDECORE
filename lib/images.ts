@@ -30,6 +30,8 @@ export const siteImages = {
     src: "/images/home-hero-mq-decor-living-room.jpg",
     position: "20% 10%", // keeps the wall logo in view and clear of the headline
   },
+  // Login and registration: the homepage interior, cropped around the wall logo
+  authInterior: { width: 1672, height: 941, alt: "", src: "/images/home-hero-mq-decor-living-room.jpg", position: "53% 50%" }, // decorative
   homeWallPanels: { width: 720, height: 1040, alt: "", src: "/images/site/home-wall-panels.webp" }, // decorative: the card title names it
   homeMirrors: { width: 720, height: 1040, alt: "", src: "/images/site/home-mirrors.webp" },
   homePlants: { width: 720, height: 1040, alt: "", src: "/images/site/home-plants.webp" },

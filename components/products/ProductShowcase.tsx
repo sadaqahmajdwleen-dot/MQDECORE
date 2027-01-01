@@ -4,13 +4,13 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { EASE_OUT } from "@/components/motion/Reveal";
-import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, MinusIcon, PlusIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import AddToCartButton from "@/components/shop/AddToCartButton";
+import FavoriteButton from "@/components/shop/FavoriteButton";
+import QuantityStepper from "@/components/shop/QuantityStepper";
+import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import type { Product } from "@/lib/catalog";
 import { getWhatsAppUrl } from "@/lib/support-config";
 import ProductMedia from "./ProductMedia";
-
-const MIN_QTY = 1;
-const MAX_QTY = 9999;
 
 type ProductShowcaseProps = {
   product: Product;
@@ -20,27 +20,19 @@ type ProductShowcaseProps = {
 
 /**
  * Gallery + inquiry panel. Everything here is functional: thumbnails switch
- * the main view, finishes re-tint the preview (legacy panel lines), quantity
- * is clamped, and both “Request a Quote” and the WhatsApp inquiry carry the
- * product, item code and quantity.
+ * the main view, finishes re-tint the preview (legacy panel lines), and the
+ * cart, “Request a Quote” and the WhatsApp inquiry all carry the chosen finish
+ * and quantity.
  */
 export default function ProductShowcase({ product, categoryName, collectionName }: ProductShowcaseProps) {
   const [viewIndex, setViewIndex] = useState(0);
   const [finishIndex, setFinishIndex] = useState(0);
-  const [quantity, setQuantity] = useState(MIN_QTY);
+  const [quantity, setQuantity] = useState(1);
 
   const view = product.gallery[viewIndex];
   const finish = product.finishes[finishIndex];
   const isPhoto = Boolean(view?.image);
   const codes = product.codes ?? (product.code ? [product.code] : []);
-
-  const clamp = (value: number) => Math.min(MAX_QTY, Math.max(MIN_QTY, Math.round(value)));
-  const setClampedQuantity = (value: number) => {
-    if (Number.isNaN(value)) return;
-    setQuantity(clamp(value));
-  };
-  // Functional update so rapid repeated clicks are never lost.
-  const stepQuantity = (delta: 1 | -1) => setQuantity((current) => clamp(current + delta));
 
   const quoteHref = `/contact?${new URLSearchParams({
     product: product.slug,
@@ -214,49 +206,25 @@ export default function ProductShowcase({ product, categoryName, collectionName 
           </fieldset>
         )}
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex h-12 items-center self-start rounded-[3px] border border-[#d9cfbd] bg-white">
-            <button
-              type="button"
-              onClick={() => stepQuantity(-1)}
-              disabled={quantity <= MIN_QTY}
-              aria-label="Decrease quantity"
-              className="flex size-12 items-center justify-center text-onyx transition-colors hover:text-antique-deep disabled:cursor-not-allowed disabled:text-neutral-300"
-            >
-              <MinusIcon className="size-4" strokeWidth={2} />
-            </button>
-            <label htmlFor="quantity" className="sr-only">
-              Quantity
-            </label>
-            <input
-              id="quantity"
-              type="number"
-              inputMode="numeric"
-              min={MIN_QTY}
-              max={MAX_QTY}
-              value={quantity}
-              onChange={(event) => setClampedQuantity(event.target.valueAsNumber)}
-              className="h-full w-14 [appearance:textfield] bg-transparent text-center text-sm font-semibold text-onyx focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
-            />
-            <button
-              type="button"
-              onClick={() => stepQuantity(1)}
-              disabled={quantity >= MAX_QTY}
-              aria-label="Increase quantity"
-              className="flex size-12 items-center justify-center text-onyx transition-colors hover:text-antique-deep disabled:cursor-not-allowed disabled:text-neutral-300"
-            >
-              <PlusIcon className="size-4" strokeWidth={2} />
-            </button>
-          </div>
-
-          <Link
-            href={quoteHref}
-            className="group inline-flex h-12 items-center justify-center gap-2 rounded-[3px] bg-onyx sm:flex-1 px-7 text-sm font-semibold text-champagne transition-[background-color,box-shadow] duration-300 hover:bg-walnut-brown hover:shadow-[0_14px_30px_-16px_rgba(21,19,17,0.8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique sm:max-w-[260px]"
-          >
-            Request a Quote
-            <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
-          </Link>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <QuantityStepper value={quantity} onChange={setQuantity} label="Quantity" size="lg" />
+          <FavoriteButton slug={product.slug} name={product.name} variant="full" className="max-sm:flex-1" />
+          <AddToCartButton
+            slug={product.slug}
+            name={product.name}
+            finish={finish?.name}
+            quantity={quantity}
+            className="h-12 w-full rounded-[3px] px-7 text-sm sm:w-auto sm:min-w-[210px] sm:flex-1"
+          />
         </div>
+
+        <Link
+          href={quoteHref}
+          className="group mt-3 flex h-12 items-center justify-center gap-2 rounded-[3px] bg-onyx px-7 text-sm font-semibold text-champagne transition-[background-color,box-shadow] duration-300 hover:bg-walnut-brown hover:shadow-[0_14px_30px_-16px_rgba(21,19,17,0.8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique"
+        >
+          Request a Quote
+          <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
+        </Link>
 
         {whatsappHref && (
           <a
@@ -272,7 +240,7 @@ export default function ProductShowcase({ product, categoryName, collectionName 
         )}
 
         <p className="mt-4 text-xs text-ink-soft">
-          Your product, item code and quantity are added to the inquiry.{" "}
+          Quote requests and WhatsApp messages include your product, item code and quantity.{" "}
           <Link href="/contact" className="font-medium text-antique-deep underline-offset-4 hover:underline">
             Questions? Contact our team
           </Link>

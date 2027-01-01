@@ -25,7 +25,7 @@ function catalogSection() {
                 `    - ${p.name} (page: /products/${p.slug}): ${p.shortDescription} ` +
                 `Highlights: ${p.highlights.join("; ")}. ` +
                 `Indicative finish looks (range to be confirmed by the team): ${p.finishes.map((f) => f.name).join(", ")}.`
-              : `    - ${p.name}${p.codes?.length ? ` [${p.codes.join(", ")}]` : ""} — /products/${p.slug}`,
+              : `    - ${p.name}${p.codes?.length ? ` [${p.codes.join(", ")}]` : ""}${p.price ? ` (Confirmed price: ${p.price})` : ""} — /products/${p.slug}`,
           )
           .join("\n");
         return `  - ${category.name} (filtered list: /products/all?category=${category.slug})\n${list}`;
@@ -65,6 +65,12 @@ const pages = [
   ["/about", "About MQ Modern Decor"],
   ["/resources", "Resources and articles, including /resources/wall-panel-installation-guide"],
   ["/contact", "Contact page"],
+  ["/cart", "Shopping cart"],
+  ["/favorites", "Favorite products"],
+  ["/login", "Log in"],
+  ["/register", "Create an account"],
+  ["/account", "Customer account (login needed)"],
+  ["/terms", "Terms & Conditions"],
   [quoteLink.href, "Contact form — use for quote requests, samples, catalog requests and questions"],
 ] as const;
 
@@ -88,7 +94,8 @@ ${verifiedFaq()}
 
 ## Contact
 ${contactSection()}
-Quote requests: there is no online ordering or automated quoting. Customers request a quote by filling in the contact form at ${quoteLink.href}; the team replies from there.
+Orders: visitors can add any product to the cart (/cart) and to their favorites (/favorites) without an account. To place an order they log in or create an account. No payment is taken online: the team contacts the customer to confirm availability, delivery, payment and the price of items marked "Price on request". Customers follow their orders at /account/orders.
+Quote requests: customers can also ask for a quote by filling in the contact form at ${quoteLink.href}; the team replies from there.
 
 ## Website pages you may link to
 ${pages.map(([path, label]) => `- ${path} — ${label}`).join("\n")}

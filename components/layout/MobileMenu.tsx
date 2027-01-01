@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useId, useState } from "react";
 import ButtonLink from "@/components/ui/Button";
-import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { logOut, useShop } from "@/components/shop/store";
+import { CloseIcon, LogoutIcon, MenuIcon } from "@/components/ui/Icons";
 import type { NavLink } from "@/lib/site-data";
+import { customerMenu, guestMenu } from "./account-links";
 import { isActive } from "./NavLinkList";
 import SocialLinks from "./SocialLinks";
 
@@ -59,6 +61,38 @@ function MobileNavList({ links, pathname, onNavigate }: MobileNavListProps) {
 function MobileNavListWithPath(props: Omit<MobileNavListProps, "pathname">) {
   const pathname = usePathname();
   return <MobileNavList {...props} pathname={pathname} />;
+}
+
+/** Everything from the header's account menu, plus favorites and cart for guests. */
+function MobileAccountList({ onNavigate }: { onNavigate: () => void }) {
+  const user = useShop((state) => state.user);
+  const links = user ? customerMenu : [...guestMenu, ...customerMenu.filter(({ href }) => !href.startsWith("/account"))];
+  const itemClass =
+    "flex min-h-11 w-full items-center gap-2.5 text-left text-[15px] text-white/85 transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-gold";
+
+  return (
+    <div className="mt-7">
+      <p className="font-display text-[1.35rem] text-gold-light">{user ? `Hello, ${user.firstName}` : "Your Account"}</p>
+      <ul className="mt-2 grid grid-cols-2 gap-x-4">
+        {links.map(({ label, href, icon: Icon }) => (
+          <li key={href}>
+            <Link href={href} onClick={onNavigate} className={itemClass}>
+              <Icon className="size-[18px] shrink-0 text-gold" />
+              {label}
+            </Link>
+          </li>
+        ))}
+        {user && (
+          <li>
+            <button type="button" onClick={() => void logOut()} className={itemClass}>
+              <LogoutIcon className="size-[18px] shrink-0 text-gold" />
+              Logout
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
 }
 
 type MobileMenuProps = {
@@ -115,6 +149,7 @@ export default function MobileMenu({ links, quoteLink }: MobileMenuProps) {
           <Suspense fallback={<MobileNavList links={links} pathname={null} onNavigate={close} />}>
             <MobileNavListWithPath links={links} onNavigate={close} />
           </Suspense>
+          <MobileAccountList onNavigate={close} />
           <ButtonLink
             href={quoteLink.href}
             size="lg"

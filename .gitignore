@@ -45,3 +45,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /tests/__screenshots__/
+
+# local customer database
+/.data/
