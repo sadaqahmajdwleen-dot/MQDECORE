@@ -26,6 +26,19 @@ test.describe("desktop", () => {
     }
   });
 
+  test("every response carries the security headers", async ({ request }) => {
+    for (const path of ["/", "/login", "/api/shop"]) {
+      const headers = (await request.get(path)).headers();
+      expect.soft(headers, path).toMatchObject({
+        "content-security-policy": "frame-ancestors 'self'",
+        "x-frame-options": "SAMEORIGIN",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+      });
+      expect.soft(headers["x-powered-by"], path).toBeUndefined();
+    }
+  });
+
   test("every internal link resolves, including #anchors", async ({ page, request }) => {
     const links = new Set<string>();
     for (const { path } of PAGES) {
