@@ -7,7 +7,7 @@
  *   the original is kept as “Original description”.
  * - Specifications list only facts stated in the documents or printed on the
  *   supplier photo. Supplier prices, stock quantities and carton weights are
- *   deliberately NOT published.
+ *   deliberately NOT published. `price` is MQ's own confirmed selling price (USD).
  * - Photos are the original product photos embedded in those documents.
  */
 import type { ImportedProduct } from "./catalog-types";
@@ -5718,6 +5718,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Acoustic Panel Black Woodgrain",
     "category": "acoustic-panels",
     "code": "MQ-KX1",
+    "price": "$55 / piece",
     "codes": [
       "MQ-KX1"
     ],
@@ -5758,6 +5759,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Acoustic Panel Natural Woodgrain",
     "category": "acoustic-panels",
     "code": "MQ-KX2",
+    "price": "$55 / piece",
     "codes": [
       "MQ-KX2"
     ],
@@ -6778,6 +6780,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Half-Arch LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-1",
+    "price": "$249 / piece",
     "codes": [
       "MQ-1"
     ],
@@ -6818,6 +6821,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Organic LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-2",
+    "price": "$249 / piece",
     "codes": [
       "MQ-2"
     ],
@@ -6858,6 +6862,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Frameless LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-3",
+    "price": "$149 / piece",
     "codes": [
       "MQ-3"
     ],
@@ -6898,6 +6903,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold-Frame Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-5",
+    "price": "$199 / piece",
     "codes": [
       "MQ-5"
     ],
@@ -6938,6 +6944,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-7",
+    "price": "$199 / piece",
     "codes": [
       "MQ-7"
     ],
@@ -6978,6 +6985,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-9",
+    "price": "$199 / piece",
     "codes": [
       "MQ-9"
     ],
@@ -7019,6 +7027,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Walnut LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-10",
+    "price": "$199 / piece",
     "codes": [
       "MQ-10"
     ],
@@ -7059,6 +7068,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-11",
+    "price": "$299 / piece",
     "codes": [
       "MQ-11"
     ],
@@ -7099,6 +7109,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold LED mirror",
     "category": "led-mirrors",
     "code": "MQ-12",
+    "price": "$170 / piece",
     "codes": [
       "MQ-12"
     ],
@@ -7139,6 +7150,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Coffee-Color Wave Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-14",
+    "price": "$149 / piece",
     "codes": [
       "MQ-14"
     ],
@@ -7179,6 +7191,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold LED mirror",
     "category": "led-mirrors",
     "code": "MQ-16",
+    "price": "$199 / piece",
     "codes": [
       "MQ-16"
     ],
@@ -7219,6 +7232,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Horizontal LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-17",
+    "price": "$99 / piece",
     "codes": [
       "MQ-17"
     ],
@@ -7259,6 +7273,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Frameless LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-18",
+    "price": "$249 / piece",
     "codes": [
       "MQ-18"
     ],
@@ -7299,6 +7314,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Hello Kitty LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-19",
+    "price": "$149 / piece",
     "codes": [
       "MQ-19"
     ],
@@ -7339,6 +7355,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Ivory Wave Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-20",
+    "price": "$149 / piece",
     "codes": [
       "MQ-20"
     ],
@@ -7379,6 +7396,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-21",
+    "price": "$99 / piece",
     "codes": [
       "MQ-21"
     ],
@@ -7419,6 +7437,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Heart LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-22",
+    "price": "$99 / piece",
     "codes": [
       "MQ-22"
     ],
@@ -7459,6 +7478,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Acrylic LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-23",
+    "price": "$149 / piece",
     "codes": [
       "MQ-23"
     ],
@@ -7499,6 +7519,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Flower LED Mirror",
     "category": "led-mirrors",
     "code": "MQ-24",
+    "price": "$239 / piece",
     "codes": [
       "MQ-24"
     ],
@@ -7539,6 +7560,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Wood-Frame Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-25",
+    "price": "$249 / piece",
     "codes": [
       "MQ-25"
     ],
@@ -7579,6 +7601,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Walnut Swivel Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-26",
+    "price": "$199 / piece",
     "codes": [
       "MQ-26"
     ],
@@ -7619,6 +7642,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Round Edge Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-27",
+    "price": "$49 / piece",
     "codes": [
       "MQ-27"
     ],
@@ -7659,6 +7683,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Heart Edge Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-28",
+    "price": "$30 / piece",
     "codes": [
       "MQ-28"
     ],
@@ -7699,6 +7724,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Apple Edge Mirror",
     "category": "decorative-mirrors",
     "code": "MQ-29",
+    "price": "$30 / piece",
     "codes": [
       "MQ-29"
     ],
@@ -7739,6 +7765,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Acrylic Table Mirror",
     "category": "led-mirrors",
     "code": "MQ-37",
+    "price": "$149 / piece",
     "codes": [
       "MQ-37"
     ],
@@ -7779,6 +7806,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold PVC Frames",
     "category": "framed-art",
     "code": "MQ-33",
+    "price": "$59 / piece",
     "codes": [
       "MQ-33"
     ],
@@ -7823,6 +7851,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold Aluminum Frames with Clock",
     "category": "framed-art",
     "code": "MQ-34",
+    "price": "$99 / piece",
     "codes": [
       "MQ-34"
     ],
@@ -7867,6 +7896,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold Aluminum Frames",
     "category": "framed-art",
     "code": "MQ-35",
+    "price": "$120 / piece",
     "codes": [
       "MQ-35"
     ],
@@ -7911,6 +7941,7 @@ export const importedProducts: ImportedProduct[] =  [
     "name": "Gold Aluminum LED Frames",
     "category": "framed-art",
     "code": "MQ-36",
+    "price": "$99 / piece",
     "codes": [
       "MQ-36"
     ],

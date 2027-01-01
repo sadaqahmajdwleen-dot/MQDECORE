@@ -10,8 +10,9 @@
  *    mirror sheets and ceiling tiles.
  *
  * ⚠️ CONTENT NOTICE
- * - No prices, ratings, reviews or warranties are listed. Add them to `price` /
- *   `specifications` only once confirmed; the UI shows them automatically.
+ * - Only confirmed prices are listed (`price`); products without one show
+ *   “Pricing available on request”. No ratings, reviews or warranties are listed.
+ *   Add data only once confirmed; the UI shows it automatically.
  * - Finish names on the legacy lines describe appearance and are indicative.
  */
 import { importedProducts } from "./catalog-imported";
