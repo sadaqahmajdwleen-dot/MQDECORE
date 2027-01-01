@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
+import AnnouncementTicker from "@/components/ui/AnnouncementTicker";
 import ArrowButton from "@/components/ui/ArrowButton";
 import CollectionCard from "@/components/ui/CollectionCard";
 import Container from "@/components/ui/Container";
@@ -19,16 +20,23 @@ const statIcons = [BuildingIcon, GlobeIcon, LayersIcon, UsersIcon, RulerIcon];
 export default function Home() {
   return (
     <main id="main-content" className="flex-1">
-      <PageHero
-        size="home"
-        image="homeHero"
-        title="Elevate Your Space with Elegance"
-        subtitle="Timeless Design. Exceptional Quality."
-      >
-        <ArrowButton href="/products" size="lg">
-          Explore Collection
-        </ArrowButton>
-      </PageHero>
+      <div className="relative">
+        <PageHero
+          size="home"
+          image="homeHero"
+          title="Elevate Your Space with Elegance"
+          subtitle="Timeless Design. Exceptional Quality."
+        >
+          <ArrowButton href="/products" size="lg">
+            Explore Collection
+          </ArrowButton>
+        </PageHero>
+        {/* Sits over the foot of the hero, just above the statistics card that overlaps it. */}
+        <AnnouncementTicker
+          message="NOW SHIPPING TO ALL 50 U.S. STATES!"
+          className="absolute inset-x-0 bottom-11 md:bottom-[112px]"
+        />
+      </div>
 
       <Container className="relative z-10 -mt-8 md:-mt-24">
         <LightStatBar
