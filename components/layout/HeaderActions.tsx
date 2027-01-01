@@ -7,7 +7,7 @@ import { CartIcon, HeartIcon, LogoutIcon, UserIcon } from "@/components/ui/Icons
 import { customerMenu, guestMenu } from "./account-links";
 
 const iconClass =
-  "relative flex size-10 items-center justify-center rounded-full text-white transition-colors duration-300 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-gold sm:size-11";
+  "relative flex size-10 items-center justify-center rounded-full border border-gold/60 text-gold-light transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 function CountLink({ href, label, count, children }: { href: string; label: string; count: number; children: ReactNode }) {
   return (
@@ -17,7 +17,7 @@ function CountLink({ href, label, count, children }: { href: string; label: stri
         <span
           key={count}
           aria-hidden="true"
-          className="absolute top-0.5 right-0 flex h-[18px] min-w-[18px] animate-[mq-heart_350ms_ease-out] items-center justify-center rounded-full bg-gold px-1 text-[11px] leading-none font-bold text-on-gold tabular-nums motion-reduce:animate-none"
+          className="absolute -top-1.5 -right-1.5 flex h-[18px] min-w-[18px] animate-[mq-heart_350ms_ease-out] items-center justify-center rounded-full bg-gold px-1 ring-2 ring-espresso text-[11px] leading-none font-bold text-on-gold tabular-nums motion-reduce:animate-none"
         >
           {count > 99 ? "99+" : count}
         </span>
@@ -32,12 +32,12 @@ export default function HeaderActions() {
   const favoriteCount = useShop((state) => state.favorites.length);
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center gap-2 xl:gap-3">
       <CountLink href="/favorites" label="Favorites" count={favoriteCount}>
-        <HeartIcon className="size-[22px]" />
+        <HeartIcon className="size-5" />
       </CountLink>
       <CountLink href="/cart" label="Shopping cart" count={itemCount}>
-        <CartIcon className="size-[22px]" />
+        <CartIcon className="size-5" />
       </CountLink>
       <AccountMenu />
     </div>
@@ -88,9 +88,9 @@ function AccountMenu() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={`${iconClass} ${open ? "text-gold-light" : ""}`}
+        className={`${iconClass} ${open ? "bg-gold text-on-gold" : ""}`}
       >
-        <UserIcon className="size-[22px]" fill={user ? "var(--color-gold)" : "none"} />
+        <UserIcon className="size-5" fill={user ? "var(--color-gold)" : "none"} />
       </button>
 
       <div

@@ -42,7 +42,8 @@ async function login(page: Page, identifier: string, password = PASSWORD) {
 }
 
 async function logout(page: Page) {
-  await page.getByRole("button", { name: /^Account menu/ }).click();
+  // The name appears once the page is interactive after a full page load; an earlier click would be lost.
+  await page.getByRole("button", { name: /^Account menu, logged in as/ }).click();
   await page.getByRole("banner").getByRole("button", { name: "Logout" }).click();
   await expect(page.getByRole("status").filter({ hasText: "You are logged out" })).toBeVisible();
 }

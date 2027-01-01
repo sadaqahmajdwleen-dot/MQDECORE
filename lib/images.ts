@@ -40,8 +40,9 @@ export const siteImages = {
   homeCtaRight: { width: 700, height: 640, alt: "", src: "/images/site/cta-right.webp" }, // decorative
 
   // About
-  aboutHero: { width: 1600, height: 900, alt: "", src: "/images/brand/mq-decor-logo-wall.jpg" }, // decorative
-  aboutStory: { width: 1130, height: 1000, alt: "Living room with a gold-veined marble wall between dark slatted panels", src: "/images/site/about-story.webp" },
+  aboutUsHero: { width: 728, height: 560, alt: "", src: "/images/site/about-us-hero.webp", position: "50% 40%" }, // decorative
+  aboutWhoWeAre: { width: 976, height: 800, alt: "Living room with a gold-veined marble wall between slatted wood panels", src: "/images/site/about-who-we-are.webp" },
+  aboutMissionPlant: { width: 726, height: 726, alt: "", src: "/images/site/about-mission-plant.webp" }, // decorative
   aboutCta: { width: 1200, height: 640, alt: "", src: "/images/site/about-cta.webp" }, // decorative (also used on detail pages)
 
   // Catalog
@@ -52,18 +53,10 @@ export const siteImages = {
   catalogInstallation: { width: 1320, height: 800, alt: "", src: "/images/site/catalog-installation.webp" },
   catalogCta: { width: 1200, height: 640, alt: "", src: "/images/site/catalog-cta.webp" }, // decorative
 
-  // Collection (/products)
-  collectionHero: { width: 1600, height: 1000, alt: "", src: "/images/site/collection-hero.webp" }, // decorative
-  collectionWallAccessories: { width: 720, height: 1030, alt: "", src: "/images/site/collection-wall.webp" }, // decorative: the card title names it
-  collectionMirrors: { width: 720, height: 1030, alt: "", src: "/images/site/collection-mirrors.webp" },
-  collectionPlants: { width: 720, height: 1030, alt: "", src: "/images/site/collection-plants.webp" },
-  collectionLighting: { width: 720, height: 1030, alt: "", src: "/images/site/collection-lighting.webp" },
-  newArrival1: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-1.webp" }, // decorative: the product name follows it
-  newArrival2: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-2.webp" },
-  newArrival3: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-3.webp" },
-  newArrival4: { width: 900, height: 1000, alt: "", src: "/images/site/arrival-4.webp" },
-  toolsSupplies: { width: 1200, height: 640, alt: "", src: "/images/site/tools.webp" }, // decorative
-  allProductsHero: { width: 1600, height: 700, alt: "", src: "/images/site/all-products-hero.webp" }, // decorative
+  // Products
+  productsHero: { width: 1174, height: 780, alt: "", src: "/images/site/products-hero.webp", position: "12% 62%" }, // decorative
+  productsHelp: { width: 568, height: 941, alt: "", src: "/images/brand/interior-olive-corner.jpg", position: "60% 30%" }, // decorative
+  productsBanner: { width: 1134, height: 400, alt: "", src: "/images/site/products-banner.webp", position: "0% 60%" }, // decorative
 
   // Solutions
   solutionsHero: { width: 1600, height: 900, alt: "", src: "/images/brand/interior-living-room.jpg" }, // decorative (also used on sector pages)

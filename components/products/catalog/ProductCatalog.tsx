@@ -1,215 +1,229 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useDeferredValue, useMemo, useState } from "react";
-import CatalogProductCard from "@/components/products/CatalogProductCard";
-import { ChevronDownIcon } from "@/components/ui/Icons";
-import {
-  catalogCategories,
-  getCategory,
-  getCollection,
-  getSearchText,
-  productCollections,
-  products,
-  type Product,
-} from "@/lib/catalog";
-import ProductFilters, { ALL, type SortValue } from "./ProductFilters";
+import { useDeferredValue, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { ChevronDownIcon, CloseIcon, GridIcon, ListIcon, SearchIcon } from "@/components/ui/Icons";
+import { products } from "@/lib/catalog";
+import CategoryBar from "./CategoryBar";
+import { ALL, ANY_PRICE, filterProducts, isAnyPrice, parseCategoryParam, type Filters } from "./filters";
+import NeedHelpCard from "./NeedHelpCard";
+import Pagination from "./Pagination";
+import ProductFilters from "./ProductFilters";
+import ShopProductCard, { type CardLayout } from "./ShopProductCard";
 
-const PAGE_SIZE = 24;
+const PAGE_SIZES = [12, 24, 48];
 
-const collectionOrder = new Map(productCollections.map((c, i) => [c.slug, i]));
-const featuredIndex = new Map(
-  products
-    .map((product, index) => ({ product, index }))
-    .sort((a, b) => {
-      const ca = collectionOrder.get(getCategory(a.product.category)?.collection ?? "wall-panels") ?? 0;
-      const cb = collectionOrder.get(getCategory(b.product.category)?.collection ?? "wall-panels") ?? 0;
-      // Within a collection, products with real photos lead.
-      const pa = a.product.gallery.some((v) => v.image) ? 0 : 1;
-      const pb = b.product.gallery.some((v) => v.image) ? 0 : 1;
-      return ca - cb || pa - pb || a.index - b.index;
-    })
-    .map(({ product }, rank) => [product.slug, rank]),
-);
-const searchIndex = new Map(products.map((p) => [p.slug, getSearchText(p)]));
-
-const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
-const sorters: Record<SortValue, (a: Product, b: Product) => number> = {
-  featured: (a, b) => (featuredIndex.get(a.slug) ?? 0) - (featuredIndex.get(b.slug) ?? 0),
-  "name-asc": (a, b) => collator.compare(a.name, b.name),
-  "name-desc": (a, b) => collator.compare(b.name, a.name),
-  code: (a, b) => collator.compare(a.code ?? "~", b.code ?? "~") || collator.compare(a.name, b.name),
+type CatalogProps = {
+  /** Page the browser sits on; `?category=` is added to it. */
+  basePath: "/products" | "/products/all";
 };
 
-/** `?category=` accepts a collection slug or a sub-category slug (older links). */
-function parseFilter(value: string | null) {
-  if (value && getCollection(value)) return { collection: value, category: ALL };
-  const category = value ? getCategory(value) : undefined;
-  if (category) return { collection: category.collection, category: category.slug };
-  return { collection: ALL, category: ALL };
-}
-
 /** Reads `?category=` from the URL. Must be rendered inside <Suspense>. */
-export function ProductCatalog() {
+export function ProductCatalog(props: CatalogProps) {
   const params = useSearchParams();
-  return <ProductCatalogView urlFilter={params.get("category")} />;
+  return <ProductCatalogView {...props} urlFilter={params.get("category")} />;
 }
 
-type ProductCatalogViewProps = {
+type ProductCatalogViewProps = CatalogProps & {
   /** Filter from the URL; `null` shows every product (prerendered fallback). */
   urlFilter: string | null;
 };
 
-export function ProductCatalogView({ urlFilter }: ProductCatalogViewProps) {
-  const fromUrl = parseFilter(urlFilter);
+export function ProductCatalogView({ basePath, urlFilter }: ProductCatalogViewProps) {
+  const searchId = useId();
+  const sizeId = useId();
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const fromUrl = parseCategoryParam(urlFilter);
   const urlKey = `${fromUrl.collection}/${fromUrl.category}`;
   const [syncedUrl, setSyncedUrl] = useState(urlKey);
-  const [collection, setCollection] = useState(fromUrl.collection);
-  const [category, setCategory] = useState(fromUrl.category);
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<SortValue>("featured");
-  const [visible, setVisible] = useState(PAGE_SIZE);
-  const deferredQuery = useDeferredValue(query);
+  const [filters, setFilters] = useState<Filters>({
+    ...fromUrl,
+    query: "",
+    price: ANY_PRICE,
+    inStockOnly: false,
+    sort: "featured",
+  });
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+  const [layout, setLayout] = useState<CardLayout>("grid");
 
-  // Follow external URL changes (navbar menu, collection cards).
+  /** Every filter change starts again at page 1. */
+  const change = (next: Partial<Filters>) => {
+    setFilters((current) => ({ ...current, ...next }));
+    setPage(1);
+  };
+
+  // Follow external URL changes (navbar menu, links on other pages).
   if (urlKey !== syncedUrl) {
     setSyncedUrl(urlKey);
-    setCollection(fromUrl.collection);
-    setCategory(fromUrl.category);
-    setVisible(PAGE_SIZE);
+    change(fromUrl);
   }
 
-  const writeUrl = (nextCollection: string, nextCategory: string) => {
-    const value = nextCategory !== ALL ? nextCategory : nextCollection;
-    const key = `${nextCollection}/${nextCategory}`;
-    setSyncedUrl(key);
-    window.history.replaceState(null, "", value === ALL ? "/products/all" : `/products/all?category=${value}`);
-  };
-
-  const selectCollection = (slug: string) => {
-    const next = slug === collection && slug !== ALL ? ALL : slug;
-    setCollection(next);
-    setCategory(ALL);
-    setVisible(PAGE_SIZE);
-    writeUrl(next, ALL);
-  };
-
-  const selectCategory = (slug: string) => {
-    setCategory(slug);
-    setVisible(PAGE_SIZE);
-    writeUrl(collection, slug);
+  const selectCategory = (collection: string, category: string = ALL) => {
+    change({ collection, category });
+    setSyncedUrl(`${collection}/${category}`);
+    const value = category !== ALL ? category : collection;
+    window.history.replaceState(null, "", value === ALL ? basePath : `${basePath}?category=${value}`);
   };
 
   const clearAll = () => {
-    setQuery("");
-    setSort("featured");
-    selectCollection(ALL);
+    change({ query: "", price: ANY_PRICE, inStockOnly: false, sort: "featured" });
+    selectCategory(ALL);
   };
 
-  const collectionCounts = useMemo(
-    () =>
-      productCollections.map((c) => ({
-        ...c,
-        count: products.filter((p) => getCategory(p.category)?.collection === c.slug).length,
-      })),
-    [],
-  );
+  const deferred = useDeferredValue(filters);
+  const results = useMemo(() => filterProducts(deferred), [deferred]);
+  const pageCount = Math.max(1, Math.ceil(results.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const first = (currentPage - 1) * pageSize;
+  const shown = results.slice(first, first + pageSize);
 
-  const categoryOptions = useMemo(
-    () =>
-      collection === ALL
-        ? []
-        : catalogCategories
-            .filter((c) => c.collection === collection)
-            .map((c) => ({ ...c, count: products.filter((p) => p.category === c.slug).length }))
-            .filter((c) => c.count > 0),
-    [collection],
-  );
+  const showResults = () => {
+    resultsRef.current?.focus({ preventScroll: true });
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  };
+  const onSearch = (event: FormEvent) => {
+    event.preventDefault();
+    showResults();
+  };
 
-  const needle = deferredQuery.trim().toLowerCase();
-  const results = useMemo(() => {
-    const terms = needle.split(/\s+/).filter(Boolean);
-    return products
-      .filter((product) => {
-        const productCategory = getCategory(product.category);
-        if (collection !== ALL && productCategory?.collection !== collection) return false;
-        if (category !== ALL && product.category !== category) return false;
-        const text = searchIndex.get(product.slug) ?? "";
-        return terms.every((term) => text.includes(term));
-      })
-      .sort(sorters[sort]);
-  }, [collection, category, needle, sort]);
-
-  const shown = results.slice(0, visible);
-  const remaining = results.length - shown.length;
-  const activeLabel =
-    category !== ALL ? getCategory(category)?.name : collection !== ALL ? getCollection(collection)?.name : "All products";
-  const canClear = collection !== ALL || category !== ALL || query !== "" || sort !== "featured";
+  const query = deferred.query.trim();
+  const canClear =
+    filters.collection !== ALL || filters.query !== "" || !isAnyPrice(filters.price) || filters.inStockOnly || filters.sort !== "featured";
+  const toggleClass = (active: boolean) =>
+    `flex size-11 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark ${
+      active ? "bg-gold text-on-gold" : "bg-[#fffdf8] text-ink ring-1 ring-[#e0d2b6] hover:ring-gold"
+    }`;
 
   return (
     <div>
-      <ProductFilters
-        collections={collectionCounts}
-        totalCount={products.length}
-        collection={collection}
-        onCollectionChange={selectCollection}
-        categories={categoryOptions}
-        category={category}
-        onCategoryChange={selectCategory}
-        query={query}
-        onQueryChange={(value) => {
-          setQuery(value);
-          setVisible(PAGE_SIZE);
-        }}
-        sort={sort}
-        onSortChange={setSort}
-        canClear={canClear}
-        onClear={clearAll}
-      />
+      <CategoryBar collection={filters.collection} onChange={selectCategory} />
 
-      <p role="status" aria-live="polite" className="mt-6 border-t border-[#e2d9c8] pt-4 text-[13px] text-neutral-600">
-        <span className="font-semibold text-onyx">{activeLabel}</span> · Showing {shown.length} of {results.length}{" "}
-        {results.length === 1 ? "product" : "products"}
-        {needle && <> matching “{deferredQuery.trim()}”</>}
-      </p>
-
-      {results.length > 0 ? (
-        <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-          {shown.map((product) => (
-            <li key={product.slug} className="animate-[mq-fade_0.45s_ease-out_both] motion-reduce:animate-none">
-              <CatalogProductCard product={product} showQuote />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="mt-5 flex flex-col items-center rounded-md border border-dashed border-[#d9cfbd] bg-white/70 px-6 py-16 text-center">
-          <p className="font-display text-2xl text-onyx">No products match your search.</p>
-          <p className="mt-2 max-w-[420px] text-sm text-neutral-600">
-            Try a different name or item code, or clear the filters to see the full collection.
-          </p>
-          <button
-            type="button"
-            onClick={clearAll}
-            className="mt-5 inline-flex h-11 items-center rounded-[3px] bg-onyx px-6 text-[13px] font-semibold text-champagne transition-colors hover:bg-walnut-brown focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique"
-          >
-            Clear filters
-          </button>
+      <form role="search" onSubmit={onSearch} className="mt-5 flex gap-2.5 sm:gap-4 lg:mt-6">
+        <div className="relative min-w-0 flex-1">
+          <label htmlFor={searchId} className="sr-only">
+            Search products by name, item code or category
+          </label>
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-ink" strokeWidth={2} />
+          <input
+            id={searchId}
+            type="search"
+            value={filters.query}
+            onChange={(event) => change({ query: event.target.value })}
+            placeholder="Search for products…"
+            autoComplete="off"
+            className="h-[50px] w-full rounded-xl bg-[#fffdf8] pr-12 pl-13 text-base text-ink shadow-[0_10px_24px_-20px_rgba(59,40,27,0.6)] ring-1 ring-[#eadfca] transition-shadow outline-none placeholder:text-ink-soft hover:ring-gold/70 focus:ring-2 focus:ring-gold [&::-webkit-search-cancel-button]:hidden"
+          />
+          {filters.query && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => {
+                change({ query: "" });
+                document.getElementById(searchId)?.focus();
+              }}
+              className="absolute top-1/2 right-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-gold-dark"
+            >
+              <CloseIcon className="size-5" />
+            </button>
+          )}
         </div>
-      )}
+        <button
+          type="submit"
+          className="h-[50px] shrink-0 rounded-xl bg-gold px-5 text-base font-bold text-on-gold transition-colors duration-300 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark sm:w-[150px] lg:w-[170px]"
+        >
+          Search
+        </button>
+      </form>
 
-      {remaining > 0 && (
-        <div className="mt-10 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setVisible((count) => count + PAGE_SIZE)}
-            className="group inline-flex h-12 items-center gap-2 rounded-[3px] border border-onyx px-7 text-[13px] font-semibold text-onyx transition-colors duration-300 hover:bg-onyx hover:text-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique"
-          >
-            Load more products
-            <span className="text-ink-soft tabular-nums group-hover:text-champagne/70">({remaining} more)</span>
-            <ChevronDownIcon className="size-4" strokeWidth={2} />
-          </button>
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-11">
+        <aside aria-label="Product filters" className="grid gap-4">
+          <ProductFilters
+            filters={filters}
+            resultCount={results.length}
+            onCollectionChange={selectCategory}
+            onCategoryChange={(category) => selectCategory(filters.collection, category)}
+            onChange={change}
+            canClear={canClear}
+            onClear={clearAll}
+          />
+          <NeedHelpCard className="max-lg:hidden" />
+        </aside>
+
+        <div ref={resultsRef} tabIndex={-1} role="region" aria-label="Products" className="scroll-mt-28 outline-none">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <p role="status" className="text-base text-ink">
+              {results.length > 0
+                ? `Showing ${first + 1}–${first + shown.length} of ${results.length} ${results.length === 1 ? "product" : "products"}`
+                : "No products found"}
+              {query && ` for “${query}”`}
+            </p>
+            <div className="flex items-center gap-2.5">
+              <label htmlFor={sizeId} className="text-[15px] font-bold text-ink">
+                Show:
+              </label>
+              <div className="relative">
+                <select
+                  id={sizeId}
+                  value={pageSize}
+                  onChange={(event) => {
+                    setPageSize(Number(event.target.value));
+                    setPage(1);
+                  }}
+                  className="h-11 cursor-pointer appearance-none rounded-lg bg-[#fffdf8] pr-9 pl-4 text-base text-ink ring-1 ring-[#e0d2b6] hover:ring-gold focus-visible:outline-2 focus-visible:outline-gold-dark"
+                >
+                  {PAGE_SIZES.map((size) => (
+                    <option key={size}>{size}</option>
+                  ))}
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" />
+              </div>
+              <button type="button" aria-label="Grid view" aria-pressed={layout === "grid"} onClick={() => setLayout("grid")} className={toggleClass(layout === "grid")}>
+                <GridIcon className="size-5" />
+              </button>
+              <button type="button" aria-label="List view" aria-pressed={layout === "list"} onClick={() => setLayout("list")} className={toggleClass(layout === "list")}>
+                <ListIcon className="size-5" strokeWidth={2} />
+              </button>
+            </div>
+          </div>
+
+          {shown.length > 0 ? (
+            <ul className={`mt-4 grid gap-3 sm:gap-5 xl:gap-7 ${layout === "grid" ? "grid-cols-2 md:grid-cols-3" : ""}`}>
+              {shown.map((product) => (
+                <li key={product.slug} className="animate-[mq-fade_0.45s_ease-out_both] motion-reduce:animate-none">
+                  <ShopProductCard product={product} layout={layout} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="mt-4 flex flex-col items-center rounded-xl border border-dashed border-[#d9c69d] bg-[#fffdf8] px-6 py-16 text-center">
+              <p className="font-display text-2xl font-semibold text-ink">No products match your filters</p>
+              <p className="mt-2 max-w-[420px] text-base leading-7 text-ink-soft">
+                {isAnyPrice(filters.price)
+                  ? `Try a different name or item code, or clear the filters to see all ${products.length} products.`
+                  : "Many products are priced on request and have no listed price. Widen the price range to see them."}
+              </p>
+              <button
+                type="button"
+                onClick={clearAll}
+                className="mt-5 h-11 rounded-lg bg-gold px-6 text-[15px] font-bold text-on-gold transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
+              >
+                Clear Filters
+              </button>
+            </div>
+          )}
+
+          <Pagination
+            page={currentPage}
+            pageCount={pageCount}
+            onChange={(next) => {
+              setPage(next);
+              showResults();
+            }}
+          />
         </div>
-      )}
+      </div>
     </div>
   );
 }

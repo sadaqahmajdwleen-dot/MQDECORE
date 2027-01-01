@@ -44,10 +44,13 @@ test.describe("desktop", () => {
     expect(broken).toEqual([]);
   });
 
-  test("old product filter links redirect to the product browser", async ({ page }) => {
-    await page.goto("/products?category=lighting");
-    await expect(page).toHaveURL("/products/all?category=lighting");
-    await expect(page.getByText("Lighting & Lamps · Showing")).toBeVisible();
+  test("category links filter both product pages", async ({ page }) => {
+    for (const path of ["/products", "/products/all"]) {
+      await page.goto(`${path}?category=lighting`);
+      await expect(page).toHaveURL(`${path}?category=lighting`);
+      await expect(page.getByRole("radio", { name: "Lighting & Lamps" })).toBeChecked();
+      await expect(page.getByRole("button", { name: "Lighting & Lamps" })).toHaveAttribute("aria-pressed", "true");
+    }
   });
 });
 
@@ -92,7 +95,12 @@ test("contact form explains what to fix", async ({ page }) => {
 
 test("newsletter form rejects an invalid email", async ({ page }) => {
   await page.goto("/resources");
-  await page.getByLabel("Email address").fill("nope");
-  await page.getByRole("button", { name: "Subscribe" }).click();
-  await expect(page.getByText("Please enter a valid email address.")).toBeVisible();
+  for (const [area, label] of [
+    [page.getByRole("main"), "Email address"],
+    [page.getByRole("contentinfo"), "Newsletter email"],
+  ] as const) {
+    await area.getByLabel(label).fill("nope");
+    await area.getByRole("button", { name: "Subscribe" }).click();
+    await expect(area.getByText("Please enter a valid email address.")).toBeVisible();
+  }
 });

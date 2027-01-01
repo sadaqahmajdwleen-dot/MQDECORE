@@ -506,6 +506,83 @@ export function ClipboardIcon(props: IconProps) {
   );
 }
 
+export function GridIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+    </BaseIcon>
+  );
+}
+
+export function ListIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" />
+    </BaseIcon>
+  );
+}
+
+export function FilterIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M4 5h16l-6.2 7.4V19l-3.6-2v-4.6Z" />
+    </BaseIcon>
+  );
+}
+
+export function MirrorIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="6.5" />
+      <path d="m9.2 12.3 3-3M11.5 14.8l3.3-3.3" />
+    </BaseIcon>
+  );
+}
+
+export function LampIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M8.2 3.5h7.6L19 13H5ZM12 13v5M8.5 20.5c0-1.4 1.5-2.5 3.5-2.5s3.5 1.1 3.5 2.5Z" />
+    </BaseIcon>
+  );
+}
+
+export function VaseIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M9 3h6M10 3v4.5c0 1.3-4 3-4 7.2C6 18.3 8.3 21 12 21s6-2.7 6-6.3c0-4.2-4-5.9-4-7.2V3" />
+    </BaseIcon>
+  );
+}
+
+export function HardHatIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M3.5 17.5h17v2h-17ZM5 17.5V15a7 7 0 0 1 14 0v2.5M9.8 13V6.5h4.4V13" />
+    </BaseIcon>
+  );
+}
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M8 5.5v13L18.5 12Z" fill="currentColor" />
+    </BaseIcon>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M9 6v12M15 6v12" strokeWidth={2.5} />
+    </BaseIcon>
+  );
+}
+
 export function GlobeIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>

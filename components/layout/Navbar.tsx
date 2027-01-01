@@ -9,9 +9,8 @@ import HeaderShell from "./HeaderShell";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import NavLinkList from "./NavLinkList";
-import SocialLinks from "./SocialLinks";
 
-/** Shared header: overhanging logo, navigation, catalog button, social icons, favorites, cart and account. */
+/** Shared header: overhanging logo, navigation, catalog button, favorites, cart and account. */
 export default function Navbar() {
   return (
     <HeaderShell>
@@ -31,8 +30,6 @@ export default function Navbar() {
               Catalog
             </ButtonLink>
           </div>
-          <SocialLinks platforms={["whatsapp", "instagram", "facebook"]} className="max-sm:hidden lg:max-xl:hidden" />
-
           <HeaderActions />
 
           <MobileMenu links={navLinks} quoteLink={quoteLink} />

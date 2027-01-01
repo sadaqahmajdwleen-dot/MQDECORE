@@ -73,8 +73,12 @@ export type Product = {
   /** Every item code covered by this page (variants and separately packed components). */
   codes?: string[];
   variants?: ProductVariant[];
-  /** Highlighted in the “New Arrivals” section. */
+  /** Shows the “New” badge. */
   isNewArrival?: boolean;
+  /** Shows the “Best Seller” badge. Set it only from real sales figures. */
+  isBestSeller?: boolean;
+  /** Confirmed stock status. The “In Stock Only” filter turns on once any product has it. */
+  inStock?: boolean;
   /** Supplier document(s) the record was imported from (internal reference). */
   sources?: string[];
 };

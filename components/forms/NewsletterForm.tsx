@@ -6,7 +6,7 @@ import { subscribeNewsletter, type NewsletterState } from "@/lib/form-actions";
 import { validateEmail } from "@/lib/validation";
 
 type NewsletterFormProps = {
-  /** `footer`: compact field + arrow. `banner`: larger field + labelled button. */
+  /** `footer`: dark outlined field. `banner`: larger white field. */
   variant?: "footer" | "banner";
   className?: string;
 };
@@ -39,12 +39,13 @@ export default function NewsletterForm({ variant = "footer", className = "" }: N
   return (
     <form action={formAction} onSubmit={onSubmit} noValidate className={className}>
       <div
-        className={`flex overflow-hidden rounded-[6px] ring-1 transition-shadow focus-within:ring-2 focus-within:ring-gold ${
-          isError ? "ring-red-400" : "ring-transparent"
-        } ${banner ? "max-w-[460px]" : "max-w-[300px]"}`}
+        className={`flex overflow-hidden ring-1 transition-shadow focus-within:ring-2 focus-within:ring-gold ${
+          isError ? "ring-red-400" : banner ? "ring-transparent" : "ring-gold/70"
+        } ${banner ? "max-w-[460px] rounded-[6px]" : "max-w-[360px] rounded-lg"}`}
       >
         <label htmlFor={inputId} className="sr-only">
-          Email address
+          {/* Different in the footer, which shares pages with forms that ask for an email address. */}
+          {banner ? "Email address" : "Newsletter email"}
         </label>
         <input
           id={inputId}
@@ -56,24 +57,19 @@ export default function NewsletterForm({ variant = "footer", className = "" }: N
           aria-invalid={isError || undefined}
           aria-describedby={message ? messageId : undefined}
           onChange={() => clientError && setClientError(undefined)}
-          className={`min-w-0 flex-1 bg-white px-4 text-espresso placeholder:text-ink-soft focus:outline-none ${
-            banner ? "h-[50px] text-base" : "h-10 text-[13px]"
+          className={`min-w-0 flex-1 px-4 focus:outline-none ${
+            banner ? "h-[50px] bg-white text-base text-espresso placeholder:text-ink-soft" : "h-11 bg-transparent text-[15px] text-white placeholder:text-white/70"
           }`}
         />
         <button
           type="submit"
           disabled={pending}
-          aria-label={banner ? undefined : "Subscribe"}
-          className={`flex shrink-0 items-center justify-center gap-2 bg-gold font-semibold text-on-gold transition-colors hover:bg-gold-light disabled:cursor-wait disabled:opacity-80 ${
-            banner ? "h-[50px] px-5 text-[15px]" : "h-10 w-11"
+          className={`flex shrink-0 items-center justify-center gap-2 bg-gold font-semibold text-on-gold transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-espresso disabled:cursor-wait disabled:opacity-80 ${
+            banner ? "h-[50px] px-5 text-[15px]" : "h-11 rounded-r-lg px-4 text-[15px]"
           }`}
         >
-          {banner && (pending ? "Subscribing…" : "Subscribe")}
-          {pending && !banner ? (
-            <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-          ) : (
-            <ArrowRightIcon className="size-4" strokeWidth={2} />
-          )}
+          {pending ? "Subscribing…" : "Subscribe"}
+          {banner && <ArrowRightIcon className="size-4" strokeWidth={2} />}
         </button>
       </div>
       <p id={messageId} role="status" aria-live="polite" className={`mt-1.5 min-h-6 text-sm leading-6 ${tone}`}>

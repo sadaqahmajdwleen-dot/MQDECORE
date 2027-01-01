@@ -1,79 +1,107 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import NewsletterForm from "@/components/forms/NewsletterForm";
 import Container from "@/components/ui/Container";
-import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
-import MarbleBackdrop from "@/components/ui/MarbleBackdrop";
-import { contactDetails } from "@/lib/contact";
-import { navLinks, quoteLink, siteConfig } from "@/lib/site-data";
+import { contactDetails, socialLinks } from "@/lib/contact";
+import { navLinks, siteConfig } from "@/lib/site-data";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
 
 const linkClass =
-  "link-draw rounded-sm transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
+  "link-draw rounded-sm transition-colors hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
+
+const QUICK_LINKS = ["/", "/about", "/catalog", "/products"];
+const quickLinks = navLinks.filter((link) => QUICK_LINKS.includes(link.href));
+const resourceLinks = navLinks.filter((link) => !QUICK_LINKS.includes(link.href));
+const platforms = socialLinks.map((link) => link.platform).filter((platform) => platform !== "pinterest");
 
 /** Shared site footer, rendered once in app/layout.tsx for every page. */
 export default function Footer() {
   const { location, email, phone } = contactDetails;
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-gold/40 bg-espresso text-white">
-      <MarbleBackdrop id="footer-marble" seed={41} className="-z-10 opacity-60" />
-      <Container className="pt-12 pb-24 sm:pb-20 lg:pb-8">
-        <div className="flex flex-col items-center gap-9 lg:flex-row lg:justify-between lg:gap-12">
-          <Logo variant="stacked" />
+    <footer className="bg-espresso text-white">
+      <Container className="pt-10 pb-24 lg:pb-7">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 xl:grid-cols-[1.5fr_1fr_1fr_1.35fr_1.9fr]">
+          <div className="col-span-2 flex flex-col items-center text-center md:col-span-4 xl:col-span-1 xl:justify-self-start">
+            <Logo variant="stacked" />
+            <p className="mt-2 font-display text-lg text-gold-light">Modern Decor. Timeless Beauty</p>
+          </div>
 
-          <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[15px] text-gold-light">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <FooterColumn title="Quick Links">
+            <FooterLinks label="Quick links" links={quickLinks} />
+          </FooterColumn>
+          <FooterColumn title="Resources">
+            <FooterLinks label="Resources" links={resourceLinks} />
+          </FooterColumn>
 
-          <SocialLinks platforms={["whatsapp", "instagram", "facebook", "linkedin"]} />
+          {/* One column on tablets, two on wide screens. */}
+          <div className="col-span-2 grid gap-6 xl:contents">
+            <FooterColumn title="Stay Connected">
+              <p className="mt-3 text-[15px] leading-6 text-white/75">Follow us for design inspiration</p>
+              <SocialLinks platforms={platforms} className="mt-4 flex-wrap" />
+            </FooterColumn>
+            <NewsletterForm className="xl:mt-1" />
+          </div>
         </div>
 
-        {/* Gold divider with a centre diamond */}
-        <div aria-hidden="true" className="mt-10 flex items-center gap-4">
-          <span className="h-px flex-1 bg-gold/40" />
-          <span className="size-2 rotate-45 border border-gold" />
-          <span className="h-px flex-1 bg-gold/40" />
-        </div>
-
-        <div className="mt-7 flex flex-col items-center gap-5 text-sm text-white/75 lg:flex-row lg:justify-between lg:px-14 xl:px-0">
-          <address className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 not-italic">
-            <span className="flex items-center gap-2">
-              <MapPinIcon className="size-4 text-gold" />
-              {location}
-            </span>
-            {phone && (
-              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={`${linkClass} flex items-center gap-2`}>
-                <PhoneIcon className="size-4 text-gold" />
-                {phone}
-              </a>
-            )}
-            {email ? (
-              <a href={`mailto:${email}`} className={`${linkClass} flex items-center gap-2`}>
-                <MailIcon className="size-4 text-gold" />
-                {email}
-              </a>
-            ) : (
-              <Link href={quoteLink.href} className={`${linkClass} flex items-center gap-2`}>
-                <MailIcon className="size-4 text-gold" />
-                Send a Message
-              </Link>
-            )}
-          </address>
-          <p>
-            &copy; <CopyrightYear /> {siteConfig.name}. All rights reserved.
+        <div className="mt-8 flex flex-col items-center gap-3 text-center text-sm text-white/75 lg:flex-row lg:justify-between lg:px-14 min-[1400px]:px-0">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <p>
+              &copy; <CopyrightYear /> {siteConfig.name}. All rights reserved.
+            </p>
+            <address className="flex flex-wrap justify-center gap-x-5 not-italic">
+              <span>{location}</span>
+              {phone && (
+                <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={linkClass}>
+                  {phone}
+                </a>
+              )}
+              {email && (
+                <a href={`mailto:${email}`} className={linkClass}>
+                  {email}
+                </a>
+              )}
+            </address>
+          </div>
+          <p className="flex items-center gap-3">
+            <Link href="/terms#privacy" className={linkClass}>
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">|</span>
+            <Link href="/terms" className={linkClass}>
+              Terms &amp; Conditions
+            </Link>
           </p>
         </div>
       </Container>
     </footer>
+  );
+}
+
+function FooterColumn({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
+  return (
+    <div className={className}>
+      <h2 className="text-base font-bold text-white">{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+function FooterLinks({ label, links }: { label: string; links: { label: string; href: string }[] }) {
+  return (
+    <nav aria-label={label}>
+      <ul className="mt-3 space-y-2 text-[15px] text-white/85">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className={linkClass}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 

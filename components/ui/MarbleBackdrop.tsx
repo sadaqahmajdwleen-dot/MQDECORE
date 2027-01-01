@@ -69,7 +69,7 @@ export default function MarbleBackdrop({ id, seed = 7, className = "" }: MarbleB
     <div
       id={id}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden bg-espresso bg-[radial-gradient(90%_120%_at_30%_0%,#1a1512_0%,#0b0908_70%)] ${className}`}
+      className={`pointer-events-none absolute inset-0 overflow-hidden bg-espresso bg-[radial-gradient(90%_120%_at_30%_0%,#1a1512_0%,var(--color-espresso)_70%)] ${className}`}
     >
       <svg
         className="absolute inset-0 size-full text-gold"

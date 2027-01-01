@@ -6,10 +6,10 @@
  */
 @theme {
   /* Surfaces */
-  --color-espresso: #0b0908; /* primary: header, heroes, dark bands */
-  --color-umber: #0b0908;
-  --color-walnut: #211914; /* secondary dark */
-  --color-cream: #f5efe5; /* page background */
+  --color-espresso: #11100d; /* primary: header, heroes, dark bands */
+  --color-umber: #11100d;
+  --color-walnut: #3b281b; /* secondary dark */
+  --color-cream: #f5efe3; /* page background */
   --color-ivory: #ffffff;
 
   /* Text on light surfaces */
@@ -17,10 +17,10 @@
   --color-ink-soft: #5b5047;
 
   /* Gold */
-  --color-gold: #c5a064;
+  --color-gold: #c49a45;
   --color-gold-light: #e2c18b;
   --color-gold-dark: #7a5c2a; /* gold for text on cream (at least 4.5:1) */
-  --color-on-gold: #0b0908;
+  --color-on-gold: #11100d;
   --color-gold-hover: #e2c18b;
 
   /* Brown buttons on product cards */
@@ -224,6 +224,48 @@ body {
 }
 .group:hover .zoom-media {
   transform: scale(1.05);
+}
+
+/* Two range inputs stacked into one price slider: only the thumbs take the pointer. */
+.range-thumb {
+  appearance: none;
+  pointer-events: none;
+  background: transparent;
+}
+.range-thumb::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.range-thumb::-moz-range-track {
+  background: transparent;
+}
+.range-thumb::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 24px;
+  height: 24px;
+  border: 6px solid #fffdf8;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  cursor: grab;
+}
+.range-thumb::-moz-range-thumb {
+  box-sizing: border-box;
+  pointer-events: auto;
+  width: 24px;
+  height: 24px;
+  border: 6px solid #fffdf8;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  cursor: grab;
+}
+.range-thumb:focus-visible {
+  outline: none;
+}
+.range-thumb:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-gold-dark);
+}
+.range-thumb:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-gold-dark);
 }
 
 /* Footer / inline links: underline that draws in from the left. */

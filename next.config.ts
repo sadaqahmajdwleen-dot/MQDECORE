@@ -11,17 +11,6 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  // The product browser moved from /products to /products/all; the ?category= value is passed along.
-  async redirects() {
-    return [
-      {
-        source: "/products",
-        has: [{ type: "query", key: "category" }],
-        destination: "/products/all",
-        permanent: true,
-      },
-    ];
-  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

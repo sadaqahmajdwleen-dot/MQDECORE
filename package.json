@@ -12,7 +12,7 @@
     "test:visual:baseline": "playwright test tests/visual.spec.ts --update-snapshots",
     "test:quality": "playwright test tests/quality.spec.ts",
     "test:shop": "playwright test tests/shop.spec.ts",
-    "test:site": "playwright test tests/site.spec.ts"
+    "test:site": "playwright test tests/site.spec.ts tests/products.spec.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",
