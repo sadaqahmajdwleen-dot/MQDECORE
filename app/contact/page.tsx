@@ -7,7 +7,6 @@ import { FadeIn } from "@/components/motion/Reveal";
 import Container from "@/components/ui/Container";
 import { IconDisc } from "@/components/ui/IconFeatures";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
-import ImageSlot from "@/components/ui/ImageSlot";
 import MarbleBackdrop from "@/components/ui/MarbleBackdrop";
 import PageHero from "@/components/ui/PageHero";
 import { contactDetails } from "@/lib/contact";
@@ -69,7 +68,8 @@ export default function ContactPage() {
                   <ContactFormFromUrl />
                 </Suspense>
               </div>
-              {mapEmbedUrl ? (
+              {/* Nothing is shown until the map link is set: an empty frame looks broken. */}
+              {mapEmbedUrl && (
                 <iframe
                   title={`Map of ${location}`}
                   src={mapEmbedUrl}
@@ -77,8 +77,6 @@ export default function ContactPage() {
                   referrerPolicy="no-referrer-when-downgrade"
                   className="aspect-[1240/600] w-full rounded-[10px] border-0"
                 />
-              ) : (
-                <ImageSlot name="contactMap" sizes="(min-width: 768px) 50vw, 100vw" className="rounded-[10px]" />
               )}
             </div>
           </div>

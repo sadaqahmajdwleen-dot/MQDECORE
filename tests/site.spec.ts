@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { PAGES } from "./pages";
 
 const NAV = [
@@ -79,6 +79,38 @@ test("resource filters and download notice", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Browse all products online" })).toBeFocused();
   await page.getByRole("button", { name: "Guides" }).click();
   await expect(cards).toHaveCount(6);
+});
+
+test("no page shows an empty image frame", async ({ page }) => {
+  for (const path of ["/", "/about", "/catalog", "/solutions", "/projects", "/resources", "/contact"]) {
+    await page.goto(path);
+    const empty = await page.locator("[data-image-key]:not(:has(img))").evaluateAll((all) => all.map((el) => el.getAttribute("data-image-key")));
+    expect.soft(empty, path).toEqual([]);
+  }
+});
+
+test.describe("shipping ticker", () => {
+  const position = (page: Page) =>
+    page.locator(".ticker-track").evaluate((track) => new DOMMatrix(getComputedStyle(track).transform).m41);
+
+  test("is still with reduced motion, and read out once", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".ticker > p")).toHaveText("NOW SHIPPING TO ALL 50 U.S. STATES!");
+    expect(await position(page)).toBe(0);
+  });
+
+  test("scrolls without covering the hero or widening the page", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    const start = await position(page);
+    await expect.poll(() => position(page)).toBeLessThan(start - 10);
+    const ticker = (await page.locator(".ticker").boundingBox())!;
+    const button = (await page.getByRole("link", { name: "Explore Collection" }).first().boundingBox())!;
+    const stats = (await page.getByLabel("MQ Decor in numbers").boundingBox())!;
+    expect(ticker.y).toBeGreaterThan(button.y + button.height);
+    expect(ticker.y + ticker.height).toBeLessThanOrEqual(stats.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
 });
 
 test("contact form explains what to fix", async ({ page }) => {

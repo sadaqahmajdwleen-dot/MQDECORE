@@ -94,7 +94,6 @@ export const siteImages = {
 
   // Contact
   contactHero: { width: 1600, height: 900, alt: "", src: "/images/site/contact-lounge.webp" }, // decorative
-  contactMap: { width: 1240, height: 600, alt: "Map showing the MQ Decor location" },
 } satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof siteImages;
