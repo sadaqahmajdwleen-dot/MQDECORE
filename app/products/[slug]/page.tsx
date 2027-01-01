@@ -23,7 +23,8 @@ import {
   type Product,
 } from "@/lib/catalog";
 import { getSolution } from "@/lib/solutions-data";
-import { quoteLink, type FaqItem } from "@/lib/site-data";
+import { getPriceCents } from "@/lib/shop/pricing";
+import { quoteLink, siteUrl, type FaqItem } from "@/lib/site-data";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -47,14 +48,38 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   };
 }
 
+/** Product structured data for search engines. States only what the page shows: an offer needs a confirmed price. */
+function productJsonLd(product: Product, categoryName?: string) {
+  const url = new URL(`/products/${product.slug}`, siteUrl).toString();
+  const images = product.gallery.flatMap((view) => (view.image ? [new URL(view.image.src, siteUrl).toString()] : []));
+  const cents = getPriceCents(product);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.shortDescription,
+    url,
+    ...(product.code ? { sku: product.code } : {}),
+    ...(categoryName ? { category: categoryName } : {}),
+    ...(images.length > 0 ? { image: images } : {}),
+    ...(cents === null ? {} : { offers: { "@type": "Offer", url, price: (cents / 100).toFixed(2), priceCurrency: "USD" } }),
+  };
+}
+
 /** Non-committal product FAQ — no unconfirmed policies or specifications. */
 const productFaq = (product: Product): FaqItem[] => [
-  {
-    question: `How do I get pricing for ${product.name}?`,
-    answer:
-      "Use “Request a Quote” or WhatsApp with the item code and approximate quantity. Our team will reply with pricing and availability for your project.",
-    isPlaceholder: false,
-  },
+  product.price
+    ? {
+        question: `How much does ${product.name} cost?`,
+        answer: `The price is ${product.price}. Add it to your cart to place an order. You pay nothing online: our team contacts you to confirm availability, delivery and payment.`,
+        isPlaceholder: false,
+      }
+    : {
+        question: `How do I get pricing for ${product.name}?`,
+        answer:
+          "Use “Request a Quote” or WhatsApp with the item code and approximate quantity. Our team will reply with pricing and availability for your project.",
+        isPlaceholder: false,
+      },
   {
     question: "Can I see the product before ordering?",
     answer: "Please contact our team to ask about samples or showroom availability for this product.",
@@ -218,6 +243,11 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
 
   return (
     <main id="main-content" className="flex-1 bg-linen">
+      <script
+        type="application/ld+json"
+        // "<" is escaped so product text can never close the script tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product, category?.name)).replaceAll("<", "\\u003c") }}
+      />
       {/* Dark strip behind the overhanging header logo */}
       <div className="h-6 bg-onyx lg:h-8" />
 

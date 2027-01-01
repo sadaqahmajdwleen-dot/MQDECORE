@@ -39,6 +39,22 @@ test.describe("desktop", () => {
     }
   });
 
+  test("product pages give search engines the shown price, and none when it is on request", async ({ page }) => {
+    for (const [slug, price] of [
+      ["mq-2-organic-led-mirror", "249.00"],
+      ["sm-17-gold-ribbon", undefined],
+    ] as const) {
+      await page.goto(`/products/${slug}`);
+      const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+      const product = blocks.map((text) => JSON.parse(text)).find((data) => data["@type"] === "Product");
+      expect(product.name).toBe(await page.getByRole("heading", { level: 1 }).innerText());
+      expect(product.image.length).toBeGreaterThan(0);
+      expect(product.offers?.price).toBe(price);
+      await page.getByRole("tab", { name: "FAQ" }).click();
+      await expect(page.getByText(price ? /^How much does/ : /^How do I get pricing/)).toBeVisible();
+    }
+  });
+
   test("every internal link resolves, including #anchors", async ({ page, request }) => {
     const links = new Set<string>();
     for (const { path } of PAGES) {
