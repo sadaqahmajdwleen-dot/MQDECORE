@@ -31,14 +31,14 @@ export default function Home() {
             Explore Collection
           </ArrowButton>
         </PageHero>
-        {/* Sits over the foot of the hero, just above the statistics card that overlaps it. */}
+        {/* Bridges the two sections: centred on the hero's bottom edge, over the top of the statistics card. */}
         <AnnouncementTicker
           message="NOW SHIPPING TO ALL 50 U.S. STATES!"
-          className="absolute inset-x-0 bottom-11 md:bottom-[112px]"
+          className="absolute inset-x-0 bottom-0 z-20 translate-y-1/2"
         />
       </div>
 
-      <Container className="relative z-10 -mt-8 md:-mt-24">
+      <Container className="relative z-10 mt-2">
         <LightStatBar
           label="MQ Decor in numbers"
           stats={homeStatistics.map((stat, index) => ({ ...stat, icon: statIcons[index] }))}

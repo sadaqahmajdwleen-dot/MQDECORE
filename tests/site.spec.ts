@@ -127,7 +127,7 @@ test.describe("shipping ticker", () => {
     expect(await position(page)).toBe(0);
   });
 
-  test("scrolls without covering the hero or widening the page", async ({ page }) => {
+  test("scrolls, and joins the hero to the statistics card", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     const start = await position(page);
@@ -136,7 +136,13 @@ test.describe("shipping ticker", () => {
     const button = (await page.getByRole("link", { name: "Explore Collection" }).first().boundingBox())!;
     const stats = (await page.getByLabel("MQ Decor in numbers").boundingBox())!;
     expect(ticker.y).toBeGreaterThan(button.y + button.height);
-    expect(ticker.y + ticker.height).toBeLessThanOrEqual(stats.y);
+    const hero = (await page.locator("main section").first().boundingBox())!;
+    const firstIcon = (await page.getByLabel("MQ Decor in numbers").locator("svg").first().locator("..").boundingBox())!;
+    // Centred on the hero's bottom edge, over the card's top edge, clear of the card's icons.
+    expect(Math.abs(ticker.y + ticker.height / 2 - (hero.y + hero.height))).toBeLessThanOrEqual(1);
+    expect(ticker.y).toBeLessThan(stats.y);
+    expect(ticker.y + ticker.height).toBeGreaterThan(stats.y);
+    expect(ticker.y + ticker.height).toBeLessThan(firstIcon.y - 8);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 });
