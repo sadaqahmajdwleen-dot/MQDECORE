@@ -1,7 +1,7 @@
 /**
  * Customer-support channel configuration (WhatsApp button + AI chat widget).
  *
- * WHATSAPP — the official company number (+1 331-280-2344) is configured in
+ * WHATSAPP — the official company number is configured in
  * `.env.local` (git-ignored); set the same variable on the hosting platform:
  *
  *   NEXT_PUBLIC_WHATSAPP_NUMBER=13312802344
@@ -21,12 +21,6 @@ function getWhatsAppDigits(): string | null {
   const digits = raw.replace(/[\s()+-]/g, "");
   // E.164 allows up to 15 digits; anything else is treated as not configured.
   return /^[1-9]\d{7,14}$/.test(digits) ? digits : null;
-}
-
-/** The number as people read it, e.g. "+1 331-280-2344". */
-export function getWhatsAppLabel(): string | null {
-  const digits = getWhatsAppDigits();
-  return digits && `+${digits.replace(/^1(\d{3})(\d{3})(\d{4})$/, "1 $1-$2-$3")}`;
 }
 
 /**

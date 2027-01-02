@@ -4,11 +4,10 @@
  * the assistant never knows more than the public website says.
  *
  * Deliberately excluded: anything flagged unverified/placeholder in lib/
- * (statistics, contact details, FAQ answers marked `isPlaceholder`,
- * coverage claims). When those are verified, they can be added here.
+ * (statistics, FAQ answers marked `isPlaceholder`, coverage claims). When those are verified, they can be added here.
  */
 import { catalogCategories, productCollections, products } from "@/lib/catalog";
-import { contactDetails } from "@/lib/contact";
+import { contactDetails, socialLinks } from "@/lib/contact";
 import { faqContent, quoteLink, siteConfig, solutions } from "@/lib/site-data";
 
 function catalogSection() {
@@ -46,13 +45,12 @@ function verifiedFaq() {
 function contactSection() {
   const { location, phone, email } = contactDetails;
   return [
-    `Location: ${location}.`,
-    phone ? `Phone: ${phone}.` : "",
-    email ? `Email: ${email}.` : "",
-    "Any other contact detail (street address, business hours, or a phone or email not listed here) has NOT been published. Do not provide or guess it. Direct customers to the contact form.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    `Address: ${location}.`,
+    `Phone: ${phone}.`,
+    `Email: ${email}.`,
+    `Social media: ${socialLinks.map((link) => `${link.label} ${link.href}`).join(" , ")} .`,
+    "Any other contact detail (business hours, or an address, phone or email not listed here) has NOT been published. Do not provide or guess it. Direct customers to the contact form.",
+  ].join(" ");
 }
 
 const pages = [

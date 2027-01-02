@@ -66,8 +66,7 @@ export const contactFaq: FaqItem[] = [
 
 /**
  * Business hours — `null` until confirmed (nothing is shown in the meantime).
- * Phone, email and address come from `footerContent.contact` (lib/site-data.ts);
- * once `verified` is true there, they become tel:/mailto: links and the map embeds.
+ * Phone, email and address are in lib/contact.ts.
  */
 export const businessHours: string | null = null; // e.g. "Mon–Fri, 9am–5pm ET" once confirmed
 

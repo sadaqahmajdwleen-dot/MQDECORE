@@ -1,55 +1,38 @@
 import type { ReactNode } from "react";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import { IconDisc } from "@/components/ui/IconFeatures";
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
 import { businessHours } from "@/lib/company";
 import { contactDetails } from "@/lib/contact";
-import { getWhatsAppLabel, getWhatsAppUrl } from "@/lib/support-config";
+import { getWhatsAppUrl } from "@/lib/support-config";
 
 const linkClass =
   "link-draw rounded-sm transition-colors hover:text-gold-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-dark";
 
-/**
- * Phone, email, location and hours. A detail that is not confirmed yet
- * (`null` in lib/contact.ts or lib/company.ts) is replaced by a working way to ask.
- */
+/** Phone, email, address and hours. Until the hours are confirmed (lib/company.ts), visitors can ask on WhatsApp. */
 export default function ContactInfo({ className }: { className?: string }) {
-  const { location, email, phone } = contactDetails;
+  const { location, mapUrl, phone, phoneHref, email, emailHref } = contactDetails;
   const whatsappUrl = getWhatsAppUrl();
 
   return (
     <StaggerGroup as="ul" className={className} stagger={0.08}>
-      {phone ? (
-        <Row icon={<PhoneIcon className="size-5" />} label="Phone">
-          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={linkClass}>
-            {phone}
-          </a>
-        </Row>
-      ) : (
-        whatsappUrl && (
-          <Row icon={<WhatsAppIcon className="size-5" />} label="WhatsApp">
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              {getWhatsAppLabel()}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </Row>
-        )
-      )}
+      <Row icon={<PhoneIcon className="size-5" />} label="Phone">
+        <a href={phoneHref} className={linkClass}>
+          {phone}
+        </a>
+      </Row>
 
       <Row icon={<MailIcon className="size-5" />} label="Email">
-        {email ? (
-          <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
-            {email}
-          </a>
-        ) : (
-          <a href="#contact-form" className={linkClass}>
-            Send us a message
-          </a>
-        )}
+        <a href={emailHref} className={`${linkClass} break-all`}>
+          {email}
+        </a>
       </Row>
 
       <Row icon={<MapPinIcon className="size-5" />} label="Location">
-        {location}
+        <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {location}
+          <span className="sr-only"> (opens Google Maps in a new tab)</span>
+        </a>
       </Row>
 
       {(businessHours || whatsappUrl) && (

@@ -18,7 +18,7 @@ const resourceLinks = navLinks.filter((link) => !QUICK_LINKS.includes(link.href)
 
 /** Shared site footer, rendered once in app/layout.tsx for every page. */
 export default function Footer() {
-  const { location, email, phone } = contactDetails;
+  const { location, mapUrl, phone, phoneHref, email, emailHref } = contactDetails;
 
   return (
     <footer className="bg-espresso text-white">
@@ -51,18 +51,17 @@ export default function Footer() {
             <p>
               &copy; <CopyrightYear /> {siteConfig.name}. All rights reserved.
             </p>
-            <address className="flex flex-wrap justify-center gap-x-5 not-italic">
-              <span>{location}</span>
-              {phone && (
-                <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={linkClass}>
-                  {phone}
-                </a>
-              )}
-              {email && (
-                <a href={`mailto:${email}`} className={linkClass}>
-                  {email}
-                </a>
-              )}
+            <address className="flex flex-wrap justify-center gap-x-5 gap-y-1 not-italic">
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {location}
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+              <a href={phoneHref} className={linkClass}>
+                {phone}
+              </a>
+              <a href={emailHref} className={linkClass}>
+                {email}
+              </a>
             </address>
           </div>
           <p className="flex items-center gap-3">

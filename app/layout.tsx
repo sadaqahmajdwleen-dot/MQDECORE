@@ -6,6 +6,7 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import ShopRuntime from "@/components/shop/ShopRuntime";
 import ChatWidget from "@/components/support/ChatWidget";
 import WhatsAppButton from "@/components/support/WhatsAppButton";
+import { contactDetails, socialLinks } from "@/lib/contact";
 import { siteConfig, siteUrl } from "@/lib/site-data";
 import "./globals.css";
 
@@ -29,6 +30,29 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 };
 
+/** Tells search engines who runs the site. Only confirmed details: no opening hours or ratings. */
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": new URL("/#business", siteUrl).toString(),
+  name: siteConfig.name,
+  description: siteConfig.description,
+  url: siteUrl,
+  logo: new URL("/logo/mq-decor-emblem-gold.png", siteUrl).toString(),
+  telephone: contactDetails.phone,
+  email: contactDetails.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: contactDetails.address.street,
+    addressLocality: contactDetails.address.city,
+    addressRegion: contactDetails.address.region,
+    postalCode: contactDetails.address.postalCode,
+    addressCountry: contactDetails.address.countryCode,
+  },
+  hasMap: contactDetails.mapUrl,
+  sameAs: socialLinks.map((link) => link.href),
+};
+
 /**
  * `resizes-content`: on mobile the on-screen keyboard shrinks the layout
  * viewport, so bottom-anchored UI (the chat input) stays above it.
@@ -50,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
         <MotionProvider>
           <a
             href="#main-content"

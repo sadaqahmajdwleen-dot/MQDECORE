@@ -11,13 +11,11 @@ import { contactDetails } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact MQ Modern Decor in Amman, Jordan for inquiries, quotes and project support.",
+  description: `Contact MQ Modern Decor for inquiries, quotes and project support. Based in ${contactDetails.address.city}, ${contactDetails.address.region}. Call ${contactDetails.phone} or email ${contactDetails.email}.`,
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
-  const { location, mapEmbedUrl } = contactDetails;
-
   return (
     <main id="main-content" className="flex-1">
       <SplitHero
@@ -59,7 +57,7 @@ export default function ContactPage() {
           </div>
 
           <FadeIn className="mt-10">
-            <ContactMap location={location} embedUrl={mapEmbedUrl} />
+            <ContactMap />
           </FadeIn>
         </Container>
       </section>

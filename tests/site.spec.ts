@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { PAGES } from "./pages";
 
 const NAV = [
@@ -157,7 +157,7 @@ test("social icons open the official accounts in a new tab", async ({ page }, in
   const official = [
     ["Facebook", "https://www.facebook.com/people/MQ-Decor/61574037786976/?rdid=ELQFOM8HiRfIv2jC&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19DFf9Cc5x%2F"],
     ["Snapchat", "https://www.snapchat.com/@mqdecor?share_id=mRjEBhNSNLg&locale=ar-JO"],
-    ["Instagram", "https://www.instagram.com/mq_decorations?igsh=bWtseHgzNzc0ZTE4"],
+    ["Instagram", "https://www.instagram.com/mq_decorations"],
   ];
   await page.goto("/contact");
   const areas = [page.getByRole("contentinfo"), page.getByRole("main")];
@@ -196,10 +196,39 @@ test("contact form keeps the message and offers WhatsApp when it can't be delive
 test("contact page links go somewhere", async ({ page }) => {
   await page.goto("/contact");
   const main = page.getByRole("main");
-  await expect(main.getByRole("link", { name: /MQ Decor Amman, Jordan/ })).toHaveAttribute("href", /google\.com\/maps/);
+  await expect(main.getByRole("link", { name: /13653 Kenton Ave/ })).toHaveAttribute("href", /google\.com\/maps/);
   for (const href of await main.getByRole("link").evaluateAll((all) => all.map((el) => el.getAttribute("href")))) {
     expect(href).toMatch(/^(\/|#contact-form$|https:\/\/|tel:|mailto:)/);
   }
+});
+
+test("official phone, email and address are on every page, in the footer and for search engines", async ({ page }) => {
+  const address = "13653 Kenton Ave, Crestwood, IL 60418, USA";
+  const expectDetails = async (area: Locator) => {
+    await expect(area.getByRole("link", { name: "+1 331-280-2344" }).first()).toHaveAttribute("href", "tel:+13312802344");
+    await expect(area.getByRole("link", { name: "mqdecor57@gmail.com" })).toHaveAttribute("href", "mailto:mqdecor57@gmail.com");
+    const map = area.getByRole("link", { name: address });
+    await expect(map).toHaveAttribute("href", `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`);
+    await expect(map).toHaveAttribute("target", "_blank");
+    await expect(map).toHaveAttribute("rel", "noopener noreferrer");
+  };
+  for (const { path } of PAGES) {
+    await page.goto(path);
+    await expectDetails(page.getByRole("contentinfo"));
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const business = blocks.map((text) => JSON.parse(text)).filter((data) => data["@type"] === "LocalBusiness");
+    expect(business, path).toHaveLength(1);
+    expect(business[0]).toMatchObject({
+      telephone: "+1 331-280-2344",
+      email: "mqdecor57@gmail.com",
+      address: { streetAddress: "13653 Kenton Ave", addressLocality: "Crestwood", addressRegion: "IL", postalCode: "60418", addressCountry: "US" },
+    });
+    expect(business[0].sameAs).toHaveLength(3);
+    expect(await page.content(), path).not.toMatch(/Amman|info@mqdecor\.com|\+962/);
+  }
+  await page.goto("/contact");
+  await expectDetails(page.getByRole("main"));
+  await expect(page.getByTitle(`Map of ${address}`)).toHaveAttribute("src", /google\.com\/maps\?q=13653%20Kenton/);
 });
 
 test("newsletter form rejects an invalid email", async ({ page }) => {
