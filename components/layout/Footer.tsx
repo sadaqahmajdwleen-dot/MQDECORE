@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import NewsletterForm from "@/components/forms/NewsletterForm";
 import Container from "@/components/ui/Container";
-import { contactDetails, socialLinks } from "@/lib/contact";
+import { contactDetails } from "@/lib/contact";
 import { navLinks, siteConfig } from "@/lib/site-data";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
@@ -14,7 +14,6 @@ const linkClass =
 const QUICK_LINKS = ["/", "/about", "/catalog", "/products"];
 const quickLinks = navLinks.filter((link) => QUICK_LINKS.includes(link.href));
 const resourceLinks = navLinks.filter((link) => !QUICK_LINKS.includes(link.href));
-const platforms = socialLinks.map((link) => link.platform).filter((platform) => platform !== "pinterest");
 
 /** Shared site footer, rendered once in app/layout.tsx for every page. */
 export default function Footer() {
@@ -40,7 +39,7 @@ export default function Footer() {
           <div className="col-span-2 grid gap-6 xl:contents">
             <FooterColumn title="Stay Connected">
               <p className="mt-3 text-[15px] leading-6 text-white/75">Follow us for design inspiration</p>
-              <SocialLinks platforms={platforms} className="mt-4 flex-wrap" />
+              <SocialLinks className="mt-4 flex-wrap" />
             </FooterColumn>
             <NewsletterForm className="xl:mt-1" />
           </div>

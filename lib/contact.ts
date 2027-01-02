@@ -22,20 +22,33 @@ export const contactDetails: ContactDetails = {
   mapEmbedUrl: null,
 };
 
-export type SocialPlatform = "whatsapp" | "instagram" | "facebook" | "pinterest" | "linkedin";
+export type SocialPlatform = "facebook" | "snapchat" | "instagram" | "whatsapp";
 
 export type SocialLink = {
   platform: SocialPlatform;
   label: string;
-  /** Profile URL. Until it is set, the icon is dimmed and is not a link. */
-  href?: string;
+  href: string;
 };
 
-/** WhatsApp takes its link from NEXT_PUBLIC_WHATSAPP_NUMBER (lib/support-config.ts). */
+/**
+ * The official social media accounts, in display order. This is the only place
+ * their URLs are written. WhatsApp is not listed: its link comes from
+ * NEXT_PUBLIC_WHATSAPP_NUMBER (lib/support-config.ts).
+ */
 export const socialLinks: SocialLink[] = [
-  { platform: "whatsapp", label: "WhatsApp" },
-  { platform: "instagram", label: "Instagram" },
-  { platform: "facebook", label: "Facebook" },
-  { platform: "pinterest", label: "Pinterest" },
-  { platform: "linkedin", label: "LinkedIn" },
+  {
+    platform: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/people/MQ-Decor/61574037786976/?rdid=ELQFOM8HiRfIv2jC&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19DFf9Cc5x%2F",
+  },
+  {
+    platform: "snapchat",
+    label: "Snapchat",
+    href: "https://www.snapchat.com/@mqdecor?share_id=mRjEBhNSNLg&locale=ar-JO",
+  },
+  {
+    platform: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/mq_decorations?igsh=bWtseHgzNzc0ZTE4",
+  },
 ];

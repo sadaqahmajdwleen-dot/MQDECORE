@@ -158,7 +158,7 @@ export default function MobileMenu({ links, quoteLink }: MobileMenuProps) {
           >
             {quoteLink.label}
           </ButtonLink>
-          <SocialLinks platforms={["whatsapp", "instagram", "facebook", "linkedin"]} className="mt-8 justify-center" />
+          <SocialLinks withWhatsApp className="mt-8 justify-center" />
         </nav>
       </div>
     </div>
