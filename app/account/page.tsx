@@ -44,7 +44,7 @@ async function Content() {
         </section>
         <section aria-labelledby="address-title" className={panelClass}>
           <h2 id="address-title" className="font-display text-2xl font-semibold text-espresso">
-            Delivery address
+            Shipping address
           </h2>
           <p className="mt-3 text-base leading-7 text-ink">
             {address

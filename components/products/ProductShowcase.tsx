@@ -6,6 +6,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import ProductGallery from "@/components/products/detail/ProductGallery";
 import Stars from "@/components/products/detail/Stars";
 import AddToCartButton from "@/components/shop/AddToCartButton";
+import { FulfillmentNotice } from "@/components/shop/FulfillmentBadge";
 import QuantityStepper from "@/components/shop/QuantityStepper";
 import { toggleFavorite, useShop } from "@/components/shop/store";
 import { CheckIcon, FileTextIcon, HeartIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -167,6 +168,8 @@ export default function ProductShowcase({ product, unitCents, rating, surface, t
               {quantity} × {usd.format(unitCents / 100)} = <strong className="text-navy">{usd.format((unitCents * quantity) / 100)}</strong>
             </motion.p>
           )}
+
+          <FulfillmentNotice product={product} className="mt-5" />
 
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-[#e0d3bc] pt-3 text-base text-ink">
             <Link href={quoteHref} className={textLink}>

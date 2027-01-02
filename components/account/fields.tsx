@@ -98,6 +98,47 @@ export function TextField({
   );
 }
 
+type SelectFieldProps = Omit<TextFieldProps, "type" | "hint" | "optional"> & {
+  options: { value: string; label: string }[];
+  /** First, empty choice. Leave out when a value is always selected. */
+  placeholder?: string;
+};
+
+/** A dropdown that looks like the text fields. Its label stays above the value. */
+export function SelectField({ name, label, autoComplete, defaultValue, error, onChange, className = "", options, placeholder }: SelectFieldProps) {
+  const id = useId();
+  return (
+    <div className={className}>
+      <div className="relative">
+        <select
+          // React does not restore a select after a form action, so a kept value starts a new one.
+          key={defaultValue}
+          id={id}
+          name={name}
+          autoComplete={autoComplete}
+          required
+          defaultValue={defaultValue}
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          onChange={onChange}
+          className={controlClass(error)}
+        >
+          {placeholder && <option value="">{placeholder}</option>}
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <label htmlFor={id} className={`${labelClass} -translate-y-[11px] scale-[0.78]`}>
+          {label}
+        </label>
+      </div>
+      <FieldError id={`${id}-error`} error={error} />
+    </div>
+  );
+}
+
 type CheckboxProps = { name: string; children: ReactNode; error?: string; defaultChecked?: boolean; onChange?: () => void };
 
 export function Checkbox({ name, children, error, defaultChecked, onChange }: CheckboxProps) {

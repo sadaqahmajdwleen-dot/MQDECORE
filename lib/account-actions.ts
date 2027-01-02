@@ -4,20 +4,25 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import {
+  readAddressFields,
   validateAddress,
+  validateCustomer,
   validatePasswordPair,
   validateProfile,
   validateUsername,
   type AddressFields,
+  type CustomerFields,
   type Errors,
 } from "./account-validation";
 import { getAddress, insertAddress, makeDefault, MAX_ADDRESSES, removeAddress, updateAddress } from "./server/addresses";
 import { isDuplicate, run, transaction } from "./server/db";
 import { isEmailConfigured, sendEmail } from "./server/email";
-import { createOrder, findAttempt } from "./server/orders";
+import { receivedEmail } from "./server/order-emails.mjs";
+import { createOrder, findAttempt, getOrder, type Order } from "./server/orders";
 import { hashPassword, verifyPassword } from "./server/password";
 import { clearHits, clientIp, isLimited, recordHit } from "./server/rate-limit";
 import { endOtherSessions, requireUser, type SessionUser } from "./server/session";
+import { quoteShipping } from "./server/shipping";
 import { getCart } from "./server/shop";
 import {
   consumeToken,
@@ -29,7 +34,10 @@ import {
   sendResetEmail,
   sendVerificationEmail,
 } from "./server/users";
+import { getOrderKind } from "./shop/order-status.mjs";
 import { cartSignature, describeCart, formatCents } from "./shop/pricing";
+import { getTotal } from "./shop/totals.mjs";
+import { toStateCode } from "./shop/us-states.mjs";
 import { validateEmail } from "./validation";
 
 export type ActionState<Field extends string = string> = {
@@ -212,22 +220,14 @@ export async function resetPassword(_prev: ActionState, formData: FormData): Pro
 
 /* Addresses */
 
-const readAddress = (formData: FormData): AddressFields => ({
-  fullName: text(formData, "fullName"),
-  phone: text(formData, "phone"),
-  line1: text(formData, "line1"),
-  line2: text(formData, "line2"),
-  city: text(formData, "city"),
-  region: text(formData, "region"),
-  postalCode: text(formData, "postalCode"),
-  country: text(formData, "country"),
-});
+const readAddress = (formData: FormData) => readAddressFields((name) => text(formData, name));
 
 export async function saveAddress(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser("/account/addresses");
   const values = readAddress(formData);
   const errors = validateAddress(values);
   if (hasErrors(errors)) return { status: "error", message: FIX_FIELDS, errors, values };
+  values.region = toStateCode(values.region);
   const id = text(formData, "id");
   const [changed] = await transaction([id ? updateAddress(user.id, id, values) : insertAddress(user.id, values)]);
   if (!changed) {
@@ -252,7 +252,11 @@ export async function setDefaultAddress(formData: FormData) {
 
 /* Checkout */
 
-export type OrderState = ActionState & { number?: string; /** The cart changed since it was reviewed. */ cartChanged?: boolean };
+export type OrderState = ActionState & {
+  number?: string;
+  /** The cart or the shipping price changed since it was reviewed. */
+  cartChanged?: boolean;
+};
 
 export async function placeOrder(_prev: OrderState, formData: FormData): Promise<OrderState> {
   const user = await requireUser("/checkout");
@@ -262,35 +266,55 @@ export async function placeOrder(_prev: OrderState, formData: FormData): Promise
   const placed = await findAttempt(user.id, attempt);
   if (placed) return { status: "success", number: placed.number };
 
+  const customer: CustomerFields = {
+    firstName: text(formData, "firstName"),
+    lastName: text(formData, "lastName"),
+    email: normalizeEmail(text(formData, "email")),
+    phone: text(formData, "phone"),
+  };
   const notes = text(formData, "notes");
   const addressId = text(formData, "addressId");
-  const values: Record<string, string> = { ...readAddress(formData), notes, addressId };
+  const values: Record<string, string> = { ...readAddress(formData), ...customer, notes, addressId };
+  const fail = (message: string, more: Partial<OrderState> = {}): OrderState => ({ status: "error", message, values, ...more });
 
-  let address: AddressFields;
-  if (addressId && addressId !== "new") {
-    const saved = await getAddress(user.id, addressId);
-    if (!saved) return { status: "error", message: "This address no longer exists. Please choose another one.", values };
-    const { fullName, phone, line1, line2, city, region, postalCode, country } = saved;
-    address = { fullName, phone, line1, line2, city, region, postalCode, country };
-  } else {
-    address = readAddress(formData);
-    const errors: Errors<string> = validateAddress(address);
-    if (hasErrors(errors)) return { status: "error", message: FIX_FIELDS, errors, values };
-  }
-  if (notes.length > 1000) return { status: "error", message: FIX_FIELDS, errors: { notes: "Please keep this under 1,000 characters." }, values };
-  if (await isLimited("order", user.id)) {
-    return { status: "error", message: "You have placed many orders in the last hour. Please try again later or contact our team.", values };
-  }
-
+  // What is ordered, what it costs and how it is fulfilled comes from the database and the catalog, never from the form.
   const cart = describeCart(await getCart(user.id));
-  if (cart.lines.length === 0) return { status: "error", message: "Your cart is empty.", cartChanged: true, values };
+  if (cart.lines.length === 0) return fail("Your cart is empty.", { cartChanged: true });
   if (cartSignature(cart.lines) !== formData.get("signature")?.toString().replaceAll("\r\n", "\n")) {
-    return {
-      status: "error",
-      message: "Your cart has changed since you opened this page. Please check the updated items and place your order again.",
+    return fail("Your cart has changed since you opened this page. Please check the updated items and place your order again.", {
       cartChanged: true,
-      values,
-    };
+    });
+  }
+
+  const errors: Errors<string> = validateCustomer(customer);
+  if (notes.length > 1000) errors.notes = "Please keep this under 1,000 characters.";
+
+  const shippingOptionId = text(formData, "shippingOption");
+  let address: AddressFields | null = null;
+  if (cart.shipping.length === 0) {
+    if (shippingOptionId) return fail("These products are available for local pickup only and cannot be shipped.");
+  } else if (addressId && addressId !== "new") {
+    const saved = await getAddress(user.id, addressId);
+    if (!saved) return fail("This address no longer exists. Please choose another one.");
+    address = readAddressFields((name) => saved[name]);
+    if (hasErrors(validateAddress(address))) {
+      return fail("We can't ship to this saved address. Please choose or add a complete address in one of the 50 U.S. states.");
+    }
+  } else {
+    address = { ...readAddress(formData), fullName: `${customer.firstName} ${customer.lastName}`, phone: customer.phone };
+    Object.assign(errors, validateAddress(address));
+  }
+  if (hasErrors(errors)) return fail(FIX_FIELDS, { errors });
+  if (address) address.region = toStateCode(address.region);
+  if (await isLimited("order", user.id)) {
+    return fail("You have placed many orders in the last hour. Please try again later or contact our team.");
+  }
+
+  // Calculated again here. The customer must have seen exactly this price.
+  const options = address ? await quoteShipping(cart.lines, address) : [];
+  const shippingOption = options.find((option) => option.id === shippingOptionId && String(option.cents) === text(formData, "shippingCents")) ?? null;
+  if (!shippingOption && (options.length > 0 || shippingOptionId)) {
+    return fail("The shipping price has been updated. Please check it and place your order again.", { cartChanged: true });
   }
 
   let number: string;
@@ -298,10 +322,12 @@ export async function placeOrder(_prev: OrderState, formData: FormData): Promise
     number = await createOrder({
       userId: user.id,
       attempt,
+      customer,
       address,
+      shippingOption,
       notes,
       ...cart,
-      also: formData.get("saveAddress") === "on" && addressId === "new" ? [insertAddress(user.id, address)] : [],
+      also: address && formData.get("saveAddress") === "on" && addressId === "new" ? [insertAddress(user.id, address)] : [],
     });
   } catch (error) {
     // A double click: the first request has just created this order.
@@ -311,35 +337,41 @@ export async function placeOrder(_prev: OrderState, formData: FormData): Promise
   }
 
   await recordHit("order", user.id);
-  after(() => announceOrder(user, number, address, notes, cart));
+  after(async () => {
+    const order = await getOrder(user.id, number);
+    if (order) await announceOrder(order);
+  });
   revalidatePath("/account", "layout");
   return { status: "success", number };
 }
 
 /** Tells the MQ team (ORDER_WEBHOOK_URL) and the customer. The order is already saved, so a failure here loses nothing. */
-async function announceOrder(
-  user: SessionUser,
-  number: string,
-  address: AddressFields,
-  notes: string,
-  cart: ReturnType<typeof describeCart>,
-) {
+async function announceOrder(order: Order) {
   const webhook = process.env.ORDER_WEBHOOK_URL?.trim();
-  const tasks: Promise<unknown>[] = [];
+  const tasks: Promise<unknown>[] = [sendEmail(receivedEmail(order, order.items))];
   if (webhook) {
+    const total = getTotal(order);
+    const money = (cents: number | null) => (cents === null ? "To be confirmed" : formatCents(cents));
     const body = {
       type: "order",
-      number,
-      customer: { name: `${user.firstName} ${user.lastName}`, email: user.email, phone: user.phone },
-      address,
-      notes,
-      subtotal: formatCents(cart.subtotalCents),
-      items: cart.lines.map((line) => ({
-        code: line.product.code ?? null,
-        name: line.product.name,
-        finish: line.finish || null,
-        quantity: line.quantity,
-        unitPrice: line.unitCents === null ? "On request" : formatCents(line.unitCents),
+      number: order.number,
+      fulfillment: getOrderKind(order),
+      customer: { name: `${order.firstName} ${order.lastName}`, email: order.email, phone: order.phone },
+      address: order.address,
+      notes: order.notes,
+      subtotal: formatCents(order.subtotalCents),
+      shipping: money(order.shippingCents),
+      shippingService: order.shippingService,
+      tax: money(order.taxCents),
+      total: formatCents(total.cents),
+      totalIsFinal: total.isFinal,
+      items: order.items.map((item) => ({
+        code: item.code,
+        name: item.name,
+        finish: item.finish || null,
+        quantity: item.quantity,
+        unitPrice: item.unitCents === null ? "On request" : formatCents(item.unitCents),
+        fulfillment: item.fulfillment,
       })),
     };
     tasks.push(
@@ -349,21 +381,10 @@ async function announceOrder(
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(10_000),
       }).then(
-        (response) => response.ok || console.error(`[orders] The webhook refused order ${number} (${response.status}).`),
-        () => console.error(`[orders] The webhook could not be reached for order ${number}.`),
+        (response) => response.ok || console.error(`[orders] The webhook refused order ${order.number} (${response.status}).`),
+        () => console.error(`[orders] The webhook could not be reached for order ${order.number}.`),
       ),
     );
   }
-  tasks.push(
-    sendEmail({
-      to: user.email,
-      subject: `We received your order ${number}`,
-      paragraphs: [
-        `Hello ${user.firstName},`,
-        `Thank you for your order ${number} (${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}). Our team will contact you to confirm availability, delivery and payment. Nothing has been charged.`,
-      ],
-      action: { label: "View Your Order", path: `/account/orders/${number}` },
-    }),
-  );
   await Promise.all(tasks);
 }

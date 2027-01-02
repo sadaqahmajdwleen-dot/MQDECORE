@@ -23,7 +23,7 @@ async function Content() {
   return (
     <CheckoutForm
       addresses={await listAddresses(user.id)}
-      contact={{ fullName: `${user.firstName} ${user.lastName}`, phone: user.phone }}
+      customer={{ firstName: user.firstName, lastName: user.lastName, email: user.email, phone: user.phone }}
       attempt={randomUUID()}
     />
   );

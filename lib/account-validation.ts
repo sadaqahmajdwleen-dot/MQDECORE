@@ -1,4 +1,5 @@
 /** Account form validation. Runs in the browser for instant feedback and on the server as the real check. */
+import { COUNTRY, isZip, isZipInState, toStateCode } from "./shop/us-states.mjs";
 import { validateEmail } from "./validation";
 
 export type Errors<Field extends string> = Partial<Record<Field, string>>;
@@ -90,8 +91,19 @@ export const emptyAddress: AddressFields = {
   city: "",
   region: "",
   postalCode: "",
-  country: "",
+  country: COUNTRY,
 };
+/** Collects the address inputs of a form, in the browser or on the server. */
+export const readAddressFields = (read: (name: keyof AddressFields) => string) =>
+  Object.fromEntries((Object.keys(emptyAddress) as (keyof AddressFields)[]).map((name) => [name, read(name)])) as AddressFields;
+
+function validateZip(zip: string, state: string) {
+  if (!zip.trim()) return "Please enter your ZIP code.";
+  if (!isZip(zip)) return "Please enter a valid ZIP code, for example 90210.";
+  return state && !isZipInState(zip, state) ? "This ZIP code is not in the selected state." : undefined;
+}
+
+/** We ship to all 50 U.S. states, so every saved address must be one we can ship to. */
 export const validateAddress = (fields: AddressFields) =>
   collect({
     fullName: required(fields.fullName, "full name"),
@@ -99,7 +111,13 @@ export const validateAddress = (fields: AddressFields) =>
     line1: required(fields.line1, "street address", 200),
     line2: optional(fields.line2, 200),
     city: required(fields.city, "city"),
-    region: optional(fields.region),
-    postalCode: optional(fields.postalCode, 20),
-    country: required(fields.country, "country", 60),
+    region: toStateCode(fields.region) ? undefined : "Please choose your state.",
+    postalCode: validateZip(fields.postalCode, toStateCode(fields.region)),
+    country: fields.country === COUNTRY ? undefined : "We ship within the United States only.",
   });
+
+export type CustomerFields = ProfileFields & { email: string };
+export const validateCustomer = (fields: CustomerFields): Errors<keyof CustomerFields> => {
+  const email = validateEmail(fields.email);
+  return { ...validateProfile(fields), ...(email ? { email } : {}) };
+};

@@ -309,8 +309,8 @@ export const faqContent = {
     {
       question: "Do you provide delivery across the U.S.?",
       answer:
-        "Delivery options depend on your location and order. Please contact our team with your project details to confirm availability.",
-      isPlaceholder: true,
+        "Yes, we ship to all 50 states. Wall & Ceiling Panels are the exception: they are available for local pickup only and cannot be shipped.",
+      isPlaceholder: false,
     },
     {
       question: "Can your panels be used in commercial projects?",

@@ -2,7 +2,7 @@ import "server-only";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { createClient, type Client, type InStatement } from "@libsql/client";
-import { LOCAL_DATABASE_URL, schema } from "./schema.mjs";
+import { applySchema, LOCAL_DATABASE_URL } from "./schema.mjs";
 
 /**
  * Customer database. SERVER ONLY.
@@ -33,7 +33,7 @@ async function connect(): Promise<Client> {
     await client.execute("PRAGMA journal_mode = WAL");
     await client.execute("PRAGMA busy_timeout = 5000");
   }
-  await client.batch(schema, "write");
+  await applySchema(client);
   return client;
 }
 

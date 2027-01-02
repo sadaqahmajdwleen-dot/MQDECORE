@@ -5,7 +5,7 @@ import { showToast } from "@/components/shop/store";
 import { buttonClasses } from "@/components/ui/Button";
 import { PlusIcon } from "@/components/ui/Icons";
 import { deleteAddress, saveAddress, setDefaultAddress } from "@/lib/account-actions";
-import { validateAddress, type AddressFields } from "@/lib/account-validation";
+import { readAddressFields, validateAddress, type AddressFields } from "@/lib/account-validation";
 import type { Address } from "@/lib/server/addresses";
 import AddressFieldset from "./AddressFieldset";
 import { SubmitButton, useActionForm } from "./fields";
@@ -73,18 +73,7 @@ export default function AddressBook({ addresses, contact }: { addresses: Address
 }
 
 function AddressForm({ id, initial, onClose }: { id?: string; initial: Partial<AddressFields>; onClose: () => void }) {
-  const form = useActionForm(saveAddress, (read) =>
-    validateAddress({
-      fullName: read("fullName"),
-      phone: read("phone"),
-      line1: read("line1"),
-      line2: read("line2"),
-      city: read("city"),
-      region: read("region"),
-      postalCode: read("postalCode"),
-      country: read("country"),
-    }),
-  );
+  const form = useActionForm(saveAddress, (read) => validateAddress(readAddressFields(read)));
   const saved = form.state.status === "success";
   const close = useRef(onClose);
   useEffect(() => {

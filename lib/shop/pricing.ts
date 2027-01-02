@@ -1,4 +1,5 @@
 import { getProduct, getProductPhoto, type Product } from "@/lib/catalog";
+import { getFulfillment, type Fulfillment } from "./fulfillment";
 import type { CartLine } from "./types";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -17,20 +18,27 @@ export function resolveFinish(product: Product, finish = "") {
   return product.finishes.some((item) => item.name === finish) ? finish : product.finishes[0].name;
 }
 
-export type CartDetail = CartLine & { product: Product; unitCents: number | null };
+export type CartDetail = CartLine & { product: Product; unitCents: number | null; fulfillment: Fulfillment };
 
 /**
  * Joins cart lines with the catalog. Lines whose product no longer exists are
- * dropped. Prices always come from the catalog, never from the browser.
+ * dropped. Prices and fulfillment always come from the catalog, never from the browser.
  */
 export function describeCart(cart: CartLine[]) {
   const lines = cart.flatMap((line): CartDetail[] => {
     const product = getProduct(line.slug);
-    return product ? [{ ...line, product, unitCents: getPriceCents(product) }] : [];
+    return product ? [{ ...line, product, unitCents: getPriceCents(product), fulfillment: getFulfillment(product) }] : [];
   });
+  const countPieces = (fulfillment?: Fulfillment) =>
+    lines.reduce((sum, line) => sum + (!fulfillment || line.fulfillment === fulfillment ? line.quantity : 0), 0);
   return {
     lines,
-    itemCount: lines.reduce((sum, line) => sum + line.quantity, 0),
+    /** Either list can be empty. A mixed order has both. */
+    shipping: lines.filter((line) => line.fulfillment === "shipping"),
+    pickup: lines.filter((line) => line.fulfillment === "pickup"),
+    itemCount: countPieces(),
+    shippingCount: countPieces("shipping"),
+    pickupCount: countPieces("pickup"),
     subtotalCents: lines.reduce((sum, line) => sum + (line.unitCents ?? 0) * line.quantity, 0),
     /** Pieces that still need a price from the team. */
     unpricedCount: lines.reduce((sum, line) => sum + (line.unitCents === null ? line.quantity : 0), 0),
@@ -40,7 +48,7 @@ export function describeCart(cart: CartLine[]) {
 /** Identifies exactly what the customer reviewed, so an order is never placed for a different cart. */
 export const cartSignature = (lines: CartDetail[]) =>
   lines
-    .map((line) => `${line.slug}|${line.finish}|${line.quantity}|${line.unitCents ?? "-"}`)
+    .map((line) => `${line.slug}|${line.finish}|${line.quantity}|${line.unitCents ?? "-"}|${line.fulfillment}`)
     .sort()
     .join("\n");
 

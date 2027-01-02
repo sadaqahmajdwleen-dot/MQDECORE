@@ -50,8 +50,9 @@ async function logout(page: Page) {
 
 async function fillAddress(page: Page) {
   await page.getByRole("textbox", { name: "Street address" }).fill("12 Rainbow Street");
-  await page.getByRole("textbox", { name: "City" }).fill("Amman");
-  await page.getByRole("textbox", { name: "Country" }).fill("Jordan");
+  await page.getByRole("textbox", { name: "City" }).fill("Albany");
+  await page.getByRole("combobox", { name: "State" }).selectOption("New York");
+  await page.getByRole("textbox", { name: "ZIP code" }).fill("12207");
 }
 
 type Sent = { type?: string; number?: string; to?: string; subject?: string; text?: string };
@@ -129,10 +130,10 @@ test("guest shops, signs up at checkout, orders, and keeps everything", async ({
   execFileSync(
     process.execPath,
     ["scripts/admin.mjs", "status", number, "shipped", "--carrier", "DHL", "--tracking", "JD0146", "--note", "Left our warehouse"],
-    { env: { ...process.env, DATABASE_URL: TEST_DATABASE_URL } },
+    { env: { ...process.env, DATABASE_URL: TEST_DATABASE_URL, RESEND_API_KEY: "", EMAIL_FROM: "" } },
   );
   await open(page, "/account/tracking");
-  await expect(page.getByRole("listitem").filter({ hasText: "On its way" }).last()).toHaveAttribute("aria-current", "step");
+  await expect(page.getByRole("listitem").filter({ hasText: /^Shipped/ })).toHaveAttribute("aria-current", "step");
   await expect(page.getByText("Left our warehouse", { exact: true })).toBeVisible();
   await expect(page.getByText("JD0146")).toBeVisible();
 
@@ -265,9 +266,9 @@ test("customer manages profile, username, password and addresses", async ({ page
   await page.getByRole("button", { name: "Save Address" }).click();
   await expect(page.getByText("Default address", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /^Edit address/ }).click();
-  await page.getByRole("textbox", { name: "City" }).fill("Irbid");
+  await page.getByRole("textbox", { name: "City" }).fill("Troy");
   await page.getByRole("button", { name: "Save Address" }).click();
-  await expect(page.getByText("Irbid, Jordan")).toBeVisible();
+  await expect(page.getByText("Troy, NY, 12207, United States")).toBeVisible();
   await page.getByRole("button", { name: /^Delete address/ }).click();
   await expect(page.getByText("You have not saved an address yet.")).toBeVisible();
 
@@ -401,7 +402,7 @@ test("account pages are accessible and fit the screen", async ({ page }) => {
     expect.soft(overflow, `${path} overflow`).toBeLessThanOrEqual(0);
     expect.soft(violations.map((v) => `${v.id}: ${v.nodes[0].target} | ${v.nodes[0].any[0]?.message ?? v.help}`), path).toEqual([]);
   };
-  for (const path of ["/cart", "/favorites", "/forgot-password", "/reset-password?token=x", "/terms"]) await check(path);
+  for (const path of ["/cart", "/favorites", "/forgot-password", "/reset-password?token=x", "/shipping", "/terms"]) await check(path);
   await open(page, "/products/all");
   await heart(page).click();
   await addButton(page).click();

@@ -47,8 +47,8 @@ export const contactFaq: FaqItem[] = [
   {
     question: "What is your delivery area?",
     answer:
-      "Delivery depends on your location and order size. Contact us with your project address and we will confirm availability.",
-    isPlaceholder: true,
+      "We ship to all 50 U.S. states. Wall & Ceiling Panels are the exception: they are available for local pickup only and cannot be shipped.",
+    isPlaceholder: false,
   },
   {
     question: "Can I request a custom design?",

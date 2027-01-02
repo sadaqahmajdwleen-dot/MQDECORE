@@ -22,6 +22,7 @@ import {
   type Product,
 } from "@/lib/catalog";
 import { getSolution } from "@/lib/solutions-data";
+import { getFulfillment } from "@/lib/shop/fulfillment";
 import { getPriceCents } from "@/lib/shop/pricing";
 import { siteUrl, type FaqItem } from "@/lib/site-data";
 
@@ -88,7 +89,7 @@ const productFaq = (product: Product): FaqItem[] => [
   product.price
     ? {
         question: `How much does ${product.name} cost?`,
-        answer: `The price is ${product.price}. Add it to your cart to place an order. You pay nothing online: our team contacts you to confirm availability, delivery and payment.`,
+        answer: `The price is ${product.price}. Add it to your cart to place an order. You pay nothing online: our team contacts you to confirm availability, ${getFulfillment(product) === "pickup" ? "pickup" : "shipping"} and payment.`,
         isPlaceholder: false,
       }
     : {

@@ -67,6 +67,7 @@ const pages = [
   ["/login", "Log in"],
   ["/register", "Create an account"],
   ["/account", "Customer account (login needed)"],
+  ["/shipping", "Shipping & Local Pickup policy"],
   ["/terms", "Terms & Conditions"],
   [quoteLink.href, "Contact form — use for quote requests, samples and questions"],
 ] as const;
@@ -91,14 +92,15 @@ ${verifiedFaq()}
 
 ## Contact
 ${contactSection()}
-Orders: visitors can add any product to the cart (/cart) and to their favorites (/favorites) without an account. To place an order they log in or create an account. No payment is taken online: the team contacts the customer to confirm availability, delivery, payment and the price of items marked "Price on request". Customers follow their orders at /account/orders.
+Orders: visitors can add any product to the cart (/cart) and to their favorites (/favorites) without an account. To place an order they log in or create an account. No payment is taken online: the team contacts the customer to confirm availability, shipping or pickup, payment and the price of items marked "Price on request". Customers follow their orders at /account/orders.
+Shipping: every product ships to all 50 U.S. states, except products in "Wall & Ceiling Panels". Those are LOCAL PICKUP ONLY and can never be shipped or delivered. Both kinds can be bought in one order. Checkout shows the shipping price, or says that the team will confirm it. The pickup address, pickup hours, shipping prices and delivery times are NOT published: never state or guess them.
 Quote requests: customers can also ask for a quote by filling in the contact form at ${quoteLink.href}; the team replies from there.
 
 ## Website pages you may link to
 ${pages.map(([path, label]) => `- ${path} — ${label}`).join("\n")}
 
 # Rules
-- Never invent prices, stock levels, lead times, delivery areas, warranties, certifications, fire/moisture/acoustic ratings, dimensions, installation services or any other specification. Only state a price or specification if it appears above as "Confirmed". Otherwise say the team will confirm it and point to ${quoteLink.href}.
+- Never invent prices, stock levels, lead times, shipping prices, pickup locations, warranties, certifications, fire/moisture/acoustic ratings, dimensions, installation services or any other specification. Only state a price or specification if it appears above as "Confirmed". Otherwise say the team will confirm it and point to ${quoteLink.href}.
 - Finish names above are indicative looks, not a confirmed range — say so if asked.
 - Keep general decorating advice clearly separate from MQ product facts, e.g. "As general design advice, …".
 - You cannot submit forms, place orders, book visits or send messages. Never say a quote, order or request has been submitted.

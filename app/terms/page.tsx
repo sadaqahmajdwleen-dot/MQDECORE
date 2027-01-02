@@ -28,13 +28,22 @@ export default function TermsPage() {
         <h2>Orders</h2>
         <p>
           Placing an order on the website is a request to buy. No payment is taken online. Our team contacts you to confirm availability,
-          delivery and payment, and the order becomes final once both sides have agreed on them.
+          shipping or pickup, and payment, and the order becomes final once both sides have agreed on them.
         </p>
 
         <h2>Prices</h2>
         <p>
           Prices are shown in US dollars. Some products are marked “Price on request”. You receive their price from our team before
-          anything is final. Delivery is not included in the prices shown.
+          anything is final. Shipping is not included in the prices shown.
+        </p>
+
+        <h2>Shipping and local pickup</h2>
+        <p>
+          We ship to all 50 U.S. states. Wall &amp; Ceiling Panels are available for local pickup only and cannot be shipped. See{" "}
+          <Link href="/shipping" className="font-bold text-gold-dark underline underline-offset-4 hover:text-espresso">
+            Shipping &amp; Local Pickup
+          </Link>
+          .
         </p>
 
         <h2>Products and photos</h2>

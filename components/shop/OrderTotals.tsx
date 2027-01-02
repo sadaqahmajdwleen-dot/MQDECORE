@@ -1,43 +1,64 @@
+import type { ReactNode } from "react";
 import { formatCents } from "@/lib/shop/pricing";
+import { getTotal } from "@/lib/shop/totals.mjs";
 
-type OrderTotalsProps = { itemCount: number; subtotalCents: number; unpricedCount: number; totalLabel?: string };
+type OrderTotalsProps = {
+  itemCount: number;
+  subtotalCents: number;
+  unpricedCount: number;
+  /** Pieces that are shipped, and pieces that are collected. */
+  shippingCount: number;
+  pickupCount: number;
+  /** `null` while the price is not confirmed. */
+  shippingCents?: number | null;
+  /** Shown instead of a price that is not confirmed. */
+  shippingNote?: string;
+  taxCents?: number | null;
+  discountCents?: number;
+};
 
-/** Quantity, subtotal and total. Items without a confirmed price are named, never counted as free. */
-export default function OrderTotals({ itemCount, subtotalCents, unpricedCount, totalLabel = "Total" }: OrderTotalsProps) {
-  const pricedCount = itemCount - unpricedCount;
-  const row = "flex items-baseline justify-between gap-4";
+const count = (value: number) => `${value} ${value === 1 ? "item" : "items"}`;
+
+/** Every amount of an order. Whatever is not confirmed is named, never counted as free. */
+export default function OrderTotals({
+  itemCount,
+  subtotalCents,
+  unpricedCount,
+  shippingCount,
+  pickupCount,
+  shippingCents = null,
+  shippingNote = "Confirmed by our team",
+  taxCents = null,
+  discountCents = 0,
+}: OrderTotalsProps) {
+  const hasPrices = itemCount > unpricedCount;
+  const shipping = shippingCount > 0 ? shippingCents : 0;
+  const total = getTotal({ subtotalCents, unpricedCount, discountCents, shippingCents: shipping, taxCents });
+  const line = (label: string, value: ReactNode) => (
+    <div className="flex items-baseline justify-between gap-4">
+      <dt>{label}</dt>
+      <dd className="text-right">{value}</dd>
+    </div>
+  );
+
   return (
     <dl className="space-y-3 text-[15px] text-ink tabular-nums">
-      <div className={row}>
-        <dt>Total quantity</dt>
-        <dd>{itemCount}</dd>
+      {shippingCount > 0 && line("Shipping items", count(shippingCount))}
+      {pickupCount > 0 && line("Local pickup items", count(pickupCount))}
+      {hasPrices && line("Subtotal", formatCents(subtotalCents))}
+      {unpricedCount > 0 && line("Price on request", count(unpricedCount))}
+      {discountCents > 0 && line("Discount", `-${formatCents(discountCents)}`)}
+      {shippingCount > 0 && line("Shipping", shipping === null ? shippingNote : formatCents(shipping))}
+      {pickupCount > 0 && line("Local pickup", "No shipping charge")}
+      {line("Taxes", taxCents === null ? "Confirmed by our team" : formatCents(taxCents))}
+      <div className="flex items-baseline justify-between gap-4 border-t border-[#e2d9c8] pt-4 font-display text-xl font-semibold text-espresso">
+        <dt>{total.isFinal ? "Total" : "Estimated total"}</dt>
+        <dd>{hasPrices ? formatCents(total.cents) : "On request"}</dd>
       </div>
-      {pricedCount > 0 && (
-        <div className={row}>
-          <dt>Subtotal</dt>
-          <dd>{formatCents(subtotalCents)}</dd>
-        </div>
-      )}
-      {unpricedCount > 0 && (
-        <div className={row}>
-          <dt>Price on request</dt>
-          <dd>
-            {unpricedCount} {unpricedCount === 1 ? "item" : "items"}
-          </dd>
-        </div>
-      )}
-      <div className={row}>
-        <dt>Delivery</dt>
-        <dd>Confirmed by our team</dd>
-      </div>
-      <div className={`${row} border-t border-[#e2d9c8] pt-4 font-display text-xl font-semibold text-espresso`}>
-        <dt>{totalLabel}</dt>
-        <dd>{pricedCount > 0 ? formatCents(subtotalCents) : "On request"}</dd>
-      </div>
-      {unpricedCount > 0 && pricedCount > 0 && (
+      {!total.isFinal && hasPrices && (
         <div className="text-[13px] leading-5 text-ink-soft">
           <dt className="sr-only">Note</dt>
-          <dd>The total does not include items with a price on request.</dd>
+          <dd>Anything still to be confirmed is not included in this total.</dd>
         </div>
       )}
     </dl>

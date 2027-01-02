@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AccountPage, { panelClass } from "@/components/account/AccountPage";
-import { formatDate, OrderTimeline } from "@/components/account/OrderParts";
+import { formatDate, KindBadge, OrderProgress } from "@/components/account/OrderParts";
 import { EmptyState } from "@/components/shop/ShopPage";
 import ButtonLink from "@/components/ui/Button";
 import { DeliveryIcon } from "@/components/ui/Icons";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Order Tracking" };
 
 export default function TrackingPage() {
   return (
-    <AccountPage title="Order Tracking" intro="Orders that are still on their way to you.">
+    <AccountPage title="Order Tracking" intro="Orders that are still on their way to you or waiting for pickup.">
       <Content />
     </AccountPage>
   );
@@ -21,7 +21,7 @@ export default function TrackingPage() {
 
 async function Content() {
   const user = await requireUser("/account/tracking");
-  const open = (await listOrders(user.id)).filter((order) => isOpenOrder(order.status));
+  const open = (await listOrders(user.id)).filter((order) => isOpenOrder(order));
   if (open.length === 0) {
     return (
       <EmptyState icon={<DeliveryIcon className="size-9" />} title="Nothing on its way" text="You have no open orders at the moment.">
@@ -41,10 +41,13 @@ async function Content() {
               {order.number}
             </Link>
           </h2>
-          <p className="mb-6 text-[15px] text-ink-soft">
+          <p className="mb-2 text-[15px] text-ink-soft">
             Placed on {formatDate(order.createdAt)}, {order.itemCount} {order.itemCount === 1 ? "item" : "items"}
           </p>
-          <OrderTimeline order={order} events={events[index]} />
+          <p className="mb-6">
+            <KindBadge order={order} />
+          </p>
+          <OrderProgress order={order} events={events[index]} />
         </li>
       ))}
     </ul>

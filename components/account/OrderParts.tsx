@@ -1,20 +1,36 @@
 import Link from "next/link";
 import { CheckIcon } from "@/components/ui/Icons";
 import type { OrderEvent, OrderSummary } from "@/lib/server/orders";
-import { CANCELLED, getOrderStep, ORDER_STEPS } from "@/lib/shop/order-status.mjs";
+import type { Fulfillment } from "@/lib/shop/fulfillment";
+import { CANCELLED, getOrderKind, getParts, getStep, getTrackingUrl, KIND_LABELS, PART_LABELS, STEPS } from "@/lib/shop/order-status.mjs";
 import { formatCents } from "@/lib/shop/pricing";
+import { getTotal } from "@/lib/shop/totals.mjs";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 export const formatDate = (at: number) => dateFormat.format(at);
 
-export function StatusBadge({ status }: { status: string }) {
-  const tone =
-    status === "cancelled" ? "bg-[#ece6da] text-ink-soft" : status === "delivered" ? "bg-espresso text-gold-light" : "bg-[#f3e6cb] text-[#5f4519]";
-  return <span className={`inline-flex items-center rounded-[4px] px-2.5 py-1 text-[13px] font-bold ${tone}`}>{getOrderStep(status).label}</span>;
+export function KindBadge({ order }: { order: OrderSummary }) {
+  return (
+    <span className="inline-flex items-center rounded-[4px] border border-gold px-2 py-0.5 text-[12px] leading-5 font-bold tracking-[0.05em] text-[#5f4519]">
+      {KIND_LABELS[getOrderKind(order)]}
+    </span>
+  );
 }
 
-export const orderTotal = ({ subtotalCents, itemCount, unpricedCount }: OrderSummary) =>
-  itemCount === unpricedCount ? "Price on request" : `${formatCents(subtotalCents)}${unpricedCount ? " + items on request" : ""}`;
+/** One badge per part of the order, because shipping and pickup progress separately. */
+export const StatusBadges = ({ order }: { order: OrderSummary }) =>
+  getParts(order).map(({ part, status }) => <StatusBadge key={part} part={part} status={status} />);
+
+function StatusBadge({ part, status }: { part: Fulfillment; status: string }) {
+  const tone =
+    status === "cancelled" ? "bg-[#ece6da] text-ink-soft" : status === "delivered" || status === "picked_up" ? "bg-espresso text-gold-light" : "bg-[#f3e6cb] text-[#5f4519]";
+  return <span className={`inline-flex items-center rounded-[4px] px-2.5 py-1 text-[13px] font-bold ${tone}`}>
+      {PART_LABELS[part]}: {getStep(part, status).label}
+    </span>;
+}
+
+export const orderTotal = (order: OrderSummary) =>
+  order.itemCount === order.unpricedCount ? "Price on request" : `${formatCents(getTotal(order).cents)}${order.unpricedCount ? " + items on request" : ""}`;
 
 export function OrderList({ orders }: { orders: OrderSummary[] }) {
   return (
@@ -31,10 +47,13 @@ export function OrderList({ orders }: { orders: OrderSummary[] }) {
             <p className="mt-0.5 text-[15px] text-ink-soft">
               {formatDate(order.createdAt)}, {order.itemCount} {order.itemCount === 1 ? "item" : "items"}
             </p>
+            <p className="mt-1.5">
+              <KindBadge order={order} />
+            </p>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <span className="text-[15px] text-ink tabular-nums">{orderTotal(order)}</span>
-            <StatusBadge status={order.status} />
+            <StatusBadges order={order} />
           </div>
         </li>
       ))}
@@ -42,19 +61,37 @@ export function OrderList({ orders }: { orders: OrderSummary[] }) {
   );
 }
 
-/** Every step of the order, with the date and note of the ones already reached. */
-export function OrderTimeline({ order, events }: { order: OrderSummary; events: OrderEvent[] }) {
+/** The progress of each part of the order, one below the other. */
+export function OrderProgress({ order, events }: { order: OrderSummary; events: OrderEvent[] }) {
+  return (
+    <div className="space-y-7">
+      {getParts(order).map(({ part, status }) => (
+        <section key={part} aria-label={`${PART_LABELS[part]} progress`}>
+          <h3 className="mb-4 font-bold text-espresso">{PART_LABELS[part]}</h3>
+          <Timeline order={order} part={part} status={status} events={events.filter((event) => event.part === part)} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+type TimelineProps = { order: OrderSummary; part: Fulfillment; status: string; events: OrderEvent[] };
+
+/** Every step, with the date and note of the ones already reached. */
+function Timeline({ order, part, status: currentStatus, events }: TimelineProps) {
   const lastEvent = (status: string) => events.findLast((event) => event.status === status);
-  const cancelled = order.status === CANCELLED.status;
-  const current = ORDER_STEPS.findIndex((step) => step.status === order.status);
-  const steps = cancelled ? [...ORDER_STEPS.filter((step) => lastEvent(step.status)), CANCELLED] : ORDER_STEPS;
+  const cancelled = currentStatus === CANCELLED.status;
+  const allSteps = STEPS[part];
+  const current = allSteps.findIndex((step) => step.status === currentStatus);
+  const trackingUrl = getTrackingUrl(order.carrier, order.trackingNumber);
+  const steps = cancelled ? [...allSteps.filter((step) => lastEvent(step.status)), CANCELLED] : allSteps;
 
   return (
     <>
       <ol>
         {steps.map((step, index) => {
           const done = cancelled || index <= current;
-          const isCurrent = step.status === order.status;
+          const isCurrent = step.status === currentStatus;
           const event = done ? lastEvent(step.status) : undefined;
           return (
             <li key={step.status} aria-current={isCurrent ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
@@ -81,10 +118,21 @@ export function OrderTimeline({ order, events }: { order: OrderSummary; events: 
           );
         })}
       </ol>
-      {order.trackingNumber && (
+      {part === "shipping" && order.trackingNumber && (
         <p className="mt-5 border-t border-[#efe8da] pt-4 text-[15px] text-ink">
           Tracking number: <strong className="tabular-nums">{order.trackingNumber}</strong>
           {order.carrier && ` (${order.carrier})`}
+          {trackingUrl && (
+            <a
+              href={trackingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 block w-fit rounded-sm font-bold text-gold-dark underline underline-offset-4 hover:text-espresso focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              Track with {order.carrier}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
         </p>
       )}
     </>
