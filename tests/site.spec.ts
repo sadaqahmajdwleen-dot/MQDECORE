@@ -153,6 +153,35 @@ test("contact form explains what to fix", async ({ page }) => {
   await expect(page.getByText("Please enter a valid email address.")).toBeVisible();
 });
 
+test("social icons open the official accounts in a new tab", async ({ page }, info) => {
+  const official = [
+    ["Facebook", "https://www.facebook.com/people/MQ-Decor/61574037786976/?rdid=ELQFOM8HiRfIv2jC&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19DFf9Cc5x%2F"],
+    ["Snapchat", "https://www.snapchat.com/@mqdecor?share_id=mRjEBhNSNLg&locale=ar-JO"],
+    ["Instagram", "https://www.instagram.com/mq_decorations?igsh=bWtseHgzNzc0ZTE4"],
+  ];
+  await page.goto("/contact");
+  const areas = [page.getByRole("contentinfo"), page.getByRole("main")];
+  if (info.project.name === "mobile") {
+    await page.getByRole("button", { name: /open menu/i }).click();
+    areas.unshift(page.getByRole("navigation", { name: "Mobile navigation" }));
+  }
+  for (const area of areas) {
+    const icons = area.getByRole("list", { name: "Social media", includeHidden: true }).locator("a");
+    const found = await icons.evaluateAll((all) =>
+      all.map((a) => [a.getAttribute("aria-label")!.replace(" (opens in a new tab)", ""), a.getAttribute("href"), a.getAttribute("target"), a.getAttribute("rel")]),
+    );
+    expect(found.filter(([label]) => label !== "WhatsApp")).toEqual(official.map((link) => [...link, "_blank", "noopener noreferrer"]));
+  }
+  if (info.project.name === "mobile") await page.keyboard.press("Escape");
+  for (const [label, href] of official) {
+    // Answer locally: the test checks where the click goes, not the other site.
+    await page.context().route((url) => url.href === href, (route) => route.fulfill({ body: "ok" }));
+    const popup = page.waitForEvent("popup");
+    await page.getByRole("contentinfo").getByRole("link", { name: label }).click();
+    await expect(await popup).toHaveURL(href);
+  }
+});
+
 test("newsletter form rejects an invalid email", async ({ page }) => {
   await page.goto("/resources");
   for (const [area, label] of [

@@ -59,7 +59,7 @@ export default function ContactPage() {
                 </ContactRow>
               </ul>
 
-              <SocialLinks platforms={["facebook", "instagram", "pinterest", "linkedin"]} tone="light" className="mt-10" />
+              <SocialLinks tone="light" className="mt-10" />
             </FadeIn>
 
             <div className="space-y-8">
