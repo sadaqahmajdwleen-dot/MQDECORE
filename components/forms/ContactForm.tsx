@@ -3,10 +3,11 @@
 import { useSearchParams } from "next/navigation";
 import { useActionState, useRef, useState, type FormEvent } from "react";
 import { buttonClasses } from "@/components/ui/Button";
-import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, CheckCircleIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { getProduct } from "@/lib/catalog";
 import { submitContact, type ContactState } from "@/lib/form-actions";
 import { getDownload } from "@/lib/resources";
+import { getWhatsAppUrl } from "@/lib/support-config";
 import { validateContact, type ContactErrors, type ContactFields } from "@/lib/validation";
 
 const initialState: ContactState = { status: "idle" };
@@ -44,7 +45,7 @@ type FieldProps = {
 };
 
 const controlClass = (error?: string) =>
-  `peer w-full rounded-[6px] border bg-white px-4 text-base text-ink transition-[border-color,box-shadow] placeholder:text-transparent focus:ring-2 focus:outline-none ${
+  `peer w-full rounded-[10px] border bg-white px-4 text-base text-ink transition-[border-color,box-shadow] placeholder:text-transparent focus:ring-2 focus:outline-none ${
     error
       ? "border-red-600 focus:ring-red-200"
       : "border-[#ded4c4] hover:border-gold focus:border-gold-dark focus:ring-gold/30"
@@ -82,7 +83,7 @@ function TextField({ name, label, error, defaultValue, onChange, type }: FieldPr
           className={`h-14 pt-4 ${controlClass(error)}`}
         />
         <label htmlFor={name} className={`top-4 ${labelClass}`}>
-          {label}
+          {label} <span aria-hidden="true" className="text-gold-dark">*</span>
         </label>
       </div>
       <FieldError name={name} error={error} />
@@ -97,7 +98,7 @@ function MessageField({ name, label, error, defaultValue, onChange }: FieldProps
         <textarea
           id={name}
           name={name}
-          rows={6}
+          rows={5}
           required
           placeholder={label}
           defaultValue={defaultValue}
@@ -107,7 +108,7 @@ function MessageField({ name, label, error, defaultValue, onChange }: FieldProps
           className={`block min-h-40 resize-y pt-7 pb-3 leading-6 ${controlClass(error)}`}
         />
         <label htmlFor={name} className={`top-4 ${labelClass}`}>
-          {label}
+          {label} <span aria-hidden="true" className="text-gold-dark">*</span>
         </label>
       </div>
       <FieldError name={name} error={error} />
@@ -122,6 +123,7 @@ export default function ContactForm({ prefillMessage }: { prefillMessage?: strin
 
   const errors = clientErrors ?? state.errors ?? {};
   const values = state.values;
+  const whatsappUrl = values && !state.errors ? getWhatsAppUrl(values.message) : null;
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     const data = new FormData(event.currentTarget);
@@ -146,8 +148,8 @@ export default function ContactForm({ prefillMessage }: { prefillMessage?: strin
 
   if (state.status === "success") {
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-[6px] bg-white p-7 ring-1 ring-gold/50">
-        <CheckCircleIcon className="size-9 text-gold-dark" />
+      <div role="status" className="flex min-h-[320px] flex-col items-center justify-center gap-3 text-center">
+        <CheckCircleIcon className="size-12 text-gold-dark" />
         <h3 className="font-display text-2xl font-semibold text-ink">Message sent</h3>
         <p className="text-base leading-7 text-ink-soft">{state.message}</p>
       </div>
@@ -173,20 +175,33 @@ export default function ContactForm({ prefillMessage }: { prefillMessage?: strin
       />
 
       {state.message && !clientErrors && (
-        <p
+        <div
           role="alert"
-          className={`rounded-[6px] px-4 py-3 text-sm leading-6 ring-1 ${
+          className={`rounded-[10px] px-4 py-3 text-sm leading-6 ring-1 ${
             state.status === "unavailable" ? "bg-amber-50 text-amber-900 ring-amber-300" : "bg-red-50 text-red-800 ring-red-200"
           }`}
         >
-          {state.message}
-        </p>
+          <p>{state.message}</p>
+          {/* Nothing typed is lost when the form can't deliver it. */}
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex items-center gap-2 rounded-sm font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+            >
+              <WhatsAppIcon className="size-4" />
+              Send it on WhatsApp instead
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       )}
 
       <button
         type="submit"
         disabled={pending}
-        className={`group ${buttonClasses("primary", "lg")} disabled:cursor-wait disabled:opacity-80`}
+        className={`group ${buttonClasses("primary", "lg")} mx-auto flex! w-full rounded-full! sm:w-[250px] disabled:cursor-wait disabled:opacity-80`}
       >
         {pending ? "Sending…" : "Send Message"}
         <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />

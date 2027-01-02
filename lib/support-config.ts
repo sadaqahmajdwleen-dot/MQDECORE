@@ -15,14 +15,26 @@
 export const whatsappPrefill =
   "Hello MQ Modern Decor, I would like to know more about your products and request a quote.";
 
+/** Digits of the configured number, or `null` when it is missing or invalid. */
+function getWhatsAppDigits(): string | null {
+  const raw = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+  const digits = raw.replace(/[\s()+-]/g, "");
+  // E.164 allows up to 15 digits; anything else is treated as not configured.
+  return /^[1-9]\d{7,14}$/.test(digits) ? digits : null;
+}
+
+/** The number as people read it, e.g. "+1 331-280-2344". */
+export function getWhatsAppLabel(): string | null {
+  const digits = getWhatsAppDigits();
+  return digits && `+${digits.replace(/^1(\d{3})(\d{3})(\d{4})$/, "1 $1-$2-$3")}`;
+}
+
 /**
  * Returns the wa.me URL, or `null` when no valid number is configured.
  * `message` overrides the default greeting (e.g. a product inquiry).
  */
 export function getWhatsAppUrl(message: string = whatsappPrefill): string | null {
-  const raw = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
-  const digits = raw.replace(/[\s()+-]/g, "");
-  // E.164 allows up to 15 digits; anything else is treated as not configured.
-  if (!/^[1-9]\d{7,14}$/.test(digits)) return null;
+  const digits = getWhatsAppDigits();
+  if (!digits) return null;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

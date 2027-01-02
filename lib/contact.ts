@@ -11,7 +11,7 @@ type ContactDetails = {
   location: string;
   email: string | null;
   phone: string | null;
-  /** Google Maps "Embed a map" URL. The contact page shows no map until it is set. */
+  /** Google Maps "Embed a map" URL. Until it is set, the contact page shows a map of the city. */
   mapEmbedUrl: string | null;
 };
 

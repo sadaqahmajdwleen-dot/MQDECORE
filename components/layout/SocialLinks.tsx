@@ -11,8 +11,8 @@ const icons: Record<SocialPlatform, ComponentType<SVGProps<SVGSVGElement>>> = {
 };
 
 const tones = {
-  dark: { base: "border-gold/45 text-gold-light", link: "hover:border-gold hover:bg-gold hover:text-on-gold" },
-  light: { base: "border-espresso bg-espresso text-gold-light", link: "hover:border-gold hover:bg-gold hover:text-on-gold" },
+  dark: { base: "size-9 border-gold/45 text-gold-light", link: "hover:border-gold hover:bg-gold hover:text-on-gold" },
+  light: { base: "size-11 border-espresso bg-espresso text-gold-light", link: "hover:border-gold hover:bg-gold hover:text-on-gold" },
 };
 
 type SocialLinksProps = {
@@ -25,7 +25,7 @@ type SocialLinksProps = {
 /** Round icons linking to the official accounts in lib/contact.ts. */
 export default function SocialLinks({ withWhatsApp = false, tone = "dark", className = "" }: SocialLinksProps) {
   const { base, link } = tones[tone];
-  const shape = `flex size-9 items-center justify-center rounded-full border ${base}`;
+  const shape = `flex items-center justify-center rounded-full border ${base}`;
   const whatsappUrl = withWhatsApp ? getWhatsAppUrl() : null;
   const links: SocialLink[] = whatsappUrl
     ? [...socialLinks, { platform: "whatsapp", label: "WhatsApp", href: whatsappUrl }]

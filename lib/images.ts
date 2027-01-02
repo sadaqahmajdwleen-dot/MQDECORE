@@ -93,7 +93,8 @@ export const siteImages = {
   articleMaintenance: { width: 1600, height: 800, alt: "", src: "/images/site/article-maintenance.webp" },
 
   // Contact
-  contactHero: { width: 1600, height: 900, alt: "", src: "/images/site/contact-lounge.webp" }, // decorative
+  contactHero: { width: 976, height: 887, alt: "", src: "/images/brand/interior-marble-wall.jpg", position: "50% 60%" }, // decorative
+  contactMap: { width: 1880, height: 600, alt: "", src: "/images/site/contact-map.webp" }, // decorative: the marker names the city. © OpenStreetMap contributors
 } satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof siteImages;

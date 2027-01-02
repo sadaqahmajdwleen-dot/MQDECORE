@@ -182,6 +182,26 @@ test("social icons open the official accounts in a new tab", async ({ page }, in
   }
 });
 
+test("contact form keeps the message and offers WhatsApp when it can't be delivered", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByLabel("Your Name").fill("Test Visitor");
+  await page.getByLabel("Your Email").fill("visitor@example.com");
+  await page.getByLabel("Your Message").fill("I need wall panels for a lobby.");
+  await page.getByRole("button", { name: "Send Message" }).click();
+  await expect(page.getByText("your message was not sent")).toBeVisible();
+  await expect(page.getByLabel("Your Message")).toHaveValue("I need wall panels for a lobby.");
+  await expect(page.getByRole("link", { name: "Send it on WhatsApp instead" })).toHaveAttribute("href", /wa\.me\/\d+\?text=I%20need%20wall%20panels/);
+});
+
+test("contact page links go somewhere", async ({ page }) => {
+  await page.goto("/contact");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: /MQ Decor Amman, Jordan/ })).toHaveAttribute("href", /google\.com\/maps/);
+  for (const href of await main.getByRole("link").evaluateAll((all) => all.map((el) => el.getAttribute("href")))) {
+    expect(href).toMatch(/^(\/|#contact-form$|https:\/\/|tel:|mailto:)/);
+  }
+});
+
 test("newsletter form rejects an invalid email", async ({ page }) => {
   await page.goto("/resources");
   for (const [area, label] of [
