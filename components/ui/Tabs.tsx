@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { EASE_OUT } from "@/components/motion/Reveal";
 
 export type TabItem = { id: string; label: string; content: ReactNode };
@@ -9,20 +9,22 @@ export type TabItem = { id: string; label: string; content: ReactNode };
 type TabsProps = {
   tabs: TabItem[];
   label: string;
+  /** Index of the open tab. */
+  active: number;
+  onActiveChange: (index: number) => void;
 };
 
 /**
  * Accessible tabs (WAI-ARIA pattern): arrow keys / Home / End move between
  * tabs, and panel content fades in. Panel content can be Server Components.
  */
-export default function Tabs({ tabs, label }: TabsProps) {
-  const [active, setActive] = useState(0);
+export default function Tabs({ tabs, label, active, onActiveChange }: TabsProps) {
   const baseId = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const focusTab = (index: number) => {
     const next = (index + tabs.length) % tabs.length;
-    setActive(next);
+    onActiveChange(next);
     tabRefs.current[next]?.focus();
   };
 
@@ -64,9 +66,9 @@ export default function Tabs({ tabs, label }: TabsProps) {
               // Only the active panel is mounted, so only it can be referenced.
               aria-controls={selected ? `${baseId}-panel-${tab.id}` : undefined}
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(index)}
+              onClick={() => onActiveChange(index)}
               onKeyDown={onKeyDown}
-              className={`relative shrink-0 px-4 py-3 text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
+              className={`relative shrink-0 px-3 py-3 text-[15px] sm:px-4 sm:text-base font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
                 selected ? "text-espresso" : "text-ink-soft hover:text-espresso"
               }`}
             >

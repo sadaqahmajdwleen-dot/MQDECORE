@@ -4,27 +4,26 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FAQ from "@/components/home/FAQ";
-import { FadeIn } from "@/components/motion/Reveal";
+import { SURFACES } from "@/components/products/catalog/ShopProductCard";
+import ProductHero from "@/components/products/detail/ProductHero";
+import ProductReviews from "@/components/products/detail/ProductReviews";
 import ProductSpecifications from "@/components/products/detail/ProductSpecifications";
 import RelatedProducts from "@/components/products/detail/RelatedProducts";
 import ProductShowcase from "@/components/products/ProductShowcase";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Container from "@/components/ui/Container";
-import ArrowButton from "@/components/ui/ArrowButton";
-import { SplitCtaBand } from "@/components/ui/CtaBand";
-import { ArrowRightIcon, CheckIcon, WrenchIcon } from "@/components/ui/Icons";
-import Tabs from "@/components/ui/Tabs";
+import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import {
   getCategory,
   getProduct,
   getProductCollection,
   getProductPhoto,
+  getRating,
   products,
   type Product,
 } from "@/lib/catalog";
 import { getSolution } from "@/lib/solutions-data";
 import { getPriceCents } from "@/lib/shop/pricing";
-import { quoteLink, siteUrl, type FaqItem } from "@/lib/site-data";
+import { siteUrl, type FaqItem } from "@/lib/site-data";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -53,6 +52,7 @@ function productJsonLd(product: Product, categoryName?: string) {
   const url = new URL(`/products/${product.slug}`, siteUrl).toString();
   const images = product.gallery.flatMap((view) => (view.image ? [new URL(view.image.src, siteUrl).toString()] : []));
   const cents = getPriceCents(product);
+  const rating = getRating(product);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -62,8 +62,25 @@ function productJsonLd(product: Product, categoryName?: string) {
     ...(product.code ? { sku: product.code } : {}),
     ...(categoryName ? { category: categoryName } : {}),
     ...(images.length > 0 ? { image: images } : {}),
+    ...(rating
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.average.toFixed(1), reviewCount: rating.count } }
+      : {}),
     ...(cents === null ? {} : { offers: { "@type": "Offer", url, price: (cents / 100).toFixed(2), priceCurrency: "USD" } }),
   };
+}
+
+const panelHeading = "font-display text-2xl font-semibold text-ink";
+
+function GuideLink({ href, children }: { href: string; children: string }) {
+  return (
+    <Link
+      href={href}
+      className="group mt-3 inline-flex items-center gap-2 rounded-sm text-base font-bold text-gold-dark hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
+    >
+      {children}
+      <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
+    </Link>
+  );
 }
 
 /** Non-committal product FAQ — no unconfirmed policies or specifications. */
@@ -115,131 +132,138 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
   const collection = getProductCollection(product);
   const applications = product.applications.map(getSolution).filter((s) => s !== undefined);
   const isPanel = collection?.slug === "wall-panels";
+  const isMarblePanel = ["marble-panels", "pvc-marble-sheets"].includes(product.category);
+
+  const rating = getRating(product);
 
   const tabs = [
     {
       id: "description",
       label: "Description",
       content: (
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14">
-          <div>
-            <h2 className="font-display text-2xl font-semibold text-espresso">Product Description</h2>
-            {product.description.length > 0 ? (
-              product.description.map((paragraph) => (
-                <p key={paragraph} className="mt-3 text-[15px] leading-7 text-neutral-700">
-                  {paragraph}
-                </p>
-              ))
-            ) : (
-              <>
-                {/* Imported products: only what the supplier documents state. */}
-                <dl className="mt-4 grid gap-3 text-[15px]">
-                  {(product.specifications ?? [])
-                    .filter((spec) => ["Original description", "Original name", "Size"].includes(spec.label))
-                    .map((spec) => (
-                      <div key={spec.label}>
-                        <dt className="text-[11px] font-semibold tracking-[0.18em] text-gold-dark uppercase">{spec.label}</dt>
-                        <dd className="mt-1 text-neutral-800">{spec.value}</dd>
-                      </div>
-                    ))}
-                </dl>
-                <p className="mt-5 text-sm leading-6 text-neutral-600">
-                  Details are shown as listed in our supplier documents. Contact our team for dimensions,
-                  finishes or anything not listed here.
-                </p>
-              </>
+        <div className="grid gap-10">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
+            <div>
+              <h2 className={panelHeading}>Overview</h2>
+              {product.description.length > 0 ? (
+                product.description.map((paragraph) => (
+                  <p key={paragraph} className="mt-3 max-w-[68ch] text-base leading-7 text-ink">
+                    {paragraph}
+                  </p>
+                ))
+              ) : (
+                <>
+                  {/* Imported products: only what the supplier documents state. */}
+                  <dl className="mt-4 grid gap-3 text-base">
+                    {(product.specifications ?? [])
+                      .filter((spec) => ["Original description", "Original name", "Size"].includes(spec.label))
+                      .map((spec) => (
+                        <div key={spec.label}>
+                          <dt className="text-sm font-bold text-gold-dark">{spec.label}</dt>
+                          <dd className="mt-0.5 text-ink">{spec.value}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                  <p className="mt-5 max-w-[68ch] text-base leading-7 text-ink-soft">
+                    Details are shown as listed in our supplier documents. Contact our team for dimensions, finishes or
+                    anything not listed here.
+                  </p>
+                </>
+              )}
+            </div>
+            {(product.highlights.length > 0 || product.finishes.length > 0) && (
+              <div>
+                <h2 className={panelHeading}>Design Characteristics</h2>
+                <ul className="mt-4 space-y-2.5">
+                  {product.highlights.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5 text-base text-ink">
+                      <CheckIcon className="size-4 shrink-0 text-gold-dark" strokeWidth={2.2} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {product.finishes.length > 0 && (
+                  <>
+                    <h3 className="mt-6 text-base font-bold text-ink">Available Finishes</h3>
+                    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2.5">
+                      {product.finishes.map((finish) => (
+                        <li key={finish.name} className="flex items-center gap-2 text-[15px] text-ink">
+                          <span aria-hidden="true" className="size-5 shrink-0 rounded-full ring-1 ring-black/15" style={{ backgroundColor: finish.swatch }} />
+                          {finish.name}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 text-sm text-ink-soft">Indicative range. Please confirm availability with our team.</p>
+                  </>
+                )}
+              </div>
             )}
-            <ul className="mt-5 space-y-2">
-              {product.highlights.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-sm text-espresso">
-                  <CheckIcon className="size-4 text-gold" strokeWidth={2.2} />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
-          {product.finishes.length > 0 && (
-            <div className="rounded-lg bg-white p-6 ring-1 ring-black/5">
-              <h3 className="text-sm font-semibold text-espresso">Available Finishes</h3>
-              <ul className="mt-4 grid grid-cols-2 gap-3">
-                {product.finishes.map((finish) => (
-                  <li key={finish.name} className="flex items-center gap-2.5 text-[13px] text-neutral-700">
-                    <span
-                      aria-hidden="true"
-                      className="size-7 shrink-0 rounded-md ring-1 ring-black/10"
-                      style={{ backgroundColor: finish.swatch }}
-                    />
-                    {finish.name}
+
+          {applications.length > 0 && (
+            <div>
+              <h2 className={panelHeading}>Suitable Applications</h2>
+              <ul className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+                {applications.map((solution) => (
+                  <li key={solution.slug}>
+                    <h3 className="text-base font-bold text-ink">
+                      <Link href={`/solutions/${solution.slug}`} className="link-draw hover:text-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark">
+                        {solution.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 text-base leading-7 text-ink-soft">{solution.summary}</p>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-[11.5px] text-ink-soft">Indicative range — confirm availability when requesting a quote.</p>
             </div>
           )}
+
+          {isMarblePanel && (
+            <div>
+              <h2 className={panelHeading}>Durability &amp; Maintenance</h2>
+              <p className="mt-3 max-w-[68ch] text-base leading-7 text-ink">
+                Wipe with a soft cloth, warm water and a mild, non-abrasive cleaner, then dry to avoid streaks. Keep
+                abrasive pads, harsh solvents and strong heat sources away from the surface so it stays glossy.
+              </p>
+              <GuideLink href="/resources/how-to-maintain-pvc-marble-panels">Read our care guide</GuideLink>
+            </div>
+          )}
+
+          <FAQ title="Product Questions" items={productFaq(product)} />
         </div>
       ),
     },
     {
       id: "specifications",
       label: "Specifications",
-      content: <ProductSpecifications product={product} />,
-    },
-    isPanel && {
-      id: "installation",
-      label: "Installation",
       content: (
-        <div className="flex max-w-3xl flex-col gap-5 sm:flex-row">
-          <WrenchIcon className="size-10 shrink-0 text-gold" />
-          <div>
-            <h2 className="font-display text-xl font-semibold text-espresso">Installation guidance</h2>
-            <p className="mt-1.5 text-sm leading-6 text-neutral-700">
-              The right installation method depends on the product and the wall or ceiling it is fixed to.
-              Always follow the manufacturer&apos;s instructions supplied with your order. For large areas,
-              ceilings, wet areas or exterior work, we recommend a professional installer.
-            </p>
-            <Link
-              href="/resources/wall-panel-installation-guide"
-              className="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-dark hover:text-gold"
-            >
-              Read our installation guide
-              <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
-            </Link>
-          </div>
-        </div>
-      ),
-    },
-    applications.length > 0 && {
-      id: "applications",
-      label: "Applications",
-      content: (
-        <div>
-          <h2 className="font-display text-xl font-semibold text-espresso">Where it&apos;s commonly used</h2>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {applications.map((solution) => (
-              <li key={solution.slug}>
-                <Link
-                  href={`/solutions/${solution.slug}`}
-                  className="group hover-lift block h-full rounded-lg bg-white p-5 ring-1 ring-black/5"
-                >
-                  <h3 className="text-sm font-semibold text-espresso group-hover:text-gold-dark">{solution.name}</h3>
-                  <p className="mt-1.5 text-[13px] leading-6 text-neutral-600">{solution.summary}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-10">
+          <ProductSpecifications
+            product={product}
+            applications={applications.map((solution) => solution.name)}
+            // Wall and ceiling panels: buyers look for these, so say when one is not on record.
+            expected={isPanel ? ["Size", "Thickness", "Finish"] : []}
+          />
+          {isPanel && (
+            <div>
+              <h2 className={panelHeading}>Installation</h2>
+              <p className="mt-3 max-w-[68ch] text-base leading-7 text-ink">
+                The right installation method depends on the product and the wall or ceiling it is fixed to. Always follow
+                the manufacturer&apos;s instructions supplied with your order. For large areas, ceilings, wet areas or
+                exterior work, we recommend a professional installer.
+              </p>
+              <GuideLink href="/resources/wall-panel-installation-guide">Read our installation guide</GuideLink>
+            </div>
+          )}
         </div>
       ),
     },
     {
-      id: "faq",
-      label: "FAQ",
-      content: (
-        <div className="max-w-3xl">
-          <FAQ title="Product Questions" items={productFaq(product)} />
-        </div>
-      ),
+      id: "reviews",
+      label: `Reviews (${rating?.count ?? 0})`,
+      content: <ProductReviews product={product} />,
     },
-  ].filter((tab) => tab !== false);
+  ];
 
   return (
     <main id="main-content" className="flex-1 bg-linen">
@@ -248,43 +272,19 @@ async function ProductPageContent({ params }: { params: PageProps<"/products/[sl
         // "<" is escaped so product text can never close the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product, category?.name)).replaceAll("<", "\\u003c") }}
       />
-      {/* Dark strip behind the overhanging header logo */}
-      <div className="h-6 bg-onyx lg:h-8" />
-
-      <section aria-labelledby="product-title" className="bg-linen pt-8 pb-16 lg:pt-10 lg:pb-20">
-        <Container>
-          <Breadcrumbs
-            tone="dark"
-            className="mb-8"
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Products", href: "/products" },
-              ...(collection ? [{ label: collection.name, href: `/products/all?category=${collection.slug}` }] : []),
-              { label: product.name },
-            ]}
-          />
-          <ProductShowcase product={product} categoryName={category?.name} collectionName={collection?.name} />
-        </Container>
-      </section>
-
-      <section aria-label="Product details" className="border-y border-[#e2d9c8] bg-[#efe9de] py-14 lg:py-16">
-        <Container>
-          <FadeIn>
-            <Tabs label="Product information" tabs={tabs} />
-          </FadeIn>
-        </Container>
-      </section>
-
-      <RelatedProducts product={product} collectionSlug={collection?.slug} />
-
-      <SplitCtaBand
-        id="cta-title"
-        image="aboutCta"
-        title="Need a Custom Solution?"
-        text="Share your drawings or photos and we'll recommend the right products for your space."
-      >
-        <ArrowButton href={`/contact?product=${product.slug}#contact-form`}>{quoteLink.label}</ArrowButton>
-      </SplitCtaBand>
+      <ProductHero productName={product.name} />
+      <Container className="grid gap-10 pt-8 pb-14 lg:pt-10 lg:pb-16 xl:grid-cols-[minmax(0,1fr)_272px] xl:gap-12">
+        <ProductShowcase
+          // Starts fresh (photo, finish, quantity, tab) when a related product opens.
+          key={product.slug}
+          product={product}
+          unitCents={getPriceCents(product)}
+          rating={rating}
+          surface={SURFACES.has(product.category)}
+          tabs={tabs}
+        />
+        <RelatedProducts product={product} />
+      </Container>
     </main>
   );
 }

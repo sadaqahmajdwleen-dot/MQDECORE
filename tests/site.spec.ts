@@ -50,7 +50,6 @@ test.describe("desktop", () => {
       expect(product.name).toBe(await page.getByRole("heading", { level: 1 }).innerText());
       expect(product.image.length).toBeGreaterThan(0);
       expect(product.offers?.price).toBe(price);
-      await page.getByRole("tab", { name: "FAQ" }).click();
       await expect(page.getByText(price ? /^How much does/ : /^How do I get pricing/)).toBeVisible();
     }
   });

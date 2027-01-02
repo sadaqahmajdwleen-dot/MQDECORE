@@ -52,6 +52,16 @@ export type ProductSpecification = { label: string; value: string };
 /** A size/colour/component line sold under one product page, with its own item code. */
 export type ProductVariant = { code: string; label: string };
 
+/** A review from a real customer. */
+export type ProductReview = {
+  author: string;
+  /** 1 to 5. */
+  rating: number;
+  text: string;
+  /** ISO date, e.g. "2027-01-02". */
+  date: string;
+};
+
 export type Product = {
   slug: string;
   name: string;
@@ -60,6 +70,12 @@ export type Product = {
   description: string[];
   /** Appearance/design highlights — not performance claims. */
   highlights: string[];
+  /** Selling points beside the price, confirmed by MQ. Falls back to `highlights`. */
+  features?: string[];
+  /** Slugs shown first under "You Might Also Like". */
+  related?: string[];
+  /** Real customer reviews only. The rating and its search-engine data come from these. */
+  reviews?: ProductReview[];
   finishes: Finish[];
   gallery: GalleryView[];
   /** Solution slugs (lib/site-data.ts `solutions`) this line is commonly considered for. */

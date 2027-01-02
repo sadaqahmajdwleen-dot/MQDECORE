@@ -1,29 +1,45 @@
 import ButtonLink from "@/components/ui/Button";
 import { FileTextIcon } from "@/components/ui/Icons";
-import type { Product } from "@/lib/catalog";
+import { getCategory, type Product } from "@/lib/catalog";
+
+type ProductSpecificationsProps = {
+  product: Product;
+  /** Names of the spaces this product is commonly used in. */
+  applications: string[];
+  /** Labels listed as "Confirmed with your quote" when the record has no value for them. */
+  expected: string[];
+};
 
 /**
  * Verified specifications only (from the product record), plus the variant
  * table when one page covers several item codes. Never invents missing data.
  */
-export default function ProductSpecifications({ product }: { product: Product }) {
-  const specs = product.specifications ?? [];
+export default function ProductSpecifications({ product, applications, expected }: ProductSpecificationsProps) {
+  const known = product.specifications ?? [];
+  const category = getCategory(product.category);
+  const rows = [
+    ...(category ? [{ label: "Category", value: category.name }] : []),
+    ...known,
+    // A size such as 2900 × 600 × 21 mm already includes the thickness.
+    ...expected
+      .filter((label) => !known.some((spec) => spec.label === label || (label === "Thickness" && /×.*×/.test(spec.value))))
+      .map((label) => ({ label, value: "Confirmed with your quote" })),
+    ...(applications.length > 0 ? [{ label: "Application areas", value: applications.join(", ") }] : []),
+  ];
 
   return (
-    <div className="grid max-w-4xl gap-6">
-      {specs.length > 0 && (
-        <dl className="divide-y divide-[#efe8da] rounded-md bg-white ring-1 ring-[#e7dfd0]">
-          {specs.map((spec) => (
-            <div key={spec.label} className="grid gap-1 px-5 py-3.5 text-sm sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-4 sm:px-6">
-              <dt className="font-medium text-onyx">{spec.label}</dt>
-              <dd className="text-neutral-700">{spec.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+    <div className="grid gap-6">
+      <dl className="divide-y divide-[#efe8da] overflow-hidden rounded-xl bg-white ring-1 ring-[#e6dac4]">
+        {rows.map((spec) => (
+          <div key={spec.label} className="grid gap-1 px-5 py-3.5 text-base sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4 sm:px-6">
+            <dt className="font-bold text-ink">{spec.label}</dt>
+            <dd className="text-ink-soft">{spec.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {product.variants && product.variants.length > 0 && (
-        <div className="overflow-hidden rounded-md bg-white ring-1 ring-[#e7dfd0]">
+        <div className="overflow-hidden rounded-xl bg-white ring-1 ring-[#e6dac4]">
           <table className="w-full text-left text-sm">
             <caption className="border-b border-[#efe8da] px-5 py-3 text-left font-semibold text-onyx sm:px-6">
               Available variants
@@ -46,11 +62,11 @@ export default function ProductSpecifications({ product }: { product: Product })
         </div>
       )}
 
-      <div className="flex flex-col gap-5 rounded-md bg-white p-6 ring-1 ring-[#e7dfd0] sm:flex-row sm:items-center sm:p-7">
+      <div className="flex flex-col gap-5 rounded-xl bg-white p-6 ring-1 ring-[#e6dac4] sm:flex-row sm:items-center sm:p-7">
         <FileTextIcon className="size-9 shrink-0 text-antique" />
         <div className="flex-1">
           <h3 className="font-display text-lg font-semibold text-onyx">
-            {specs.length > 0 ? "Need more detail?" : "Specifications on request"}
+            {known.length > 0 ? "Need more detail?" : "Specifications on request"}
           </h3>
           <p className="mt-1 text-sm leading-6 text-neutral-700">
             Exact dimensions, materials and finish options for {product.name} are confirmed with your

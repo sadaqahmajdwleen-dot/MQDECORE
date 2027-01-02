@@ -34,6 +34,7 @@ export type {
   Product,
   ProductCollection,
   ProductImage,
+  ProductReview,
   ProductSpecification,
   ProductVariant,
 } from "./catalog-types";
@@ -244,23 +245,48 @@ const legacyProducts: Product[] = [
   },
   {
     slug: "pvc-marble-gold-vein",
-    name: "PVC Marble Wall Panels – Gold Vein Series",
+    name: "PVC Marble Panel – Gold White",
     category: "pvc-marble-sheets",
     shortDescription:
-      "A white marble look traced with warm gold veining — designed for luxurious feature walls in homes and hospitality spaces.",
+      "A premium marble panel with elegant gold veins, perfect for modern interiors. Waterproof, durable, and easy to install.",
+    price: "$89.99",
     description: [
-      "The Gold Vein Series pairs a soft white marble background with warm, gold-toned veining for a luxurious, contemporary feature wall.",
+      "The Gold Vein Series pairs a soft white marble background with warm, gold-toned veining, designed for luxurious, contemporary feature walls in homes and hospitality spaces.",
       "It pairs naturally with wood slat panels and warm LED lighting, as seen across our design inspiration.",
     ],
     highlights: ["Gold-toned veining", "Soft white marble look", "Pairs with wood slats"],
+    features: ["Waterproof", "Easy Installation", "Modern Design", "Long-Lasting Quality"],
     finishes: marbleFinishes.slice(0, 3),
+    // Cropped from MQ's own brand interiors. Replace with product photos when they are available.
     gallery: [
-      { label: "Full panel", placeholder: "marble" },
-      { label: "Gold vein detail", placeholder: "marble", zoom: 2.6 },
-      { label: "Glossy surface", placeholder: "pvcMarble" },
-      { label: "With slat wall", placeholder: "slat" },
+      {
+        label: "Surface",
+        image: { src: "/images/catalog/pvc-marble-gold-white-panel.webp", alt: "White marble-look panel with warm gold veins", width: 900, height: 900 },
+      },
+      {
+        label: "Feature wall",
+        image: { src: "/images/catalog/pvc-marble-gold-white-feature-wall.webp", alt: "White and gold marble-look feature wall behind a cream sofa", width: 900, height: 900 },
+      },
+      {
+        label: "Living room",
+        image: { src: "/images/catalog/pvc-marble-gold-white-living-room.webp", alt: "Living room with a white and gold marble-look wall", width: 900, height: 900 },
+      },
+      {
+        label: "With wood slats",
+        image: { src: "/images/catalog/pvc-marble-gold-white-with-slats.webp", alt: "White and gold marble-look panel beside wood slats", width: 800, height: 800 },
+      },
+      {
+        label: "Warm light",
+        image: { src: "/images/catalog/pvc-marble-gold-white-warm-light.webp", alt: "White and gold marble-look panel in warm light", width: 800, height: 800 },
+      },
     ],
     applications: ["residential", "hospitality", "commercial"],
+    related: ["sm-19-gold-eclipse", "sm-15-crema-rose"],
+    specifications: [
+      { label: "Material", value: "PVC" },
+      { label: "Color", value: "White with gold veining" },
+      { label: "Waterproof", value: "Yes" },
+    ],
   },
   {
     slug: "exterior-panels",
@@ -378,13 +404,26 @@ export function getSearchText(product: Product) {
     .toLowerCase();
 }
 
-/** Same category first, then the same collection, excluding the current product. */
+/**
+ * The product's own `related` picks first, then its category and collection.
+ * Starts after the current product, so each page suggests different items, and
+ * prefers products that have a photo.
+ */
 export function getRelatedProducts(product: Product, count = 4) {
   const collection = getCategory(product.category)?.collection;
-  const others = products.filter((p) => p.slug !== product.slug);
+  const index = products.indexOf(product);
+  const others = [...products.slice(index + 1), ...products.slice(0, index)];
   const same = others.filter((p) => p.category === product.category);
   const sameCollection = others.filter(
     (p) => p.category !== product.category && getCategory(p.category)?.collection === collection,
   );
-  return [...same, ...sameCollection].slice(0, count);
+  const nearby = [...same, ...sameCollection];
+  const picks = (product.related ?? []).map(getProduct).filter((p) => p !== undefined);
+  return [...new Set([...picks, ...nearby.filter(getProductPhoto), ...nearby])].slice(0, count);
+}
+
+/** Average of the customer reviews on record. `null` until there are any. */
+export function getRating({ reviews = [] }: Product) {
+  if (reviews.length === 0) return null;
+  return { average: reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length, count: reviews.length };
 }

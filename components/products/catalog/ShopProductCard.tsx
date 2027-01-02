@@ -6,7 +6,7 @@ import { getCategory, type Product } from "@/lib/catalog";
 import { resolveFinish } from "@/lib/shop/pricing";
 
 /** Sheets and tiles are patterns, so their cards show the surface edge to edge. */
-const SURFACES = new Set(["decorative-sheets", "acrylic-mirror-sheets", "ceiling-tiles"]);
+export const SURFACES = new Set(["decorative-sheets", "acrylic-mirror-sheets", "ceiling-tiles", "pvc-marble-sheets"]);
 
 export type CardLayout = "grid" | "list";
 
