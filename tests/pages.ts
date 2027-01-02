@@ -3,7 +3,6 @@ import type { Page } from "@playwright/test";
 /** One entry per top-level page (same list as app/sitemap.ts), plus one of each detail page. */
 export const PAGES = [
   { name: "home", path: "/" },
-  { name: "catalog", path: "/catalog" },
   { name: "products", path: "/products" },
   { name: "all-products", path: "/products/all" },
   { name: "product-detail", path: "/products/marble-panels" },

@@ -8,7 +8,7 @@ import { solutionDetails } from "@/lib/solutions-data";
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, siteUrl).toString();
 
-  const pages = ["/", "/catalog", "/products", "/products/all", "/solutions", "/projects", "/about", "/resources", "/blog", "/contact", "/terms"];
+  const pages = ["/", "/products", "/products/all", "/solutions", "/projects", "/about", "/resources", "/blog", "/contact", "/terms"];
 
   return [
     ...pages.map((path) => ({ url: url(path), priority: path === "/" ? 1 : 0.8 })),

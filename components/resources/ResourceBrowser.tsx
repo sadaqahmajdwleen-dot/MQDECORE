@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import DownloadButton from "@/components/catalog/DownloadButton";
 import { buttonClasses } from "@/components/ui/Button";
 import ImageSlot from "@/components/ui/ImageSlot";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import type { ImageKey } from "@/lib/images";
 import { downloads, resourceFilters, type ResourceType } from "@/lib/resources";
+import DownloadButton from "./DownloadButton";
 
 export type GuideCard = { slug: string; title: string; image: ImageKey };
 
-const files = [downloads.catalog, downloads.installation, downloads.specifications, downloads.brochure];
+const files = [downloads.installation, downloads.specifications, downloads.brochure];
 
 /** Filterable grid: downloadable files first, then the online guides. */
 export default function ResourceBrowser({ guides }: { guides: GuideCard[] }) {

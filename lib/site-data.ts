@@ -27,11 +27,9 @@ export type NavLink = {
   children?: { label: string; href: string }[];
 };
 
-// Order: Home, About, Catalog, then the remaining links in their original order.
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Catalog", href: "/catalog" },
   {
     label: "Products",
     href: "/products",

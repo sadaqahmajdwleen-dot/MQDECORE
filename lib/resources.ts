@@ -1,20 +1,19 @@
 /**
- * Downloads shown on /catalog and /resources.
+ * Downloads shown on /resources.
  *
  * TO PUBLISH A FILE: save the PDF in `public/downloads/` and set `file`, e.g.
- * `file: "/downloads/mq-decor-catalog.pdf"`. The Download buttons then work.
+ * `file: "/downloads/mq-decor-brochure.pdf"`. The Download buttons then work.
  * Until then they say the file isn't published and offer `alternative` instead.
  */
 import type { ImageKey } from "./images";
 
-export type ResourceType = "brochures" | "guides" | "specifications" | "catalogs";
+export type ResourceType = "brochures" | "guides" | "specifications";
 
 export const resourceFilters: { value: ResourceType | "all"; label: string }[] = [
   { value: "all", label: "All" },
   { value: "brochures", label: "Brochures" },
   { value: "guides", label: "Guides" },
   { value: "specifications", label: "Specifications" },
-  { value: "catalogs", label: "Catalogs" },
 ];
 
 export type DownloadResource = {
@@ -33,13 +32,6 @@ const requestFile = (id: string) => ({
 });
 
 export const downloads = {
-  catalog: {
-    id: "catalog",
-    title: "MQ Decor Product Catalog",
-    type: "catalogs",
-    image: "resourcesCatalog",
-    alternative: { label: "Browse all products online", href: "/products/all" },
-  },
   installation: {
     id: "installation",
     title: "Installation Guide",

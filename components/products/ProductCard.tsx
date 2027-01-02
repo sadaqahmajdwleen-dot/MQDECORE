@@ -17,8 +17,7 @@ type ProductCardProps = {
 
 /**
  * Product category tile: a portrait material image with the title set on a soft
- * espresso gradient, like a printed materials catalogue. Used on the Homepage
- * and the Catalog page.
+ * espresso gradient, like a printed materials catalogue. Used on the Homepage.
  */
 export default function ProductCard({
   category,

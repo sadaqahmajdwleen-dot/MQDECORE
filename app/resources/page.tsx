@@ -7,7 +7,7 @@ import { articles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Resources",
-  description: "Guides, brochures, specifications and catalogs from MQ Modern Decor.",
+  description: "Guides, brochures and specifications from MQ Modern Decor.",
   alternates: { canonical: "/resources" },
 };
 

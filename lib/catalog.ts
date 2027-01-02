@@ -326,23 +326,6 @@ const legacyProducts: Product[] = [
   },
 ];
 
-export type CatalogDownload = {
-  title: string;
-  /** Short note, e.g. "2026 collection · 24 pages". */
-  description?: string;
-  /** Path to a real file in /public, e.g. "/catalogs/mq-wall-panels-2026.pdf". */
-  href: string;
-  /** Displayed size, e.g. "8.4 MB". */
-  size?: string;
-};
-
-/**
- * Downloadable PDF catalogs shown on /catalog.
- * ⚠️ Empty until MQ Modern Decor supplies real files — add the PDF to
- * public/catalogs/ and list it here; the Download buttons appear automatically.
- */
-export const catalogDownloads: CatalogDownload[] = [];
-
 /** Every product on the site: original wall-panel lines first, then imported products. */
 export const products: Product[] = [
   ...legacyProducts,

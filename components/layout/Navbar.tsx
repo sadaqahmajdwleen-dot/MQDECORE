@@ -1,7 +1,5 @@
 import { Suspense } from "react";
-import ButtonLink from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import { DownloadIcon } from "@/components/ui/Icons";
 import { navLinks, quoteLink } from "@/lib/site-data";
 import DesktopNav from "./DesktopNav";
 import HeaderActions from "./HeaderActions";
@@ -10,7 +8,7 @@ import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import NavLinkList from "./NavLinkList";
 
-/** Shared header: overhanging logo, navigation, catalog button, favorites, cart and account. */
+/** Shared header: overhanging logo, navigation, favorites, cart and account. */
 export default function Navbar() {
   return (
     <HeaderShell>
@@ -23,13 +21,6 @@ export default function Navbar() {
             <DesktopNav links={navLinks} />
           </Suspense>
 
-          {/* Wrapper controls visibility: ButtonLink's own `inline-flex` would override `hidden`. */}
-          <div className="hidden xl:block">
-            <ButtonLink href="/catalog" variant="outline" size="sm">
-              <DownloadIcon className="size-4" strokeWidth={1.8} />
-              Catalog
-            </ButtonLink>
-          </div>
           <HeaderActions />
 
           <MobileMenu links={navLinks} quoteLink={quoteLink} />

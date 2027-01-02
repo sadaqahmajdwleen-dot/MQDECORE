@@ -48,11 +48,6 @@ const QUICK_REPLIES: QuickReply[] = [
     reply: "Here are our collections: /products",
   },
   {
-    label: "View Catalog",
-    href: "/catalog",
-    reply: "Opening our catalog and resources: /catalog",
-  },
-  {
     label: "Request a Quote",
     href: quoteLink.href,
     reply: `Share your project details in our contact form and our team will prepare a quote: ${quoteLink.href}`,
@@ -68,7 +63,7 @@ const QUICK_REPLIES: QuickReply[] = [
 
 /** Only these internal paths become links in chat text — never external URLs. */
 const INTERNAL_LINK =
-  /(\/(?:catalog|products|solutions|projects|about|resources|contact)(?:\/[a-z0-9-]+)?(?:\?category=[a-z0-9-]+)?(?:#[a-z0-9-]+)?)(?=$|[\s.,;:!?)])/g;
+  /(\/(?:products|solutions|projects|about|resources|contact)(?:\/[a-z0-9-]+)?(?:\?category=[a-z0-9-]+)?(?:#[a-z0-9-]+)?)(?=$|[\s.,;:!?)])/g;
 
 const formatTime = () =>
   new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });

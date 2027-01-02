@@ -477,25 +477,6 @@ export function WhatsAppIcon(props: IconProps) {
   );
 }
 
-export function BookOpenIcon(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <path d="M12 6.5C10.4 5.2 7.9 4.5 4 4.5v13.5c3.9 0 6.4.7 8 2 1.6-1.3 4.1-2 8-2V4.5c-3.9 0-6.4.7-8 2Z" />
-      <path d="M12 6.5V20" />
-    </BaseIcon>
-  );
-}
-
-export function ClipboardIcon(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <path d="M8.5 5H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18 5h-2.5" />
-      <rect x="8.5" y="3" width="7" height="4" rx="1" />
-      <path d="M8.5 12h7M8.5 16h4.5" />
-    </BaseIcon>
-  );
-}
-
 export function GridIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>

@@ -4,7 +4,6 @@ import { PAGES } from "./pages";
 const NAV = [
   ["Home", "/"],
   ["About Us", "/about"],
-  ["Catalog", "/catalog"],
   ["Products", "/products"],
   ["Solutions", "/solutions"],
   ["Projects", "/projects"],
@@ -100,17 +99,27 @@ test("mobile menu opens, closes with Escape and navigates", async ({ page }, inf
 test("resource filters and download notice", async ({ page }) => {
   await page.goto("/resources");
   const cards = page.locator("main li").filter({ has: page.getByRole("heading", { level: 3 }) });
-  await expect(cards).toHaveCount(9);
-  await page.getByRole("button", { name: "Catalogs" }).click();
+  await expect(cards).toHaveCount(8);
+  await page.getByRole("button", { name: "Brochures" }).click();
   await expect(cards).toHaveCount(1);
-  await page.getByRole("button", { name: "Download MQ Decor Product Catalog" }).click();
-  await expect(page.getByRole("link", { name: "Browse all products online" })).toBeFocused();
+  await page.getByRole("button", { name: "Download MQ Decor Brochure" }).click();
+  await expect(page.getByRole("link", { name: "Ask us to send it" })).toBeFocused();
   await page.getByRole("button", { name: "Guides" }).click();
   await expect(cards).toHaveCount(6);
 });
 
+test("the removed catalog page is gone and nothing links to it", async ({ page, request }) => {
+  expect((await request.get("/catalog")).status()).toBe(404);
+  expect(await (await request.get("/sitemap.xml")).text()).not.toMatch(/\/catalog</);
+  for (const { path } of PAGES) {
+    await page.goto(path);
+    await expect.soft(page.locator('a[href^="/catalog"]'), path).toHaveCount(0);
+    expect.soft(await page.locator("body").innerText(), path).not.toMatch(/catalog/i);
+  }
+});
+
 test("no page shows an empty image frame", async ({ page }) => {
-  for (const path of ["/", "/about", "/catalog", "/solutions", "/projects", "/resources", "/contact"]) {
+  for (const path of ["/", "/about", "/solutions", "/projects", "/resources", "/contact"]) {
     await page.goto(path);
     const empty = await page.locator("[data-image-key]:not(:has(img))").evaluateAll((all) => all.map((el) => el.getAttribute("data-image-key")));
     expect.soft(empty, path).toEqual([]);

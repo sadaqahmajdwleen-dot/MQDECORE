@@ -17,8 +17,8 @@ type CatalogProductCardProps = {
 };
 
 /**
- * Product card shared by the catalog, New Arrivals, related products, the
- * Catalog page and solution pages: photo, item code, exact product name,
+ * Product card shared by New Arrivals, related products, favorites and solution pages:
+ * photo, item code, exact product name,
  * category, confirmed price (if any), a favorite heart, then “Add to Cart”,
  * “View Details” and (optionally) “Request a Quote”.
  */

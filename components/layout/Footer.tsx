@@ -12,7 +12,7 @@ import SocialLinks from "./SocialLinks";
 const linkClass =
   "link-draw rounded-sm transition-colors hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
 
-const QUICK_LINKS = ["/", "/about", "/catalog", "/products"];
+const QUICK_LINKS = ["/", "/about", "/products"];
 const quickLinks = navLinks.filter((link) => QUICK_LINKS.includes(link.href));
 const resourceLinks = navLinks.filter((link) => !QUICK_LINKS.includes(link.href));
 

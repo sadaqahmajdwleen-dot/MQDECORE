@@ -45,14 +45,6 @@ export const siteImages = {
   aboutMissionPlant: { width: 726, height: 726, alt: "", src: "/images/site/about-mission-plant.webp" }, // decorative
   aboutCta: { width: 1200, height: 640, alt: "", src: "/images/site/about-cta.webp" }, // decorative (also used on detail pages)
 
-  // Catalog
-  catalogHero: { width: 1600, height: 900, alt: "", src: "/images/site/catalog-hero.webp" }, // decorative
-  catalogProducts: { width: 1284, height: 1200, alt: "", src: "/images/site/catalog-products.webp" }, // decorative: the card title names it
-  catalogBrochures: { width: 1284, height: 1200, alt: "", src: "/images/site/catalog-brochures.webp" },
-  catalogSpecifications: { width: 1320, height: 800, alt: "", src: "/images/site/catalog-specifications.webp" },
-  catalogInstallation: { width: 1320, height: 800, alt: "", src: "/images/site/catalog-installation.webp" },
-  catalogCta: { width: 1200, height: 640, alt: "", src: "/images/site/catalog-cta.webp" }, // decorative
-
   // Products
   productsHero: { width: 1174, height: 780, alt: "", src: "/images/site/products-hero.webp", position: "12% 62%" }, // decorative
   productsHelp: { width: 568, height: 941, alt: "", src: "/images/brand/interior-olive-corner.jpg", position: "60% 30%" }, // decorative
@@ -94,7 +86,6 @@ export const siteImages = {
 
   // Resources
   resourcesHero: { width: 1600, height: 900, alt: "", src: "/images/site/resources-hero.webp" }, // decorative
-  resourcesCatalog: { width: 1056, height: 800, alt: "", src: "/images/site/resource-catalog.webp" }, // decorative: the card title names it
   resourcesInstallation: { width: 1056, height: 800, alt: "", src: "/images/site/resource-installation.webp" },
   resourcesSpecifications: { width: 1056, height: 800, alt: "", src: "/images/site/resource-specifications.webp" },
   resourcesBrochure: { width: 1056, height: 800, alt: "", src: "/images/site/resource-brochure.webp" },
