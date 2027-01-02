@@ -78,6 +78,20 @@ export const siteImages = {
   projectsGallery5: { width: 1080, height: 1000, alt: "", src: "/images/site/project-5.webp" },
   projectsGallery6: { width: 1080, height: 1000, alt: "", src: "/images/site/project-6.webp" },
 
+  // Blog: free photos from Unsplash (unsplash.com/license), by Poojan Thanekar, Pipcke, Spl Interiors,
+  // Spacejoy, Dmitriy Tyukov, Rebecca Chandler, Ariel Domenden, Elias Storm and Amira Aboalnaga.
+  // They illustrate ideas and do not show MQ products or projects.
+  blogHero: { width: 1600, height: 1200, alt: "", src: "/images/blog/hero.webp", position: "50% 84%" }, // decorative
+  blogInteriorTrends: { width: 1600, height: 889, alt: "", src: "/images/blog/interior-trends.webp", position: "50% 72%" }, // decorative: the article title names it
+  blogChooseWallPanels: { width: 1536, height: 1242, alt: "", src: "/images/blog/choose-wall-panels.webp", position: "50% 62%" },
+  blogSmallSpaces: { width: 1600, height: 1172, alt: "", src: "/images/blog/small-spaces.webp", position: "50% 62%" },
+  blogPvcPanels: { width: 1600, height: 1067, alt: "", src: "/images/blog/pvc-panels.webp", position: "50% 52%" },
+  blogLuxuryBudget: { width: 1600, height: 1067, alt: "", src: "/images/blog/luxury-budget.webp", position: "50% 66%" },
+  blogTimelessHome: { width: 1600, height: 1067, alt: "", src: "/images/blog/timeless-home.webp", position: "50% 62%" },
+  blogMirrors: { width: 1600, height: 1067, alt: "", src: "/images/blog/mirrors.webp", position: "50% 48%" },
+  blogPlants: { width: 1600, height: 900, alt: "", src: "/images/blog/plants.webp", position: "50% 70%" },
+  blogLighting: { width: 1600, height: 1333, alt: "", src: "/images/blog/lighting.webp", position: "50% 42%" },
+
   // Resources
   resourcesHero: { width: 1600, height: 900, alt: "", src: "/images/site/resources-hero.webp" }, // decorative
   resourcesCatalog: { width: 1056, height: 800, alt: "", src: "/images/site/resource-catalog.webp" }, // decorative: the card title names it

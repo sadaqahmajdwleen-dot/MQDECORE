@@ -1,10 +1,11 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, Suspense, type ReactNode } from "react";
 import NewsletterForm from "@/components/forms/NewsletterForm";
 import Container from "@/components/ui/Container";
 import { contactDetails } from "@/lib/contact";
 import { navLinks, siteConfig } from "@/lib/site-data";
+import FooterBlogLink from "./FooterBlogLink";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
 
@@ -93,11 +94,18 @@ function FooterLinks({ label, links }: { label: string; links: { label: string; 
     <nav aria-label={label}>
       <ul className="mt-3 space-y-2 text-[15px] text-white/85">
         {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} className={linkClass}>
-              {link.label}
-            </Link>
-          </li>
+          <Fragment key={link.href}>
+            <li>
+              <Link href={link.href} className={linkClass}>
+                {link.label}
+              </Link>
+            </li>
+            {link.href === "/resources" && (
+              <Suspense fallback={null}>
+                <FooterBlogLink className={linkClass} />
+              </Suspense>
+            )}
+          </Fragment>
         ))}
       </ul>
     </nav>

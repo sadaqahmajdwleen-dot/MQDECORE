@@ -14,6 +14,8 @@ export const PAGES = [
   { name: "projects", path: "/projects" },
   { name: "about", path: "/about" },
   { name: "resources", path: "/resources" },
+  { name: "blog", path: "/blog" },
+  { name: "blog-post", path: "/blog/how-to-choose-the-perfect-wall-panels" },
   { name: "contact", path: "/contact" },
 ];
 
