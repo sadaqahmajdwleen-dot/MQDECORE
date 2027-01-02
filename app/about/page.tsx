@@ -27,7 +27,7 @@ export default function AboutPage() {
     <main id="main-content" className="flex-1">
       <SplitHero
         size="tall"
-        edge="angled"
+        edge="blended"
         image="aboutUsHero"
         title="About"
         highlight="Us"

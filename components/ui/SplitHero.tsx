@@ -15,8 +15,8 @@ type SplitHeroProps = {
   image: ImageKey;
   /** `tall`: About. `standard`: Products. `compact`: All Products. */
   size?: "tall" | "standard" | "compact";
-  /** Shape of the marble's right edge. */
-  edge?: "straight" | "angled";
+  /** How the marble meets the photo. `blended`: both fade into each other along the same slant as `angled`. */
+  edge?: "straight" | "angled" | "blended";
   breadcrumbs?: Crumb[];
   /** Button under the subtitle. */
   children?: ReactNode;
@@ -37,7 +37,13 @@ const titleSizes = {
 const edges = {
   straight: "md:[clip-path:polygon(0_0,54%_0,54%_100%,0_100%)]",
   angled: "md:[clip-path:polygon(0_0,50%_0,56%_100%,0_100%)]",
+  blended:
+    "md:[mask-image:linear-gradient(80deg,black_40%,rgb(0_0_0/0.85)_45%,rgb(0_0_0/0.4)_51%,rgb(0_0_0/0.1)_55%,transparent_58%)]",
 };
+
+/** `blended` only: the photo fades in under the marble. From the top on phones, where it sits below the text. */
+const photoBlend =
+  "[mask-image:linear-gradient(to_bottom,transparent,rgb(0_0_0/0.5)_18%,black_40%)] md:[mask-image:linear-gradient(80deg,transparent_12%,rgb(0_0_0/0.12)_20%,rgb(0_0_0/0.45)_31%,rgb(0_0_0/0.82)_43%,black_54%),linear-gradient(to_right,transparent,black_30%)] md:[mask-composite:intersect]";
 
 /**
  * Banner split into a black marble slab with the headline and a bright interior
@@ -94,7 +100,7 @@ export default function SplitHero({
         </div>
       </Container>
 
-      <div className={`relative -z-20 max-md:z-0 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[50%] ${compact ? "h-[170px]" : "h-[240px] sm:h-[320px]"}`}>
+      <div className={`relative -z-20 max-md:z-0 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[50%] ${compact ? "h-[170px]" : "h-[240px] sm:h-[320px]"} ${edge === "blended" ? photoBlend : ""}`}>
         <ImageSlot name={image} layout="fill" tone="dark" preload sizes="(min-width: 768px) 50vw, 100vw" />
       </div>
     </section>
