@@ -25,6 +25,26 @@ test.describe("desktop", () => {
     }
   });
 
+  test("the navigation is centred in the header, with even spacing", async ({ page }) => {
+    for (const width of [1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const items = await page
+        .getByRole("navigation", { name: "Main navigation" })
+        .locator("a[href]:visible")
+        .evaluateAll((all) => all.map((a) => a.getBoundingClientRect()).map(({ left, right }) => ({ left, right })));
+      const bar = (await page.getByRole("banner").boundingBox())!;
+      expect(items).toHaveLength(NAV.length);
+      expect.soft(Math.abs((items[0].left + items.at(-1)!.right) / 2 - (bar.x + bar.width / 2)), `${width}px`).toBeLessThanOrEqual(1);
+      const gaps = items.slice(1).map((item, index) => item.left - items[index].right);
+      expect.soft(Math.max(...gaps) - Math.min(...gaps), `${width}px`).toBeLessThanOrEqual(1);
+      const logo = (await page.getByRole("banner").getByRole("link").first().boundingBox())!;
+      const icons = (await page.getByRole("banner").getByRole("link", { name: /^Favorites/ }).boundingBox())!;
+      expect.soft(logo.x + logo.width, `${width}px`).toBeLessThan(items[0].left);
+      expect.soft(items.at(-1)!.right, `${width}px`).toBeLessThan(icons.x);
+    }
+  });
+
   test("every response carries the security headers", async ({ request }) => {
     for (const path of ["/", "/login", "/api/shop"]) {
       const headers = (await request.get(path)).headers();

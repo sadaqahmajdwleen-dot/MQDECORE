@@ -20,7 +20,7 @@ export function isActive(pathname: string | null, href: string) {
 export default function NavLinkList({ links, pathname }: NavLinkListProps) {
   return (
     <nav aria-label="Main navigation" className="hidden lg:block">
-      <ul className="flex items-center gap-5 min-[1400px]:gap-6">
+      <ul className="flex items-center gap-5 xl:gap-8">
         {links.map((link) => {
           const active = isActive(pathname, link.href);
           return (

@@ -12,15 +12,18 @@ import NavLinkList from "./NavLinkList";
 export default function Navbar() {
   return (
     <HeaderShell>
-      <Container size="wide" className="flex h-[68px] items-center gap-4 lg:h-20">
-        <Logo />
+      <Container size="wide" className="flex h-[68px] items-center justify-between gap-4 lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr]">
+        {/* Equal side columns keep the navigation centred in the bar, whatever the logo and icons measure. */}
+        <div className="flex justify-self-start">
+          <Logo />
+        </div>
 
-        <div className="ml-auto flex items-center gap-2 lg:gap-4 min-[1400px]:gap-5">
-          {/* Suspense keeps the header prerendered if a route can't resolve the pathname at build time. */}
-          <Suspense fallback={<NavLinkList links={navLinks} pathname={null} />}>
-            <DesktopNav links={navLinks} />
-          </Suspense>
+        {/* Suspense keeps the header prerendered if a route can't resolve the pathname at build time. */}
+        <Suspense fallback={<NavLinkList links={navLinks} pathname={null} />}>
+          <DesktopNav links={navLinks} />
+        </Suspense>
 
+        <div className="flex items-center gap-2 justify-self-end">
           <HeaderActions />
 
           <MobileMenu links={navLinks} quoteLink={quoteLink} />
